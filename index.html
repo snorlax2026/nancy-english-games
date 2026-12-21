@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1fb">
+<title>Nancy 老師的英語遊戲樂園</title>
+<style>
+:root{color-scheme:light;--ink:#30294b;--muted:#716b83;--accent:#7255c5;--accent-dark:#5034a0;--line:#e7e1f0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(150deg,#f8f5ff 0%,#fff9ef 50%,#f3f8ff 100%);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 30px}
+header{display:flex;align-items:center;gap:10px;padding:28px 0}
+.brand-icon{display:grid;place-items:center;width:44px;height:44px;background:#fff7d1;border:2px solid #e7cb78;border-radius:16px;font-size:24px}
+.brand{font-weight:900;font-size:17px;letter-spacing:.02em}
+main{padding:26px 0 55px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:44px 48px;background:#ece5ff;border:1px solid #dbccff;border-radius:30px;overflow:hidden;position:relative}
+.hero-copy{max-width:600px;z-index:1}
+.hero h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.04em;margin:0 0 12px;line-height:1.22;font-weight:950}
+.hero p{font-size:18px;line-height:1.7;color:#5b5078;margin:0}
+.hero-board{width:208px;height:208px;flex-shrink:0;position:relative;transform:rotate(8deg);border:9px solid white;box-shadow:0 14px 26px #4b297922;background:#f3d9b6;border-radius:32px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:5px;padding:8px}
+.tile{border-radius:8px;background:#fffdf6;border:1px solid #e1c8a8;display:grid;place-items:center;font-size:22px;font-weight:bold}
+.tile:nth-child(3n){background:#aee1d3}
+.tile:nth-child(4n){background:#f8b7bd}
+.tile:nth-child(5n){background:#c9b4f5}
+.board-center{grid-area:2/2/4/4;background:#fff8d9;border:2px dashed #d4b76c;border-radius:13px;display:grid;place-items:center;font-size:44px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;margin:38px 0 18px}
+.section-heading h2{margin:0;font-size:25px;letter-spacing:-.02em}
+.count{color:var(--muted);font-size:14px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.game{border:1px solid var(--line);background:white;overflow:hidden;border-radius:22px;box-shadow:0 6px 20px #362c610c;display:flex;flex-direction:column}
+.game-cover{background:linear-gradient(145deg,#f9b2b9,#fbe0ba 65%,#ffeacb);height:184px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:15px;isolation:isolate}
+.game-cover:before{content:"";position:absolute;width:210px;height:210px;right:-65px;top:-85px;border-radius:50%;background:#fff6d98a;z-index:-1}
+.game-cover:after{content:"";position:absolute;width:200px;height:200px;left:-85px;bottom:-95px;border-radius:50%;background:#df9bd16b;z-index:-1}
+.cover-art{display:flex;align-items:flex-end;justify-content:center;gap:8px;filter:drop-shadow(0 8px 3px #8c46301b);font-size:61px;line-height:1.1}
+.cover-art span:nth-child(2){font-size:84px;transform:translateY(-9px)}
+.cover-label{position:absolute;left:15px;top:14px;font-weight:900;color:#7a3b49;font-size:12px;letter-spacing:.08em;background:#fff9e8;padding:6px 10px;border-radius:20px}
+.game-body{padding:21px;display:flex;flex:1;flex-direction:column}
+.game h3{font-size:20px;margin:0 0 9px;line-height:1.4}
+.game p{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 19px}
+.tags{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.tag{font-weight:700;background:#f2ecff;color:#7052ba;padding:5px 9px;border-radius:20px;font-size:12px}
+.play{margin-top:auto;text-align:center;background:var(--accent);color:#fff;text-decoration:none;border-radius:12px;font-weight:800;padding:12px;display:block;transition:background .15s,transform .15s}
+.play:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.play:focus-visible{outline:3px solid #b8a6e9;outline-offset:3px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:20px 0 30px}
+@media(max-width:800px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:35px}.hero-board{width:160px;height:160px}.tile{font-size:16px}.board-center{font-size:32px}}
+@media(max-width:560px){.wrap{padding:0 16px}header{padding:20px 0}main{padding:10px 0 35px}.hero{padding:28px 23px;border-radius:22px;gap:12px}.hero-board{width:96px;height:96px;border-width:5px;border-radius:17px;gap:2px;padding:4px}.tile{font-size:0;border-radius:3px}.board-center{font-size:25px;border-radius:7px}.hero p{font-size:14px}.hero h1{font-size:28px}.section-heading{margin-top:30px}.games{grid-template-columns:1fr}.game-cover{height:175px}.game-body{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="brand-icon" aria-hidden="true">🎲</span><div class="brand">Nancy's English Games</div></header>
+<main>
+<section class="hero" aria-labelledby="welcome">
+<div class="hero-copy"><h1 id="welcome">Nancy 老師的<br>英語遊戲樂園</h1><p>一起玩遊戲，開心學英文！選擇下方的遊戲開始課堂挑戰。</p></div>
+<div class="hero-board" aria-hidden="true">
+<div class="tile">★</div><div class="tile"></div><div class="tile">🔑</div><div class="tile"></div><div class="tile">A</div><div class="board-center">🎲</div><div class="tile"></div><div class="tile"></div><div class="tile">B</div><div class="tile">✨</div><div class="tile"></div><div class="tile"></div><div class="tile">🏁</div>
+</div>
+</section>
+<section aria-labelledby="games-heading">
+<div class="section-heading"><h2 id="games-heading">選擇遊戲</h2><span class="count">1 款遊戲</span></div>
+<div class="games">
+<article class="game">
+<div class="game-cover" aria-hidden="true"><div class="cover-label">JAPAN ADVENTURE</div><div class="cover-art"><span>🏯</span><span>🗻</span><span>🎲</span></div></div>
+<div class="game-body">
+<h3>東京大阪京都之旅大富翁</h3>
+<p>在日本旅行中挑戰英語題目，和同學一起複習、闖關。</p>
+<div class="tags"><span class="tag">月考複習</span><span class="tag">多人遊戲</span><span class="tag">V8.0</span></div>
+<a class="play" href="./japan-board-game.html">開始遊戲　→</a>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer>© Nancy 老師｜英語教學遊戲</footer>
+</div>
+</body>
+</html>
