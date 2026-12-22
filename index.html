@@ -62,6 +62,12 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 .game.taiwan .cover-label{color:#235f58}
 .game.taiwan .game-cover:after{background:#8bd0c56b}
 @media(max-height:425px) and (min-width:700px){.game-cover{min-height:122px}.hero-board{width:49px;height:49px}.game-body{gap:4px}.game h3{font-size:16px}.game p{font-size:11px}.play{padding:7px;min-height:36px}}
+.game.quest .game-cover{background:linear-gradient(145deg,#addbc2,#cce5ff 60%,#d9c6ff)}
+.game.quest .cover-label{color:#315865}
+.game.quest .game-cover:after{background:#74b7b96b}
+@media(min-width:700px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}.game{grid-template-columns:1fr}.game-cover{min-height:132px}.game-body{padding:14px}.game h3{font-size:clamp(17px,2vw,21px)}.cover-art{font-size:36px}.game-body .play{margin-top:auto}.game-body{justify-content:flex-start}}
+@media(max-height:560px) and (min-width:700px){.game-cover{min-height:78px;padding-top:23px}.cover-art{font-size:27px}.game-body{padding:9px;gap:5px}.game p{font-size:11px}.game .tags{gap:2px}.play{min-height:36px;padding:7px}}
+@media(max-width:699px) and (max-height:850px){main{gap:10px}.hero{padding:10px 15px}.hero-board{width:57px;height:57px}.hero h1{font-size:23px}.games{gap:7px}.game-cover{min-height:100px}.game-body{padding:8px 10px;gap:4px}.game h3{font-size:15px}.game p{font-size:11px}.game .tags{display:none}.play{min-height:35px;padding:7px 5px;font-size:13px}.section-heading{margin-bottom:7px}}
 </style>
 </head>
 <body>
@@ -75,7 +81,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 </div>
 </section>
 <section aria-labelledby="games-heading">
-<div class="section-heading"><h2 id="games-heading">選擇遊戲</h2><span class="count">2 款遊戲</span></div>
+<div class="section-heading"><h2 id="games-heading">選擇遊戲</h2><span class="count">3 款遊戲</span></div>
 <div class="games">
 <article class="game">
 <div class="game-cover" aria-hidden="true"><div class="cover-label">JAPAN ADVENTURE</div><div class="cover-art"><span>🏯</span><span>🗻</span><span>🎲</span></div></div>
@@ -93,6 +99,15 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 <p>探索台灣景點，擲骰環島，挑戰各班專屬英語題庫。</p>
 <div class="tags"><span class="tag">月考複習</span><span class="tag">多人遊戲</span><span class="tag">三班專屬版</span></div>
 <a class="play" href="./taiwan-board-game.html">開始遊戲　→</a>
+</div>
+</article>
+<article class="game quest">
+<div class="game-cover" aria-hidden="true"><div class="cover-label">ENGLISH QUEST</div><div class="cover-art"><span>🌿</span><span>🐉</span><span>❄️</span></div></div>
+<div class="game-body">
+<h3>English Quest 英文冒險島</h3>
+<p>六個不同冒險世界與魔王，答對英文自動換關。</p>
+<div class="tags"><span class="tag">多人輪流</span><span class="tag">自訂題庫</span><span class="tag">自動換關 V6</span></div>
+<a class="play" href="./english-quest.html?v=6">開始遊戲　→</a>
 </div>
 </article>
 </div>
