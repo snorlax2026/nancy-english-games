@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>小熊拼讀派對｜Lesson 1–8</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Andika (single-story a & g for early literacy) + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffdf7;
+      --ink: #1e293b;
+      --ink-strong: #111827;
+      --font-ui: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      --font-phonics: 'Andika', 'Century Gothic', 'Comic Sans MS', sans-serif;
+
+      /* Short vowel color tokens (high contrast) */
+      --va: #e11d48; --va-bg: #ffe4e6; --va-bd: #fb7185;
+      --ve: #d97706; --ve-bg: #fef3c7; --ve-bd: #fbbf24;
+      --vi: #2563eb; --vi-bg: #dbeafe; --vi-bd: #60a5fa;
+
+      /* Player tokens */
+      --p-roy: #0284c7;   --p-roy-bg: #e0f2fe;
+      --p-mark: #059669;  --p-mark-bg: #d1fae5;
+      --p-chloe: #db2777; --p-chloe-bg: #fce7f3;
+      --p-ollie: #d97706; --p-ollie-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-ui);
+    }
+
+    /* 4-Row Anti-Overlap App Shell */
+    .app-shell {
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, #fef9c3 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, #e0f2fe 0%, transparent 30%),
+        var(--bg-cream);
+    }
+
+    @media (max-height: 620px), (max-width: 600px) {
+      .app-shell {
+        min-height: 100dvh;
+        height: auto;
+        max-height: none;
+        overflow-y: auto;
+      }
+    }
+
+    .font-phonics {
+      font-family: var(--font-phonics);
+      letter-spacing: 0.02em;
+    }
+
+    /* Row 1: Compact Top Control Bar */
+    .row-top {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #ffffff;
+      border-bottom: 3px solid #fde68a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Row 2: 4-Player Score & Turn Row (NEVER overlapping) */
+    .row-players {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #fffbeb;
+      border-bottom: 2px solid #fde68a;
+    }
+
+    .players-grid {
+      flex: 1 1 540px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .players-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .player-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      min-width: 0;
+      text-align: left;
+    }
+    .player-card:hover { transform: translateY(-1px); }
+    .player-card.active {
+      border-width: 4px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .player-avatar {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 2px solid rgba(17, 24, 39, 0.1);
+    }
+    .player-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .player-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .player-turn-pill {
+      display: none;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #111827;
+      color: #fef08a;
+      margin-top: 1px;
+      width: fit-content;
+    }
+    .player-card.active .player-turn-pill {
+      display: inline-block;
+    }
+
+    .turn-callout {
+      flex: 0 0 auto;
+      background: #111827;
+      color: #fef08a;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    /* Row 3: Main Game Stage */
+    .row-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(8px, 1.5vh, 16px) clamp(10px, 2vw, 24px);
+      gap: clamp(8px, 1.5vh, 14px);
+    }
+
+    /* Row 4: Fixed Inline Footer Status & Controls */
+    .row-footer {
+      flex: 0 0 auto;
+      min-height: 52px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #ffffff;
+      border-top: 3px solid #fde68a;
+    }
+
+    /* Reusable Tactile Buttons */
+    .toy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 2px solid #e2e8f0;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--ink-strong);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+    }
+    .toy-btn:hover { transform: translateY(-1px); }
+    .toy-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+    .stage-svg-box {
+      width: clamp(120px, 24vw, 200px);
+      height: clamp(100px, 21vh, 175px);
+      flex-shrink: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-grid {
+      width: min(100%, 920px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1.5vw, 18px);
+    }
+    @media (max-width: 520px) {
+      .choice-grid.cols-3-stack {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .home-grid {
+      width: min(100%, 980px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: clamp(10px, 1.6vw, 16px);
+    }
+
+    .wall-grid {
+      width: min(100%, 1040px);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 10px;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(.34,1.56,.64,1) both; }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+    .anim-wiggle { animation: gentleWiggle 0.42s ease; }
+
+    @keyframes millSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mill-blades {
+      transform-origin: 60px 50px;
+      animation: millSpin 7s linear infinite;
+    }
+
+    /* Fixed overlays (ONLY welcome, victory, confetti) */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    input[type="range"].vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 60px;
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"].vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 2px solid #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pointer-events: none Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== 4-ROW ANTI-OVERLAP APP SHELL ==================== -->
+  <div class="app-shell">
+
+    <!-- ROW 1: Compact Top Control Bar -->
+    <header class="row-top">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 mr-1">
+          <span class="text-2xl leading-none">🐻</span>
+          <span class="font-black text-base sm:text-lg text-[#111827] whitespace-nowrap">小熊拼讀派對</span>
+        </div>
+        <button class="toy-btn px-2.5 py-1 text-xs sm:text-sm" onclick="goHome()">🏠 首頁</button>
+        <!-- Scope Pills -->
+        <div class="flex flex-wrap items-center gap-1">
+          <button data-scope="all" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm bg-amber-300 border-amber-500" onclick="setScope('all')">全部 15</button>
+          <button data-scope="a" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm font-phonics" onclick="setScope('a')">a</button>
+          <button data-scope="e" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm font-phonics" onclick="setScope('e')">e</button>
+          <button data-scope="i" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm font-phonics" onclick="setScope('i')">i</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btn-zh" class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-emerald-100 border-emerald-400" onclick="toggleZh()">中文提示 開</button>
+        <button id="btn-show-word" class="toy-btn px-2.5 py-1 text-xs sm:text-sm" onclick="toggleShowWord()">單字顯示 關</button>
+        <button id="btn-bgm" class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-amber-100 border-amber-400" onclick="toggleBgm()">🎵 關</button>
+        <div class="hidden sm:flex items-center gap-1 px-2 py-1 bg-slate-100 rounded-xl border border-slate-200">
+          <span class="text-xs">🔉</span>
+          <input type="range" min="0" max="1" step="0.05" value="0.55" class="vol-slider" oninput="setVolume(this.value)" />
+        </div>
+        <button id="btn-sfx" class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-sky-100 border-sky-400" onclick="toggleSfx()">🔔 開</button>
+        <button class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-yellow-300 border-yellow-500" onclick="openAwardModal()">🏆 頒獎</button>
+      </div>
+    </header>
+
+    <!-- ROW 2: 4-Player Score & Turn Row (NEVER overlapping) -->
+    <section class="row-players" aria-label="玩家計分與輪流">
+      <div class="players-grid" id="players-grid"></div>
+      <div class="turn-callout" id="turn-callout">🎯 現在輪到：Roy！</div>
+    </section>
+
+    <!-- ROW 3: Main Game Stage -->
+    <main class="row-stage" id="row-stage"></main>
+
+    <!-- ROW 4: Fixed Inline Footer Status & Controls -->
+    <footer class="row-footer">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span id="footer-progress" class="px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-300 text-xs sm:text-sm font-black text-[#111827] whitespace-nowrap">
+          歡迎來到拼讀派對！
+        </span>
+        <span id="footer-feedback" class="text-sm sm:text-base font-black text-[#111827]">
+          點一張遊戲卡片開始玩吧～
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button class="toy-btn px-3 py-1.5 text-xs sm:text-sm" onclick="prevPlayer()">⬅ 上一位</button>
+        <button class="toy-btn px-3 py-1.5 text-xs sm:text-sm" onclick="nextPlayer()">下一位 ➔</button>
+        <button id="btn-skip" class="toy-btn px-3 py-1.5 text-xs sm:text-sm hidden" onclick="skipQuestion()">跳過此題</button>
+        <button id="btn-next-q" class="toy-btn px-4 py-1.5 text-xs sm:text-sm bg-emerald-300 border-emerald-600 hidden" onclick="goNextQuestion()">下一題 ➔</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== WELCOME OVERLAY (Initial Audio Unlock) ==================== -->
+  <div id="modal-welcome" class="modal-backdrop">
+    <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-md w-full p-6 text-center flex flex-col items-center gap-4 shadow-2xl anim-pop">
+      <div class="text-6xl">🐻🎉</div>
+      <div>
+        <h1 class="text-3xl font-black text-[#111827]">小熊拼讀派對</h1>
+        <p class="text-sm font-bold text-slate-600 mt-1">Lesson 1–8｜Short <span class="font-phonics text-[#e11d48]">a</span> · <span class="font-phonics text-[#d97706]">e</span> · <span class="font-phonics text-[#2563eb]">i</span>（15 個單字）</p>
+        <p class="text-sm font-bold text-slate-700 mt-2">今天一起玩的玩家：Roy · Mark · Chloe · Ollie</p>
+      </div>
+      <button class="toy-btn w-full py-3.5 text-lg bg-amber-300 border-amber-500 text-[#111827]" onclick="dismissWelcome(true)">
+        🎶 點我開音樂玩遊戲！
+      </button>
+      <button class="toy-btn w-full py-2.5 text-sm bg-slate-100 border-slate-300 text-slate-700" onclick="dismissWelcome(false)">
+        靜音開始
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== AWARD / VICTORY PODIUM MODAL ==================== -->
+  <div id="modal-award" class="modal-backdrop hidden">
+    <div class="bg-white border-4 border-yellow-400 rounded-3xl max-w-lg w-full p-6 text-center flex flex-col items-center gap-4 shadow-2xl anim-pop">
+      <div class="text-5xl">🏆🎉</div>
+      <h2 class="text-2xl sm:text-3xl font-black text-[#111827]">小熊頒獎台！大家都很棒！</h2>
+      <div id="podium-list" class="w-full grid grid-cols-2 gap-3"></div>
+      <div class="flex flex-wrap items-center justify-center gap-2 w-full mt-1">
+        <button class="toy-btn flex-1 py-2.5 text-sm sm:text-base bg-emerald-300 border-emerald-600" onclick="closeAwardModal(false)">再玩一次（保留分數）</button>
+        <button class="toy-btn flex-1 py-2.5 text-sm sm:text-base bg-amber-300 border-amber-500" onclick="closeAwardModal(true)">歸零重新開始</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. 4 FIXED PLAYERS (Roy, Mark, Chloe, Ollie) + SVG AVATARS
+    // =========================================================
+    const PLAYERS = [
+      { id: 'roy',   name: 'Roy',   color: '#0284c7', bg: '#e0f2fe', score: 0 },
+      { id: 'mark',  name: 'Mark',  color: '#059669', bg: '#d1fae5', score: 0 },
+      { id: 'chloe', name: 'Chloe', color: '#db2777', bg: '#fce7f3', score: 0 },
+      { id: 'ollie', name: 'Ollie', color: '#d97706', bg: '#fef3c7', score: 0 },
+    ];
+
+    function getPlayerAvatarSVG(id) {
+      const map = {
+        roy: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <rect width="80" height="80" fill="#e0f2fe"/>
+          <line x1="40" y1="10" x2="40" y2="22" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="40" cy="10" r="5" fill="#fbbf24" stroke="#111827" stroke-width="2.5"/>
+          <rect x="14" y="34" width="8" height="16" rx="4" fill="#38bdf8" stroke="#111827" stroke-width="2.5"/>
+          <rect x="58" y="34" width="8" height="16" rx="4" fill="#38bdf8" stroke="#111827" stroke-width="2.5"/>
+          <rect x="18" y="22" width="44" height="40" rx="12" fill="#7dd3fc" stroke="#111827" stroke-width="3"/>
+          <rect x="26" y="32" width="28" height="14" rx="6" fill="#0f172a"/>
+          <circle cx="33" cy="39" r="3.5" fill="#38bdf8"/>
+          <circle cx="47" cy="39" r="3.5" fill="#38bdf8"/>
+          <path d="M32 53 Q40 58 48 53" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        mark: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <rect width="80" height="80" fill="#d1fae5"/>
+          <circle cx="40" cy="48" r="22" fill="#ffdfc4" stroke="#111827" stroke-width="3"/>
+          <path d="M18 36 C18 18 62 18 62 36 Z" fill="#10b981" stroke="#111827" stroke-width="3"/>
+          <path d="M14 36 L68 36 C68 41 60 42 52 40 L18 40 Z" fill="#059669" stroke="#111827" stroke-width="2.5"/>
+          <circle cx="32" cy="48" r="3" fill="#111827"/>
+          <circle cx="48" cy="48" r="3" fill="#111827"/>
+          <circle cx="26" cy="54" r="3.5" fill="#fb7185" opacity="0.6"/>
+          <circle cx="54" cy="54" r="3.5" fill="#fb7185" opacity="0.6"/>
+          <path d="M33 56 Q40 62 47 56" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>`,
+        chloe: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <rect width="80" height="80" fill="#fce7f3"/>
+          <path d="M16 44 C14 18 66 18 64 44 L68 68 C58 72 22 72 12 68 Z" fill="#7c2d12" stroke="#111827" stroke-width="2.5"/>
+          <circle cx="40" cy="46" r="21" fill="#ffdfc4" stroke="#111827" stroke-width="3"/>
+          <path d="M19 42 C24 28 38 26 50 30 C56 32 60 37 61 42 C54 36 44 35 34 36 C27 37 22 39 19 42 Z" fill="#7c2d12"/>
+          <circle cx="54" cy="24" r="5" fill="#ec4899" stroke="#111827" stroke-width="2"/>
+          <circle cx="32" cy="47" r="3" fill="#111827"/>
+          <circle cx="48" cy="47" r="3" fill="#111827"/>
+          <circle cx="26" cy="53" r="3.5" fill="#f472b6" opacity="0.7"/>
+          <circle cx="54" cy="53" r="3.5" fill="#f472b6" opacity="0.7"/>
+          <path d="M33 56 Q40 62 47 56" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>`,
+        ollie: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <rect width="80" height="80" fill="#fef3c7"/>
+          <path d="M40 24 C34 12 48 8 46 20 C52 14 56 22 46 25" fill="none" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="18" cy="48" r="6" fill="#ffdfc4" stroke="#111827" stroke-width="2.5"/>
+          <circle cx="62" cy="48" r="6" fill="#ffdfc4" stroke="#111827" stroke-width="2.5"/>
+          <circle cx="40" cy="48" r="24" fill="#ffdfc4" stroke="#111827" stroke-width="3"/>
+          <circle cx="31" cy="46" r="3.5" fill="#111827"/>
+          <circle cx="49" cy="46" r="3.5" fill="#111827"/>
+          <circle cx="32.2" cy="44.8" r="1.2" fill="#fff"/>
+          <circle cx="50.2" cy="44.8" r="1.2" fill="#fff"/>
+          <circle cx="24" cy="54" r="4.5" fill="#fb7185" opacity="0.65"/>
+          <circle cx="56" cy="54" r="4.5" fill="#fb7185" opacity="0.65"/>
+          <path d="M35 56 Q40 61 45 56" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>`,
+      };
+      return map[id] || '';
+    }
+
+    // =========================================================
+    // 2. 15 TARGET WORDS (LESSON 1–8, ALL LOWERCASE)
+    // =========================================================
+    const WORDS = [
+      { word: 'ham',  zh: '火腿',     onset: 'h', rime: 'am',  vowel: 'a' },
+      { word: 'jam',  zh: '果醬',     onset: 'j', rime: 'am',  vowel: 'a' },
+      { word: 'dad',  zh: '爸爸',     onset: 'd', rime: 'ad',  vowel: 'a' },
+      { word: 'cat',  zh: '貓咪',     onset: 'c', rime: 'at',  vowel: 'a' },
+      { word: 'mad',  zh: '生氣',     onset: 'm', rime: 'ad',  vowel: 'a' },
+      { word: 'fat',  zh: '胖胖的',   onset: 'f', rime: 'at',  vowel: 'a' },
+      { word: 'hen',  zh: '母雞',     onset: 'h', rime: 'en',  vowel: 'e' },
+      { word: 'pen',  zh: '原子筆',   onset: 'p', rime: 'en',  vowel: 'e' },
+      { word: 'bell', zh: '鈴鐺',     onset: 'b', rime: 'ell', vowel: 'e' },
+      { word: 'well', zh: '水井',     onset: 'w', rime: 'ell', vowel: 'e' },
+      { word: 'bed',  zh: '床',       onset: 'b', rime: 'ed',  vowel: 'e' },
+      { word: 'red',  zh: '紅色',     onset: 'r', rime: 'ed',  vowel: 'e' },
+      { word: 'pig',  zh: '小豬',     onset: 'p', rime: 'ig',  vowel: 'i' },
+      { word: 'mill', zh: '風車磨坊', onset: 'm', rime: 'ill', vowel: 'i' },
+      { word: 'kid',  zh: '小孩',     onset: 'k', rime: 'id',  vowel: 'i' },
+    ];
+
+    const ALL_RIMES = ['am', 'ad', 'at', 'en', 'ell', 'ed', 'ig', 'ill', 'id'];
+
+    const VOWEL_THEME = {
+      a: { main: '#e11d48', bg: '#ffe4e6', bd: '#fb7185' },
+      e: { main: '#d97706', bg: '#fef3c7', bd: '#fbbf24' },
+      i: { main: '#2563eb', bg: '#dbeafe', bd: '#60a5fa' },
+    };
+
+    // High-contrast, clean, distinct inline SVG for all 15 words
+    function getWordSVG(word) {
+      const svgs = {
+        ham: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <ellipse cx="60" cy="86" rx="46" ry="16" fill="#f1f5f9" stroke="#111827" stroke-width="4"/>
+          <rect x="18" y="48" width="22" height="14" rx="7" fill="#fff" stroke="#111827" stroke-width="4"/>
+          <circle cx="18" cy="48" r="7" fill="#fff" stroke="#111827" stroke-width="4"/>
+          <circle cx="18" cy="62" r="7" fill="#fff" stroke="#111827" stroke-width="4"/>
+          <ellipse cx="68" cy="56" rx="34" ry="26" fill="#fb7185" stroke="#111827" stroke-width="4"/>
+          <ellipse cx="66" cy="54" rx="22" ry="15" fill="#fecdd3"/>
+          <circle cx="68" cy="56" r="8" fill="#fff" stroke="#111827" stroke-width="3"/>
+          <circle cx="54" cy="46" r="2.5" fill="#111827"/>
+          <circle cx="82" cy="46" r="2.5" fill="#111827"/>
+          <path d="M62 67 Q68 72 74 67" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        jam: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <rect x="28" y="40" width="64" height="64" rx="16" fill="#fff" stroke="#111827" stroke-width="4"/>
+          <rect x="33" y="48" width="54" height="51" rx="11" fill="#e11d48"/>
+          <ellipse cx="60" cy="72" rx="20" ry="14" fill="#fff" stroke="#111827" stroke-width="3"/>
+          <path d="M60 63 C54 63 51 70 55 75 C58 78 62 78 65 75 C69 70 66 63 60 63 Z" fill="#e11d48"/>
+          <path d="M56 64 L60 59 L64 64" fill="#22c55e" stroke="#111827" stroke-width="2"/>
+          <path d="M24 38 C24 22 36 18 60 18 C84 18 96 22 96 38 Z" fill="#fb7185" stroke="#111827" stroke-width="4"/>
+          <line x1="40" y1="20" x2="40" y2="38" stroke="#fff" stroke-width="3"/>
+          <line x1="60" y1="18" x2="60" y2="38" stroke="#fff" stroke-width="3"/>
+          <line x1="80" y1="20" x2="80" y2="38" stroke="#fff" stroke-width="3"/>
+          <path d="M22 38 Q31 46 40 38 Q49 46 60 38 Q71 46 80 38 Q89 46 98 38" fill="#fb7185" stroke="#111827" stroke-width="3"/>
+        </svg>`,
+        dad: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path d="M28 106 C28 84 42 80 60 80 C78 80 92 84 92 106 Z" fill="#3b82f6" stroke="#111827" stroke-width="4"/>
+          <circle cx="28" cy="58" r="8" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
+          <circle cx="92" cy="58" r="8" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
+          <circle cx="60" cy="56" r="32" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
+          <path d="M26 52 C24 22 44 16 64 18 C82 20 96 30 94 52 C88 38 74 36 58 38 C44 40 34 40 26 52 Z" fill="#5d4037" stroke="#111827" stroke-width="4"/>
+          <circle cx="47" cy="56" r="4.5" fill="#111827"/>
+          <circle cx="73" cy="56" r="4.5" fill="#111827"/>
+          <circle cx="38" cy="65" r="5" fill="#fb7185" opacity="0.6"/>
+          <circle cx="82" cy="65" r="5" fill="#fb7185" opacity="0.6"/>
+          <path d="M48 68 Q60 78 72 68" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+        cat: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path d="M90 88 C108 82 110 60 98 54" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="60" cy="88" rx="28" ry="18" fill="#fbbf24" stroke="#111827" stroke-width="4"/>
+          <polygon points="32,48 30,20 52,36" fill="#fbbf24" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="88,48 90,20 68,36" fill="#fbbf24" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="60" cy="58" r="30" fill="#fbbf24" stroke="#111827" stroke-width="4"/>
+          <circle cx="48" cy="56" r="4.5" fill="#111827"/>
+          <circle cx="72" cy="56" r="4.5" fill="#111827"/>
+          <polygon points="56,63 64,63 60,68" fill="#f43f5e"/>
+          <path d="M52 70 Q56 75 60 70 Q64 75 68 70" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+          <path d="M22 58 L36 60 M22 66 L36 65 M84 60 L98 58 M84 65 L98 66" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        mad: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <circle cx="22" cy="28" r="9" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="12" cy="38" r="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="98" cy="28" r="9" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="108" cy="38" r="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="60" cy="64" r="38" fill="#fb7185" stroke="#111827" stroke-width="4"/>
+          <path d="M36 48 L52 57" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+          <path d="M84 48 L68 57" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="45" cy="62" r="4.5" fill="#111827"/>
+          <circle cx="75" cy="62" r="4.5" fill="#111827"/>
+          <path d="M44 84 Q60 72 76 84" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>`,
+        fat: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <!-- Cute round-bellied smiling bear -->
+          <circle cx="38" cy="24" r="9" fill="#d97706" stroke="#111827" stroke-width="4"/>
+          <circle cx="82" cy="24" r="9" fill="#d97706" stroke="#111827" stroke-width="4"/>
+          <ellipse cx="60" cy="76" rx="46" ry="34" fill="#d97706" stroke="#111827" stroke-width="4"/>
+          <ellipse cx="60" cy="79" rx="30" ry="22" fill="#fef3c7"/>
+          <circle cx="60" cy="40" r="22" fill="#d97706" stroke="#111827" stroke-width="4"/>
+          <circle cx="52" cy="36" r="3.5" fill="#111827"/>
+          <circle cx="68" cy="36" r="3.5" fill="#111827"/>
+          <ellipse cx="60" cy="44" rx="7" ry="5" fill="#fef3c7"/>
+          <circle cx="60" cy="42" r="2.5" fill="#111827"/>
+          <path d="M55 47 Q60 51 65 47" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        hen: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path d="M48 92 L48 106 M42 106 L52 106 M72 92 L72 106 M68 106 L78 106" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M46 28 C44 16 54 14 58 22 C62 12 72 16 70 28 Z" fill="#ef4444" stroke="#111827" stroke-width="3.5"/>
+          <ellipse cx="60" cy="64" rx="36" ry="30" fill="#fff" stroke="#111827" stroke-width="4"/>
+          <path d="M36 62 C36 48 54 48 56 64 C58 76 42 78 36 62 Z" fill="#fef3c7" stroke="#111827" stroke-width="3.5"/>
+          <circle cx="74" cy="52" r="4.5" fill="#111827"/>
+          <polygon points="88,52 104,58 88,64" fill="#f59e0b" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>`,
+        pen: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <g transform="rotate(-38 60 60)">
+            <rect x="46" y="18" width="28" height="68" rx="10" fill="#2563eb" stroke="#111827" stroke-width="4"/>
+            <rect x="46" y="26" width="28" height="14" fill="#fbbf24" stroke="#111827" stroke-width="3.5"/>
+            <rect x="74" y="28" width="8" height="32" rx="4" fill="#fbbf24" stroke="#111827" stroke-width="3.5"/>
+            <polygon points="46,86 74,86 60,110" fill="#fef3c7" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="56,102 64,102 60,110" fill="#111827"/>
+          </g>
+        </svg>`,
+        bell: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path d="M18 54 Q12 66 18 78 M102 54 Q108 66 102 78" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="92" r="10" fill="#d97706" stroke="#111827" stroke-width="4"/>
+          <path d="M26 84 C26 42 40 28 60 28 C80 28 94 42 94 84 Z" fill="#fcd34d" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="20" y="80" width="80" height="12" rx="6" fill="#fbbf24" stroke="#111827" stroke-width="4"/>
+          <ellipse cx="44" cy="24" rx="14" ry="8" transform="rotate(-18 44 24)" fill="#e11d48" stroke="#111827" stroke-width="3.5"/>
+          <ellipse cx="76" cy="24" rx="14" ry="8" transform="rotate(18 76 24)" fill="#e11d48" stroke="#111827" stroke-width="3.5"/>
+          <circle cx="60" cy="26" r="7" fill="#fb7185" stroke="#111827" stroke-width="3.5"/>
+        </svg>`,
+        well: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <rect x="30" y="38" width="8" height="36" fill="#92400e" stroke="#111827" stroke-width="3.5"/>
+          <rect x="82" y="38" width="8" height="36" fill="#92400e" stroke="#111827" stroke-width="3.5"/>
+          <line x1="60" y1="36" x2="60" y2="62" stroke="#78350f" stroke-width="3.5"/>
+          <polygon points="50,60 70,60 66,76 54,76" fill="#38bdf8" stroke="#111827" stroke-width="3"/>
+          <polygon points="16,42 60,16 104,42" fill="#f59e0b" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="24" y="72" width="72" height="34" rx="6" fill="#94a3b8" stroke="#111827" stroke-width="4"/>
+          <line x1="24" y1="88" x2="96" y2="88" stroke="#111827" stroke-width="3"/>
+          <line x1="48" y1="72" x2="48" y2="88" stroke="#111827" stroke-width="3"/>
+          <line x1="72" y1="72" x2="72" y2="88" stroke="#111827" stroke-width="3"/>
+        </svg>`,
+        bed: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <rect x="14" y="36" width="14" height="66" rx="6" fill="#b45309" stroke="#111827" stroke-width="4"/>
+          <rect x="92" y="54" width="14" height="48" rx="6" fill="#b45309" stroke="#111827" stroke-width="4"/>
+          <rect x="22" y="64" width="76" height="26" rx="6" fill="#fff" stroke="#111827" stroke-width="4"/>
+          <rect x="28" y="48" width="28" height="18" rx="8" fill="#e0f2fe" stroke="#111827" stroke-width="3.5"/>
+          <rect x="50" y="58" width="48" height="30" rx="8" fill="#3b82f6" stroke="#111827" stroke-width="4"/>
+        </svg>`,
+        red: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path d="M56 98 C28 76 14 60 14 42 C14 26 26 16 40 16 C48 16 53 20 56 28 C59 20 65 16 73 16 C87 16 99 26 99 42 C99 60 85 76 56 98 Z" fill="#ef4444" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+          <ellipse cx="36" cy="36" rx="8" ry="4" transform="rotate(-30 36 36)" fill="#fca5a5"/>
+          <rect x="86" y="70" width="22" height="36" rx="5" transform="rotate(-15 97 88)" fill="#ef4444" stroke="#111827" stroke-width="3"/>
+          <polygon points="90,72 104,70 95,56" fill="#dc2626" stroke="#111827" stroke-width="3"/>
+        </svg>`,
+        pig: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path d="M92 74 C106 70 106 58 98 62 C92 65 98 76 106 72" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
+          <rect x="36" y="84" width="12" height="18" rx="5" fill="#f9a8d4" stroke="#111827" stroke-width="3.5"/>
+          <rect x="72" y="84" width="12" height="18" rx="5" fill="#f9a8d4" stroke="#111827" stroke-width="3.5"/>
+          <ellipse cx="28" cy="38" rx="14" ry="10" transform="rotate(-25 28 38)" fill="#f9a8d4" stroke="#111827" stroke-width="4"/>
+          <ellipse cx="92" cy="38" rx="14" ry="10" transform="rotate(25 92 38)" fill="#f9a8d4" stroke="#111827" stroke-width="4"/>
+          <circle cx="60" cy="60" r="36" fill="#fbcfe8" stroke="#111827" stroke-width="4"/>
+          <circle cx="45" cy="50" r="4.5" fill="#111827"/>
+          <circle cx="75" cy="50" r="4.5" fill="#111827"/>
+          <ellipse cx="60" cy="68" rx="16" ry="11" fill="#f472b6" stroke="#111827" stroke-width="3.5"/>
+          <circle cx="54" cy="68" r="3" fill="#111827"/>
+          <circle cx="66" cy="68" r="3" fill="#111827"/>
+        </svg>`,
+        mill: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <polygon points="34,104 44,44 76,44 86,104" fill="#fff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M52 104 L52 84 C52 78 68 78 68 84 L68 104 Z" fill="#b45309" stroke="#111827" stroke-width="3.5"/>
+          <g class="mill-blades">
+            <rect x="55" y="10" width="10" height="80" rx="5" fill="#60a5fa" stroke="#111827" stroke-width="3.5"/>
+            <rect x="20" y="45" width="80" height="10" rx="5" fill="#93c5fd" stroke="#111827" stroke-width="3.5"/>
+            <circle cx="60" cy="50" r="8" fill="#fbbf24" stroke="#111827" stroke-width="3.5"/>
+          </g>
+        </svg>`,
+        kid: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path d="M30 106 C30 86 44 80 60 80 C76 80 90 86 90 106 Z" fill="#22c55e" stroke="#111827" stroke-width="4"/>
+          <path d="M84 88 L102 64" stroke="#ffdfc4" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="102" cy="62" r="7" fill="#ffdfc4" stroke="#111827" stroke-width="3.5"/>
+          <circle cx="60" cy="52" r="30" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
+          <path d="M28 46 C30 20 50 16 64 16 C82 16 92 28 92 46 Z" fill="#2563eb" stroke="#111827" stroke-width="4"/>
+          <rect x="26" y="42" width="76" height="9" rx="4.5" fill="#1d4ed8" stroke="#111827" stroke-width="3.5"/>
+          <circle cx="48" cy="56" r="4.5" fill="#111827"/>
+          <circle cx="72" cy="56" r="4.5" fill="#111827"/>
+          <path d="M50 67 Q60 76 70 67" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      };
+      return svgs[word] || '';
+    }
+
+    // =========================================================
+    // 3. STATE
+    // =========================================================
+    const state = {
+      scope: 'all',
+      showZh: true,
+      showWord: false,
+      currentPlayer: 0,
+      mode: 'home', // 'home' | 'listen' | 'vowel' | 'ending' | 'basket' | 'cards'
+      queue: [],
+      qIndex: 0,
+      target: null,
+      answered: false,
+      locked: false,
+      slowBlend: false,
+    };
+
+    function getPool() {
+      return state.scope === 'all' ? [...WORDS] : WORDS.filter(w => w.vowel === state.scope);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================
+    // 4. WEB AUDIO API BGM (WITH DUCKING) + SFX + SPEECH
+    // =========================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let bgmGain = null;
+    let bgmPlaying = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let sfxEnabled = true;
+    let vol = 0.55;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = vol;
+        masterGain.connect(audioCtx.destination);
+        bgmGain = audioCtx.createGain();
+        bgmGain.gain.value = 1;
+        bgmGain.connect(masterGain);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function setVolume(v) {
+      vol = parseFloat(v);
+      if (masterGain) masterGain.gain.value = vol;
+    }
+
+    function duckBgm(duck) {
+      if (!bgmGain || !audioCtx) return;
+      bgmGain.gain.setTargetAtTime(duck ? 0.25 : 1.0, audioCtx.currentTime, 0.08);
+    }
+
+    function playTone(freq, dur = 0.18, type = 'triangle', gVal = 0.18, delay = 0, toBgm = false) {
+      const ctx = ensureAudio();
+      if (!ctx || !masterGain) return;
+      const t = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gVal, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(toBgm ? bgmGain : masterGain);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    }
+
+    const MELODY = [523, 659, 784, 659, 587, 659, 523, 0, 523, 659, 784, 880, 784, 659, 523, 0];
+    const BASS   = [262, 0,   196, 0,   220, 0,   196, 0, 262, 0,   196, 0,   175, 0,   196, 0];
+
+    function startBgm() {
+      ensureAudio();
+      if (bgmPlaying) return;
+      bgmPlaying = true;
+      bgmStep = 0;
+      bgmTimer = setInterval(() => {
+        if (!bgmPlaying) return;
+        const m = MELODY[bgmStep % MELODY.length];
+        const b = BASS[bgmStep % BASS.length];
+        if (m) playTone(m, 0.22, 'triangle', 0.085, 0, true);
+        if (b) playTone(b, 0.24, 'sine', 0.09, 0, true);
+        bgmStep++;
+      }, 254);
+      updateAudioButtons();
+    }
+    function stopBgm() {
+      bgmPlaying = false;
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+      updateAudioButtons();
+    }
+    function toggleBgm() { bgmPlaying ? stopBgm() : startBgm(); }
+    function toggleSfx() { sfxEnabled = !sfxEnabled; updateAudioButtons(); if (sfxEnabled) sfxPop(); }
+
+    function updateAudioButtons() {
+      document.getElementById('btn-bgm').textContent = bgmPlaying ? '🎵 開' : '🔇 關';
+      document.getElementById('btn-sfx').textContent = sfxEnabled ? '🔔 開' : '🔕 關';
+    }
+
+    function sfxPop() { if (sfxEnabled) { playTone(540, 0.07, 'sine', 0.16); } }
+    function sfxTurn() { if (sfxEnabled) { playTone(659, 0.1, 'triangle', 0.12); } }
+    function sfxCorrect() {
+      if (!sfxEnabled) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.2, i * 0.07));
+    }
+    function sfxWrong() {
+      if (!sfxEnabled) return;
+      playTone(250, 0.16, 'sine', 0.14);
+      playTone(205, 0.2, 'sine', 0.12, 0.09);
+    }
+    function sfxFanfare() {
+      if (!sfxEnabled) return;
+      [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.26, 'triangle', 0.22, i * 0.1));
+    }
+
+    function speakText(text, rate = 0.85, cb = null) {
+      if (!('speechSynthesis' in window)) { if (cb) cb(); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        u.pitch = 1.06;
+        const voices = window.speechSynthesis.getVoices();
+        const v = voices.find(x => x.lang === 'en-US') || voices.find(x => x.lang.startsWith('en'));
+        if (v) u.voice = v;
+        duckBgm(true);
+        u.onend = () => { duckBgm(false); if (cb) cb(); };
+        u.onerror = () => { duckBgm(false); if (cb) cb(); };
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        duckBgm(false);
+        if (cb) cb();
+      }
+    }
+
+    function speakWord(item, slow = false) {
+      if (!item) return;
+      if (!slow) speakText(item.word, 0.85);
+      else speakText(item.onset, 0.65, () => setTimeout(() => speakText(item.rime, 0.65, () => setTimeout(() => speakText(item.word, 0.72), 200)), 200));
+    }
+
+    // =========================================================
+    // 5. CONFETTI
+    // =========================================================
+    const cCanvas = document.getElementById('confetti-canvas');
+    const cCtx = cCanvas.getContext('2d');
+    let confetti = [];
+    let raf = null;
+
+    function resizeC() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeC);
+    resizeC();
+
+    function fireConfetti(n = 36) {
+      const cols = ['#e11d48', '#f59e0b', '#10b981', '#2563eb', '#ec4899', '#fbbf24'];
+      for (let i = 0; i < n; i++) {
+        confetti.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight * 0.42,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.9) * 12,
+          s: 6 + Math.random() * 6,
+          c: cols[Math.floor(Math.random() * cols.length)],
+          l: 1,
+        });
+      }
+      if (!raf) loopC();
+    }
+    function loopC() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      confetti.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.3; p.l -= 0.018;
+        cCtx.globalAlpha = Math.max(0, p.l);
+        cCtx.fillStyle = p.c;
+        cCtx.fillRect(p.x, p.y, p.s, p.s * 0.7);
+      });
+      cCtx.globalAlpha = 1;
+      confetti = confetti.filter(p => p.l > 0);
+      raf = confetti.length ? requestAnimationFrame(loopC) : null;
+    }
+
+    // =========================================================
+    // 6. PLAYER BAR & CONTROLS
+    // =========================================================
+    function renderPlayers() {
+      const grid = document.getElementById('players-grid');
+      grid.innerHTML = '';
+      PLAYERS.forEach((p, idx) => {
+        const isActive = idx === state.currentPlayer;
+        const card = document.createElement('button');
+        card.className = `player-card ${isActive ? 'active' : ''}`;
+        card.style.borderColor = isActive ? p.color : '#cbd5e1';
+        card.style.background = isActive ? p.bg : '#ffffff';
+        card.innerHTML = `
+          <div class="player-avatar" style="border-color:${p.color}">${getPlayerAvatarSVG(p.id)}</div>
+          <div class="player-info">
+            <div class="player-name">${p.name}</div>
+            <div class="player-meta"><span>⭐ ${p.score}</span></div>
+            <span class="player-turn-pill">▲ 輪到你</span>
+          </div>
+        `;
+        card.onclick = () => {
+          state.currentPlayer = idx;
+          sfxTurn();
+          renderPlayers();
+        };
+        grid.appendChild(card);
+      });
+      const cur = PLAYERS[state.currentPlayer];
+      document.getElementById('turn-callout').textContent = `🎯 現在輪到：${cur.name}！`;
+      document.getElementById('turn-callout').style.borderLeft = `6px solid ${cur.color}`;
+    }
+
+    function prevPlayer() {
+      state.currentPlayer = (state.currentPlayer - 1 + PLAYERS.length) % PLAYERS.length;
+      sfxTurn();
+      renderPlayers();
+    }
+    function nextPlayer() {
+      state.currentPlayer = (state.currentPlayer + 1) % PLAYERS.length;
+      sfxTurn();
+      renderPlayers();
+    }
+
+    function setFeedback(text, color = '#111827') {
+      const el = document.getElementById('footer-feedback');
+      el.textContent = text;
+      el.style.color = color;
+    }
+
+    function setProgress(text) {
+      document.getElementById('footer-progress').textContent = text;
+    }
+
+    // Top bar toggles
+    function setScope(s) {
+      sfxPop();
+      state.scope = s;
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        const active = btn.dataset.scope === s;
+        btn.className = 'scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm' +
+          (btn.dataset.scope !== 'all' ? ' font-phonics' : '') +
+          (active ? ' bg-amber-300 border-amber-500' : '');
+      });
+      if (state.mode === 'cards') renderCardsMode();
+      else if (state.mode !== 'home') startMode(state.mode);
+    }
+
+    function toggleZh() {
+      sfxPop();
+      state.showZh = !state.showZh;
+      const b = document.getElementById('btn-zh');
+      b.textContent = `中文提示 ${state.showZh ? '開' : '關'}`;
+      b.className = `toy-btn px-2.5 py-1 text-xs sm:text-sm ${state.showZh ? 'bg-emerald-100 border-emerald-400' : ''}`;
+      if (state.mode !== 'home') renderCurrentStage();
+    }
+
+    function toggleShowWord() {
+      sfxPop();
+      state.showWord = !state.showWord;
+      const b = document.getElementById('btn-show-word');
+      b.textContent = `單字顯示 ${state.showWord ? '開' : '關'}`;
+      b.className = `toy-btn px-2.5 py-1 text-xs sm:text-sm ${state.showWord ? 'bg-sky-100 border-sky-400' : ''}`;
+      if (state.mode === 'listen') renderListenMode();
+    }
+
+    function dismissWelcome(withMusic) {
+      ensureAudio();
+      document.getElementById('modal-welcome').classList.add('hidden');
+      if (withMusic) startBgm();
+      sfxPop();
+    }
+
+    function openAwardModal() {
+      sfxFanfare();
+      fireConfetti(60);
+      const sorted = [...PLAYERS].sort((a, b) => b.score - a.score);
+      const list = document.getElementById('podium-list');
+      const medals = ['🥇', '🥈', '🥉', '🎀'];
+      list.innerHTML = sorted.map((p, i) => `
+        <div class="rounded-2xl border-4 p-3 flex items-center gap-3" style="border-color:${p.color}; background:${p.bg}">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2 shrink-0" style="border-color:${p.color}">${getPlayerAvatarSVG(p.id)}</div>
+          <div class="text-left">
+            <div class="text-lg font-black text-[#111827]">${medals[i]} ${p.name}</div>
+            <div class="text-base font-bold text-[#111827]">⭐ ${p.score} 顆星星</div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('modal-award').classList.remove('hidden');
+    }
+
+    function closeAwardModal(resetScores) {
+      sfxPop();
+      if (resetScores) {
+        PLAYERS.forEach(p => p.score = 0);
+        state.currentPlayer = 0;
+        renderPlayers();
+      }
+      document.getElementById('modal-award').classList.add('hidden');
+      goHome();
+    }
+
+    // =========================================================
+    // 7. NAVIGATION & GAME MODES
+    // =========================================================
+    function goHome() {
+      sfxPop();
+      state.mode = 'home';
+      document.getElementById('btn-skip').classList.add('hidden');
+      document.getElementById('btn-next-q').classList.add('hidden');
+      setProgress('歡迎來到拼讀派對！');
+      setFeedback('點一張遊戲卡片開始玩吧～');
+      renderHome();
+    }
+
+    function startMode(mode) {
+      sfxPop();
+      state.mode = mode;
+      state.queue = shuffle(getPool());
+      state.qIndex = 0;
+      state.answered = false;
+      state.locked = false;
+
+      if (mode === 'cards') {
+        document.getElementById('btn-skip').classList.add('hidden');
+        document.getElementById('btn-next-q').classList.add('hidden');
+        renderCardsMode();
+        return;
+      }
+
+      document.getElementById('btn-skip').classList.remove('hidden');
+      document.getElementById('btn-next-q').classList.remove('hidden');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      if (state.qIndex >= state.queue.length) {
+        openAwardModal();
+        return;
+      }
+      state.target = state.queue[state.qIndex];
+      state.answered = false;
+      state.locked = false;
+      setProgress(`第 ${state.qIndex + 1} / ${state.queue.length} 題`);
+      setFeedback(`輪到 ${PLAYERS[state.currentPlayer].name} 作答喔！`);
+      renderCurrentStage();
+      setTimeout(() => speakWord(state.target), 180);
+    }
+
+    function renderCurrentStage() {
+      if (state.mode === 'listen') renderListenMode();
+      else if (state.mode === 'vowel') renderVowelMode();
+      else if (state.mode === 'ending') renderEndingMode();
+      else if (state.mode === 'basket') renderBasketMode();
+      else if (state.mode === 'cards') renderCardsMode();
+    }
+
+    function skipQuestion() {
+      sfxPop();
+      state.qIndex++;
+      nextPlayer();
+      loadQuestion();
+    }
+
+    function goNextQuestion() {
+      sfxPop();
+      state.qIndex++;
+      nextPlayer();
+      loadQuestion();
+    }
+
+    function handleCorrect(btnEl) {
+      state.answered = true;
+      state.locked = true;
+      PLAYERS[state.currentPlayer].score += 1;
+      renderPlayers();
+      sfxCorrect();
+      fireConfetti(38);
+      speakWord(state.target);
+      if (btnEl) btnEl.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-50');
+      setFeedback(`太棒了 ${PLAYERS[state.currentPlayer].name}！答對「${state.target.word}」⭐ +1`, '#059669');
+    }
+
+    function handleWrong(el) {
+      sfxWrong();
+      if (el) {
+        el.classList.remove('anim-wiggle');
+        void el.offsetWidth;
+        el.classList.add('anim-wiggle');
+      }
+      setFeedback('再試一次喔！你快找到囉～', '#d97706');
+    }
+
+    // ---------- HOME SCREEN ----------
+    function renderHome() {
+      const stage = document.getElementById('row-stage');
+      stage.innerHTML = `
+        <div class="text-center">
+          <h2 class="text-xl sm:text-2xl font-black text-[#111827]">選擇今天要玩的拼讀遊戲</h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">目前範圍：${state.scope === 'all' ? '全部 15 個單字' : 'Short ' + state.scope}</p>
+        </div>
+        <div class="home-grid">
+          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#ffe4e6] border-[#fb7185]" onclick="startMode('listen')">
+            <span class="text-4xl">🎵</span>
+            <span class="text-lg font-black text-[#111827]">聽音選圖</span>
+            <span class="text-xs font-bold text-slate-700">聽發音選圖片</span>
+          </button>
+          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#fef3c7] border-[#fbbf24]" onclick="startMode('vowel')">
+            <span class="text-4xl">🔤</span>
+            <span class="text-lg font-black text-[#111827]">補上母音</span>
+            <span class="text-xs font-bold text-slate-700">填入 a / e / i</span>
+          </button>
+          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#dbeafe] border-[#60a5fa]" onclick="startMode('ending')">
+            <span class="text-4xl">🧩</span>
+            <span class="text-lg font-black text-[#111827]">字尾拼拼樂</span>
+            <span class="text-xs font-bold text-slate-700">找出正確字尾</span>
+          </button>
+          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#d1fae5] border-[#34d399]" onclick="startMode('basket')">
+            <span class="text-4xl">🧺</span>
+            <span class="text-lg font-black text-[#111827]">母音分類籃</span>
+            <span class="text-xs font-bold text-slate-700">丟進 a / e / i 籃子</span>
+          </button>
+          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#f3e8ff] border-[#c084fc]" onclick="startMode('cards')">
+            <span class="text-4xl">✨</span>
+            <span class="text-lg font-black text-[#111827]">單字閃卡派對</span>
+            <span class="text-xs font-bold text-slate-700">點一下大聲朗讀</span>
+          </button>
+        </div>
+      `;
+    }
+
+    // ---------- MODE 1: LISTEN & PICK ----------
+    function renderListenMode() {
+      const t = state.target;
+      if (!t) return;
+      if (!window._listenOpts || window._listenTarget !== t.word) {
+        window._listenTarget = t.word;
+        const others = shuffle(WORDS.filter(w => w.word !== t.word)).slice(0, 2);
+        window._listenOpts = shuffle([t, ...others]);
+      }
+      const stage = document.getElementById('row-stage');
+      stage.innerHTML = `
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button class="toy-btn px-5 py-2.5 text-base sm:text-lg bg-amber-300 border-amber-500" onclick="speakWord(state.target, false)">🔊 再聽一次</button>
+          <button class="toy-btn px-4 py-2.5 text-base bg-sky-200 border-sky-400" onclick="speakWord(state.target, true)">🐢 慢慢拼讀</button>
+        </div>
+        ${state.showZh ? `<div class="text-base font-black text-slate-700">提示：${t.zh}</div>` : ''}
+        <div class="choice-grid" id="listen-grid"></div>
+      `;
+      const grid = document.getElementById('listen-grid');
+      window._listenOpts.forEach(item => {
+        const th = VOWEL_THEME[item.vowel];
+        const card = document.createElement('button');
+        card.className = 'toy-btn p-3 flex flex-col items-center justify-center gap-2 anim-pop';
+        card.style.borderColor = th.bd;
+        card.innerHTML = `
+          <div class="stage-svg-box" style="width:clamp(80px,18vw,140px); height:clamp(74px,16vh,130px);">${getWordSVG(item.word)}</div>
+          <div class="font-phonics text-2xl sm:text-3xl font-bold" style="color:${state.showWord || state.answered ? th.main : 'transparent'}">${item.word}</div>
+        `;
+        card.onclick = () => {
+          if (state.locked) return;
+          if (item.word === t.word) {
+            handleCorrect(card);
+            card.querySelector('.font-phonics').style.color = th.main;
+          } else handleWrong(card);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    // ---------- MODE 2: FILL A / E / I ----------
+    function renderVowelMode() {
+      const t = state.target;
+      if (!t) return;
+      const rest = t.rime.slice(1);
+      const stage = document.getElementById('row-stage');
+      stage.innerHTML = `
+        <div class="bg-white border-4 border-amber-200 rounded-3xl px-6 py-4 flex flex-col items-center gap-2 shadow-sm w-[min(100%,520px)]">
+          <div class="stage-svg-box">${getWordSVG(t.word)}</div>
+          ${state.showZh ? `<div class="text-base font-black text-slate-700">${t.zh}</div>` : ''}
+          <div class="font-phonics flex items-center justify-center gap-2 text-5xl sm:text-6xl font-bold text-[#111827]">
+            <span>${t.onset}</span>
+            <span id="vowel-slot" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border-4 border-dashed border-amber-400 bg-amber-50 text-amber-600">${state.answered ? t.vowel : ''}</span>
+            <span>${rest}</span>
+          </div>
+          <div class="flex gap-2 mt-1">
+            <button class="toy-btn px-3 py-1 text-sm bg-amber-200 border-amber-400" onclick="speakWord(state.target, false)">🔊 再聽一次</button>
+            <button class="toy-btn px-3 py-1 text-sm bg-sky-200 border-sky-400" onclick="speakWord(state.target, true)">🐢 慢慢拼讀</button>
+          </div>
+        </div>
+        <div class="choice-grid" style="width:min(100%, 480px);">
+          ${['a','e','i'].map(v => {
+            const th = VOWEL_THEME[v];
+            return `<button class="toy-btn font-phonics text-4xl sm:text-5xl font-bold py-3" style="background:${th.bg}; border-color:${th.bd}; color:${th.main};" onclick="checkVowelChoice('${v}', this)">${v}</button>`;
+          }).join('')}
+        </div>
+      `;
+    }
+    function checkVowelChoice(v, btn) {
+      if (state.locked) return;
+      const slot = document.getElementById('vowel-slot');
+      if (v === state.target.vowel) {
+        const th = VOWEL_THEME[v];
+        slot.textContent = v;
+        slot.style.borderStyle = 'solid';
+        slot.style.borderColor = th.bd;
+        slot.style.background = th.bg;
+        slot.style.color = th.main;
+        handleCorrect(btn);
+      } else {
+        handleWrong(slot);
+      }
+    }
+
+    // ---------- MODE 3: FIND THE ENDING ----------
+    function renderEndingMode() {
+      const t = state.target;
+      if (!t) return;
+      if (!window._endOpts || window._endTarget !== t.word) {
+        window._endTarget = t.word;
+        const others = shuffle(ALL_RIMES.filter(r => r !== t.rime)).slice(0, 2);
+        window._endOpts = shuffle([t.rime, ...others]);
+      }
+      const stage = document.getElementById('row-stage');
+      stage.innerHTML = `
+        <div class="bg-white border-4 border-sky-200 rounded-3xl px-6 py-4 flex flex-col items-center gap-2 shadow-sm w-[min(100%,520px)]">
+          <div class="stage-svg-box">${getWordSVG(t.word)}</div>
+          ${state.showZh ? `<div class="text-base font-black text-slate-700">${t.zh}</div>` : ''}
+          <div class="font-phonics flex items-center justify-center gap-2 text-5xl sm:text-6xl font-bold text-[#111827]">
+            <span>${t.onset}</span>
+            <span id="ending-slot" class="inline-flex items-center justify-center min-w-[96px] h-16 px-3 rounded-2xl border-4 border-dashed border-sky-400 bg-sky-50 text-sky-600">${state.answered ? t.rime : '?'}</span>
+          </div>
+          <button class="toy-btn px-4 py-1 text-sm bg-amber-200 border-amber-400" onclick="speakWord(state.target, true)">🐢 慢慢拼讀</button>
+        </div>
+        <div class="choice-grid" style="width:min(100%, 560px);">
+          ${window._endOpts.map(r => `
+            <button class="toy-btn font-phonics text-3xl sm:text-4xl font-bold py-3 bg-white border-sky-400 text-[#111827]" onclick="checkEndingChoice('${r}', this)">${r}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+    function checkEndingChoice(r, btn) {
+      if (state.locked) return;
+      const slot = document.getElementById('ending-slot');
+      if (r === state.target.rime) {
+        const th = VOWEL_THEME[state.target.vowel];
+        slot.textContent = r;
+        slot.style.borderStyle = 'solid';
+        slot.style.borderColor = th.bd;
+        slot.style.background = th.bg;
+        slot.style.color = th.main;
+        handleCorrect(btn);
+      } else {
+        handleWrong(slot);
+      }
+    }
+
+    // ---------- MODE 4: VOWEL BASKET ----------
+    function renderBasketMode() {
+      const t = state.target;
+      if (!t) return;
+      const stage = document.getElementById('row-stage');
+      stage.innerHTML = `
+        <div class="bg-white border-4 border-emerald-200 rounded-3xl px-6 py-4 flex flex-col items-center gap-2 shadow-sm w-[min(100%,520px)]">
+          <div class="stage-svg-box">${getWordSVG(t.word)}</div>
+          <div class="font-phonics text-4xl sm:text-5xl font-bold text-[#111827]">${t.word}</div>
+          ${state.showZh ? `<div class="text-base font-black text-slate-700">${t.zh}</div>` : ''}
+          <button class="toy-btn px-4 py-1 text-sm bg-amber-200 border-amber-400" onclick="speakWord(state.target, false)">🔊 再聽一次</button>
+        </div>
+        <div class="choice-grid" style="width:min(100%, 660px);">
+          ${['a','e','i'].map(v => {
+            const th = VOWEL_THEME[v];
+            return `
+              <button class="toy-btn py-3 px-2 flex flex-col items-center gap-1" style="background:${th.bg}; border-color:${th.bd}; color:${th.main};" onclick="checkBasket('${v}', this)">
+                <span class="text-2xl">🧺</span>
+                <span class="font-phonics text-4xl font-bold leading-none">${v}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    function checkBasket(v, btn) {
+      if (state.locked) return;
+      if (v === state.target.vowel) handleCorrect(btn);
+      else handleWrong(btn);
+    }
+
+    // ---------- MODE 5: WORD CARDS PARTY ----------
+    function renderCardsMode() {
+      const list = getPool();
+      setProgress(`閃卡派對｜共 ${list.length} 張`);
+      setFeedback('點卡片會大聲朗讀喔！');
+      const stage = document.getElementById('row-stage');
+      stage.innerHTML = `<div class="wall-grid" id="cards-wall"></div>`;
+      const wall = document.getElementById('cards-wall');
+      list.forEach(item => {
+        const th = VOWEL_THEME[item.vowel];
+        const card = document.createElement('button');
+        card.className = 'toy-btn p-2.5 flex flex-col items-center gap-1.5 anim-pop';
+        card.style.borderColor = th.bd;
+        card.style.background = th.bg;
+        card.innerHTML = `
+          <div style="width:74px; height:68px;">${getWordSVG(item.word)}</div>
+          <div class="font-phonics text-2xl font-bold leading-none">
+            <span class="text-[#111827]">${item.onset}</span><span style="color:${th.main}">${item.rime}</span>
+          </div>
+          ${state.showZh ? `<div class="text-xs font-black text-slate-700">${item.zh}</div>` : ''}
+        `;
+        card.onclick = () => {
+          sfxPop();
+          speakWord(item, false);
+          card.classList.remove('anim-pop');
+          void card.offsetWidth;
+          card.classList.add('anim-pop');
+          setFeedback(`正在朗讀：${item.onset} + ${item.rime} = ${item.word}（${item.zh}）`);
+        };
+        wall.appendChild(card);
+      });
+    }
+
+    // Init
+    renderPlayers();
+    renderHome();
+  </script>
+</body>
+</html>
