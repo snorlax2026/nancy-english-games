@@ -3,32 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>小熊拼讀派對｜Lesson 1–8</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Andika (single-story a & g for early literacy) + Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
-
+  <title>小熊拼讀派對｜Phonics Kids 3 (Lesson 1–20)</title>
   <style>
     :root {
-      --bg-cream: #fffdf7;
-      --ink: #1e293b;
-      --ink-strong: #111827;
-      --font-ui: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-      --font-phonics: 'Andika', 'Century Gothic', 'Comic Sans MS', sans-serif;
+      --bg-cream: #fffdf6;
+      --ink: #1f2937;
+      --ink-black: #000000;
+      --font-ui: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      --font-phonics: "Century Gothic", "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif;
 
-      /* Short vowel color tokens (high contrast) */
+      /* 5 Short Vowel High-Contrast Colors */
       --va: #e11d48; --va-bg: #ffe4e6; --va-bd: #fb7185;
-      --ve: #d97706; --ve-bg: #fef3c7; --ve-bd: #fbbf24;
+      --ve: #059669; --ve-bg: #d1fae5; --ve-bd: #34d399;
       --vi: #2563eb; --vi-bg: #dbeafe; --vi-bd: #60a5fa;
-
-      /* Player tokens */
-      --p-roy: #0284c7;   --p-roy-bg: #e0f2fe;
-      --p-mark: #059669;  --p-mark-bg: #d1fae5;
-      --p-chloe: #db2777; --p-chloe-bg: #fce7f3;
-      --p-ollie: #d97706; --p-ollie-bg: #fef3c7;
+      --vo: #ea580c; --vo-bg: #ffedd5; --vo-bd: #fb923c;
+      --vu: #7c3aed; --vu-bg: #ede9fe; --vu-bd: #a78bfa;
     }
 
     * {
@@ -41,12 +30,30 @@
       margin: 0;
       padding: 0;
       width: 100%;
+      height: 100%;
       background: var(--bg-cream);
       color: var(--ink);
       font-family: var(--font-ui);
     }
 
-    /* 4-Row Anti-Overlap App Shell */
+    .font-phonics {
+      font-family: var(--font-phonics);
+      letter-spacing: 0.02em;
+    }
+
+    /* Slim friendly scrollbars for inner panels */
+    .color-thumb-list::-webkit-scrollbar,
+    .color-tools-panel::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .color-thumb-list::-webkit-scrollbar-thumb,
+    .color-tools-panel::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    /* ==================== 3-ROW NO-OVERLAP NORMAL FLOW SHELL ==================== */
     .app-shell {
       height: 100dvh;
       max-height: 100dvh;
@@ -55,26 +62,43 @@
       flex-direction: column;
       overflow: hidden;
       background:
-        radial-gradient(circle at 12% 10%, #fef9c3 0%, transparent 32%),
-        radial-gradient(circle at 88% 12%, #e0f2fe 0%, transparent 30%),
+        radial-gradient(circle at 6% 8%, #fef3c7 0%, transparent 28%),
+        radial-gradient(circle at 94% 10%, #e0f2fe 0%, transparent 26%),
+        radial-gradient(circle at 50% 95%, #fce7f3 0%, transparent 24%),
         var(--bg-cream);
     }
 
-    @media (max-height: 620px), (max-width: 600px) {
+    /* 僅在窄螢幕或極矮視窗退回整頁捲動，一般 Chrome 視窗鎖定 100dvh */
+    @media (max-width: 760px), (max-height: 400px) {
       .app-shell {
-        min-height: 100dvh;
         height: auto;
+        min-height: 100dvh;
         max-height: none;
         overflow-y: auto;
       }
     }
 
-    .font-phonics {
-      font-family: var(--font-phonics);
-      letter-spacing: 0.02em;
+    /* Tactile Bubbly Buttons */
+    .toy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--ink-black);
+      font-family: var(--font-ui);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.09s ease, border-bottom-width 0.09s ease, background 0.12s ease;
     }
+    .toy-btn:hover { transform: translateY(-1px); }
+    .toy-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .toy-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
 
-    /* Row 1: Compact Top Control Bar */
+    /* ROW 1: TOP HEADER BAR */
     .row-top {
       flex: 0 0 auto;
       display: flex;
@@ -82,641 +106,1447 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 4px 10px;
       background: #ffffff;
-      border-bottom: 3px solid #fde68a;
+      border-bottom: 2.5px solid #fde68a;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      z-index: 20;
     }
-
-    /* Row 2: 4-Player Score & Turn Row (NEVER overlapping) */
-    .row-players {
-      flex: 0 0 auto;
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink-black);
+      white-space: nowrap;
+    }
+    .progress-btn {
+      padding: 3px 9px;
+      font-size: 12px;
+      background: #fde68a;
+      border-color: #eab308;
+      white-space: nowrap;
+    }
+    .audio-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      gap: 4px;
+    }
+    .audio-btn {
+      padding: 3px 8px;
+      font-size: 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .vol-slider {
+      width: 64px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
+    /* ROW 2: DEDICATED 4-PLAYER BAR */
+    .row-players {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: 6px;
+      padding: 3px 10px;
       background: #fffbeb;
       border-bottom: 2px solid #fde68a;
+      align-items: stretch;
+      z-index: 15;
     }
-
-    .players-grid {
-      flex: 1 1 540px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .players-grid {
+    @media (max-width: 760px) {
+      .row-players {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .reset-scores-btn {
+        grid-column: span 2;
       }
     }
 
     .player-card {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 8px;
-      border-radius: 16px;
+      gap: 6px;
+      padding: 2px 7px;
+      border-radius: 12px;
       border: 3px solid #cbd5e1;
       background: #ffffff;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
       min-width: 0;
-      text-align: left;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
     }
-    .player-card:hover { transform: translateY(-1px); }
     .player-card.active {
-      border-width: 4px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      transform: translateY(-2px);
+      border-width: 3px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.28);
+      animation: turnBounce 1.8s ease-in-out infinite;
     }
-
+    .player-card.absent {
+      opacity: 0.45;
+      filter: grayscale(0.75);
+      border-style: dashed;
+    }
+    @keyframes turnBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
     .player-avatar {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
       border-radius: 999px;
       overflow: hidden;
-      background: #ffffff;
-      border: 2px solid rgba(17, 24, 39, 0.1);
+      border: 2.5px solid #111827;
+      background: #fff;
+      cursor: pointer;
     }
     .player-info {
+      flex: 1 1 auto;
       min-width: 0;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.1;
     }
     .player-name {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 900;
-      color: var(--ink-strong);
+      color: var(--ink-black);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    .player-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
+      gap: 3px;
     }
-    .player-turn-pill {
-      display: none;
+    .player-score-line {
       font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .turn-badge {
+      display: none;
+      font-size: 9px;
       font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
       background: #111827;
       color: #fef08a;
-      margin-top: 1px;
-      width: fit-content;
+      padding: 1px 5px;
+      border-radius: 999px;
     }
-    .player-card.active .player-turn-pill {
+    .player-card.active .turn-badge {
       display: inline-block;
     }
-
-    .turn-callout {
+    .absent-toggle {
       flex: 0 0 auto;
-      background: #111827;
-      color: #fef08a;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 15px;
-      font-weight: 900;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+    }
+    .player-card.absent .absent-toggle {
+      background: #fee2e2;
+      border-color: #f87171;
+      color: #b91c1c;
+    }
+    .reset-scores-btn {
+      padding: 2px 8px;
+      font-size: 11px;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      white-space: nowrap;
     }
 
-    /* Row 3: Main Game Stage */
-    .row-stage {
-      flex: 1 1 auto;
+    /* ROW 3: GAME NAV + STAGE */
+    .row-main {
+      flex: 1 1 0;
       min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: clamp(8px, 1.5vh, 16px) clamp(10px, 2vw, 24px);
-      gap: clamp(8px, 1.5vh, 14px);
+      overflow: hidden;
     }
-
-    /* Row 4: Fixed Inline Footer Status & Controls */
-    .row-footer {
-      flex: 0 0 auto;
-      min-height: 52px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      background: #ffffff;
-      border-top: 3px solid #fde68a;
-    }
-
-    /* Reusable Tactile Buttons */
-    .toy-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      border: 2px solid #e2e8f0;
-      border-bottom-width: 4px;
-      border-radius: 14px;
-      background: #ffffff;
-      color: var(--ink-strong);
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.1s ease, border-bottom-width 0.1s ease;
-    }
-    .toy-btn:hover { transform: translateY(-1px); }
-    .toy-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
-
-    .stage-svg-box {
-      width: clamp(120px, 24vw, 200px);
-      height: clamp(100px, 21vh, 175px);
-      flex-shrink: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .choice-grid {
-      width: min(100%, 920px);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(8px, 1.5vw, 18px);
-    }
-    @media (max-width: 520px) {
-      .choice-grid.cols-3-stack {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (max-width: 760px), (max-height: 400px) {
+      .row-main {
+        flex: 0 0 auto;
+        overflow: visible;
       }
     }
 
-    .home-grid {
-      width: min(100%, 980px);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
-      gap: clamp(10px, 1.6vw, 16px);
+    .mode-nav {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .mode-nav::-webkit-scrollbar { height: 4px; }
+    .mode-nav::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    .mode-pill {
+      position: relative;
+      padding: 3px 10px;
+      font-size: 12.5px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .mode-pill.active {
+      background: #fef08a;
+      border-color: #eab308;
+      color: var(--ink-black);
+    }
+    .new-tag {
+      font-size: 9px;
+      font-weight: 900;
+      background: #ef4444;
+      color: #ffffff;
+      padding: 1px 4px;
+      border-radius: 999px;
+      margin-left: 2px;
+      letter-spacing: 0.03em;
     }
 
-    .wall-grid {
-      width: min(100%, 1040px);
+    .game-stage {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 8px;
+      gap: 6px;
+      position: relative;
+    }
+    @media (max-width: 760px), (max-height: 400px) {
+      .game-stage {
+        flex: 0 0 auto;
+        overflow: visible;
+        min-height: 440px;
+      }
+    }
+
+    /* ==================== SHARED STAGE COMPONENTS ==================== */
+    .stage-svg-box {
+      width: clamp(92px, 21vh, 175px);
+      height: clamp(86px, 19vh, 155px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-box {
+      background: #ffffff;
+      border: 4px solid #fde68a;
+      border-radius: 24px;
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+      width: min(100%, 440px);
+    }
+    .listen-grid {
+      width: min(100%, 880px);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
+    }
+    .memory-grid {
+      width: min(100%, 860px);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .mem-card {
+      height: clamp(72px, 14vh, 120px);
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 5px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mem-card.face-down {
+      background: linear-gradient(135deg, #fde68a 0%, #fca5a5 100%);
+      border-color: #f59e0b;
+    }
+    .mem-card.matched {
+      background: #d1fae5;
+      border-color: #10b981;
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    /* 2P Listening PK */
+    .pk-wrap {
+      width: 100%;
+      flex: 1 1 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      min-height: 0;
+    }
+    @media (max-width: 640px) {
+      .pk-wrap { grid-template-columns: 1fr; }
+    }
+    .pk-side {
+      border: 4px solid #cbd5e1;
+      border-radius: 20px;
+      background: #ffffff;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+    }
+    .pk-grid {
+      flex: 1 1 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    /* ==================== GAME 7: PHONICS TIC-TAC-TOE ==================== */
+    .ttt-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 0;
+    }
+    .ttt-topbar {
+      width: min(100%, 840px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+    .ttt-board-wrap {
+      position: relative;
+      width: min(calc(100dvh - 215px), 460px, 92vw);
+      height: min(calc(100dvh - 215px), 460px, 92vw);
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 1;
+    }
+    .ttt-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .ttt-cell {
+      position: relative;
+      border-radius: 18px;
+      border: 3.5px solid #cbd5e1;
+      border-bottom-width: 5px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .ttt-cell:hover:not(.claimed) { transform: translateY(-2px); background: #fffbeb; }
+    .ttt-cell.claimed { cursor: default; }
+    .ttt-cell-svg {
+      width: 72%;
+      height: 68%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .ttt-mark-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(40px, 9vh, 76px);
+      font-weight: 900;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.88);
+      animation: popIn 0.25s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .ttt-win-line-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .win-stroke {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawWinLine 0.45s ease forwards;
+    }
+    @keyframes drawWinLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ==================== GAME 8: PHONICS COLORING STUDIO ==================== */
+    .color-studio {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr) 312px;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 8px;
+      min-height: 0;
+      overflow: hidden;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .color-studio {
+        grid-template-columns: 116px minmax(0, 1fr) 258px;
+      }
+    }
+    @media (max-width: 760px) {
+      .color-studio {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+    }
+
+    .color-word-strip {
+      background: #ffffff;
+      border: 3px solid #fde68a;
+      border-radius: 16px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .color-strip-nav {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 3px;
+    }
+    .color-thumb-list {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
+      gap: 4px;
+      padding-right: 2px;
+    }
+    @media (max-width: 960px) {
+      .color-thumb-list {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 760px) {
+      .color-word-strip {
+        height: auto;
+      }
+      .color-thumb-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 3px;
+      }
+    }
+    .color-thumb {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3px 2px;
+      border-radius: 11px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+    .color-thumb.active {
+      background: #fef08a;
+      border-color: #eab308;
+    }
+    .color-thumb.done::after {
+      content: '⭐';
+      position: absolute;
+      top: 1px;
+      right: 2px;
+      font-size: 10px;
+    }
+
+    .color-canvas-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .paper-slot {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .paper-card {
+      position: relative;
+      width: min(calc(100dvh - 180px), 480px, 100%);
+      height: min(calc(100dvh - 180px), 480px, 100%);
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 4px solid #1f2937;
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .paper-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .paper-svg-layer .colorable {
+      cursor: pointer;
+      transition: fill 0.12s ease;
+    }
+    .paper-canvas-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      touch-action: none;
+    }
+    .paper-seal {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      background: #fde047;
+      border: 3px solid #ca8a04;
+      color: #000000;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transform: rotate(10deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      pointer-events: none;
+    }
+    .paper-bottom-bar {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      line-height: 1.1;
+    }
+    @media (max-width: 760px) {
+      .paper-bottom-bar {
+        flex-wrap: wrap;
+      }
+    }
+
+    .color-tools-panel {
+      background: #ffffff;
+      border: 3px solid #bae6fd;
+      border-radius: 16px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .tool-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .crayon-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 1px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #000000;
+      line-height: 1.1;
+    }
+    .crayon-btn.active {
+      border-color: #000000;
+      border-width: 2.5px;
+      background: #fef9c3;
+      transform: scale(1.04);
+    }
+    .crayon-dot {
+      width: 25px;
+      height: 25px;
+      border-radius: 999px;
+      border: 2px solid #1f2937;
+      margin-bottom: 1px;
+    }
+    @media (max-width: 960px) {
+      .crayon-dot {
+        width: 20px;
+        height: 20px;
+      }
+      .crayon-btn {
+        font-size: 10px;
+      }
+    }
+    .col-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: auto;
+      flex: 0 0 auto;
     }
 
     /* Animations */
     @keyframes popIn {
-      0% { transform: scale(0.86); opacity: 0; }
+      0% { transform: scale(0.84); opacity: 0; }
       70% { transform: scale(1.04); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .anim-pop { animation: popIn 0.28s cubic-bezier(.34,1.56,.64,1) both; }
-
-    @keyframes gentleWiggle {
+    .anim-pop { animation: popIn 0.26s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes wiggle {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px) rotate(-2deg); }
-      40% { transform: translateX(7px) rotate(2deg); }
-      60% { transform: translateX(-5px) rotate(-1deg); }
-      80% { transform: translateX(5px) rotate(1deg); }
+      25% { transform: translateX(-7px) rotate(-2deg); }
+      50% { transform: translateX(7px) rotate(2deg); }
+      75% { transform: translateX(-4px); }
     }
-    .anim-wiggle { animation: gentleWiggle 0.42s ease; }
+    .anim-wiggle { animation: wiggle 0.36s ease; }
 
-    @keyframes millSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .mill-blades {
-      transform-origin: 60px 50px;
-      animation: millSpin 7s linear infinite;
-    }
-
-    /* Fixed overlays (ONLY welcome, victory, confetti) */
+    /* Modals & Confetti */
     #confetti-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 80;
+      z-index: 95;
     }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 70;
-      background: rgba(15, 23, 42, 0.48);
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.5);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
     .modal-backdrop.hidden { display: none; }
-
-    input[type="range"].vol-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 60px;
-      height: 6px;
-      border-radius: 999px;
-      background: #cbd5e1;
-      outline: none;
+    .modal-card {
+      background: #fffdf6;
+      border: 4px solid #fbbf24;
+      border-radius: 26px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
     }
-    input[type="range"].vol-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #f59e0b;
-      border: 2px solid #fff;
-      cursor: pointer;
+    .drawer-box {
+      background: #fffdf6;
+      border: 4px solid #fbbf24;
+      border-radius: 26px;
+      width: min(100%, 1040px);
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    .drawer-scroll {
+      overflow-y: auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 6px;
+    }
+    .unlearned-word { opacity: 0.52; border-style: dashed !important; }
+
+    /* ==================== A4 MONOCHROME PRINT SHEET ==================== */
+    #print-sheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+      .app-shell, .modal-backdrop, #confetti-canvas { display: none !important; }
+      #print-sheet {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 265mm;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: var(--font-phonics);
+      }
+      .print-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 15pt;
+        font-weight: 700;
+        border-bottom: 2px solid #000;
+        padding-bottom: 6mm;
+      }
+      .print-svg-box {
+        width: 155mm;
+        height: 155mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .print-svg-box svg {
+        width: 100%;
+        height: 100%;
+      }
+      .print-word {
+        font-size: 64pt;
+        font-weight: 700;
+        color: #000000;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+      }
+      .print-sub {
+        font-size: 20pt;
+        font-weight: 700;
+        color: #333333;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Pointer-events: none Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- ==================== 4-ROW ANTI-OVERLAP APP SHELL ==================== -->
+  <!-- Dedicated A4 Print Output Container -->
+  <div id="print-sheet">
+    <div class="print-header">
+      <span>Name: ________________________</span>
+      <span>Date: ________________</span>
+    </div>
+    <div class="print-svg-box" id="print-svg-box"></div>
+    <div style="text-align:center;">
+      <div class="print-word" id="print-word-text">cat</div>
+      <div class="print-sub" id="print-rime-text">(-at) · 貓咪</div>
+    </div>
+    <div style="font-size:11pt; color:#555;">Phonics Kids 3 · 小熊拼讀派對著色練習紙</div>
+  </div>
+
+  <!-- ==================== 3-ROW ANTI-OVERLAP APP SHELL ==================== -->
   <div class="app-shell">
 
-    <!-- ROW 1: Compact Top Control Bar -->
+    <!-- ROW 1: TOP HEADER BAR -->
     <header class="row-top">
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="flex items-center gap-1.5 mr-1">
-          <span class="text-2xl leading-none">🐻</span>
-          <span class="font-black text-base sm:text-lg text-[#111827] whitespace-nowrap">小熊拼讀派對</span>
-        </div>
-        <button class="toy-btn px-2.5 py-1 text-xs sm:text-sm" onclick="goHome()">🏠 首頁</button>
-        <!-- Scope Pills -->
-        <div class="flex flex-wrap items-center gap-1">
-          <button data-scope="all" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm bg-amber-300 border-amber-500" onclick="setScope('all')">全部 15</button>
-          <button data-scope="a" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm font-phonics" onclick="setScope('a')">a</button>
-          <button data-scope="e" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm font-phonics" onclick="setScope('e')">e</button>
-          <button data-scope="i" class="scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm font-phonics" onclick="setScope('i')">i</button>
-        </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="brand-badge">🐻 小熊拼讀派對</span>
+        <button id="btn-open-progress" class="toy-btn progress-btn" onclick="openProgressDrawer()">
+          📅 12/20 Lesson 8 · 15字
+        </button>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button id="btn-zh" class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-emerald-100 border-emerald-400" onclick="toggleZh()">中文提示 開</button>
-        <button id="btn-show-word" class="toy-btn px-2.5 py-1 text-xs sm:text-sm" onclick="toggleShowWord()">單字顯示 關</button>
-        <button id="btn-bgm" class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-amber-100 border-amber-400" onclick="toggleBgm()">🎵 關</button>
-        <div class="hidden sm:flex items-center gap-1 px-2 py-1 bg-slate-100 rounded-xl border border-slate-200">
-          <span class="text-xs">🔉</span>
-          <input type="range" min="0" max="1" step="0.05" value="0.55" class="vol-slider" oninput="setVolume(this.value)" />
-        </div>
-        <button id="btn-sfx" class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-sky-100 border-sky-400" onclick="toggleSfx()">🔔 開</button>
-        <button class="toy-btn px-2.5 py-1 text-xs sm:text-sm bg-yellow-300 border-yellow-500" onclick="openAwardModal()">🏆 頒獎</button>
+      <div class="audio-group">
+        <button id="btn-bgm" class="toy-btn audio-btn" style="background:#fef3c7; border-color:#f59e0b;" onclick="toggleBgm()">🎵 關</button>
+        <button id="btn-track" class="toy-btn audio-btn" style="background:#f1f5f9;" onclick="switchTrack()" title="切換背景音樂">舞曲</button>
+        <input id="vol-slider" class="vol-slider" type="range" min="0" max="1" step="0.05" value="0.55" oninput="setVolume(this.value)" title="音量" />
+        <button id="btn-sfx" class="toy-btn audio-btn" style="background:#e0f2fe; border-color:#38bdf8;" onclick="toggleSfx()">🔔 音效開</button>
+        <button class="toy-btn audio-btn" style="background:#fde047; border-color:#eab308;" onclick="openPodium()">🏆 頒獎</button>
       </div>
     </header>
 
-    <!-- ROW 2: 4-Player Score & Turn Row (NEVER overlapping) -->
-    <section class="row-players" aria-label="玩家計分與輪流">
-      <div class="players-grid" id="players-grid"></div>
-      <div class="turn-callout" id="turn-callout">🎯 現在輪到：Roy！</div>
-    </section>
+    <!-- ROW 2: DEDICATED 4-PLAYER BAR -->
+    <section class="row-players" id="players-row" aria-label="玩家計分與輪替"></section>
 
-    <!-- ROW 3: Main Game Stage -->
-    <main class="row-stage" id="row-stage"></main>
+    <!-- ROW 3: GAME NAV + MAIN STAGE -->
+    <main class="row-main">
+      <nav class="mode-nav" id="mode-nav" aria-label="遊戲模式">
+        <button data-mode="flash"    class="toy-btn mode-pill active" onclick="switchMode('flash')">🃏 單字卡</button>
+        <button data-mode="listen"   class="toy-btn mode-pill" onclick="switchMode('listen')">👂 聽音找圖</button>
+        <button data-mode="vowel"    class="toy-btn mode-pill" onclick="switchMode('vowel')">🔤 缺母音</button>
+        <button data-mode="family"   class="toy-btn mode-pill" onclick="switchMode('family')">🧩 字尾配對</button>
+        <button data-mode="memory"   class="toy-btn mode-pill" onclick="switchMode('memory')">🎴 翻牌賽</button>
+        <button data-mode="pk"       class="toy-btn mode-pill" onclick="switchMode('pk')">⚡ 聽音PK</button>
+        <button data-mode="ttt"      class="toy-btn mode-pill" onclick="switchMode('ttt')">⭕❌ 井字遊戲 <span class="new-tag">NEW</span></button>
+        <button data-mode="coloring" class="toy-btn mode-pill" onclick="switchMode('coloring')">🎨 著色遊戲 <span class="new-tag">NEW</span></button>
+      </nav>
+      <section class="game-stage" id="game-stage"></section>
+    </main>
 
-    <!-- ROW 4: Fixed Inline Footer Status & Controls -->
-    <footer class="row-footer">
-      <div class="flex flex-wrap items-center gap-2 min-w-0">
-        <span id="footer-progress" class="px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-300 text-xs sm:text-sm font-black text-[#111827] whitespace-nowrap">
-          歡迎來到拼讀派對！
-        </span>
-        <span id="footer-feedback" class="text-sm sm:text-base font-black text-[#111827]">
-          點一張遊戲卡片開始玩吧～
-        </span>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button class="toy-btn px-3 py-1.5 text-xs sm:text-sm" onclick="prevPlayer()">⬅ 上一位</button>
-        <button class="toy-btn px-3 py-1.5 text-xs sm:text-sm" onclick="nextPlayer()">下一位 ➔</button>
-        <button id="btn-skip" class="toy-btn px-3 py-1.5 text-xs sm:text-sm hidden" onclick="skipQuestion()">跳過此題</button>
-        <button id="btn-next-q" class="toy-btn px-4 py-1.5 text-xs sm:text-sm bg-emerald-300 border-emerald-600 hidden" onclick="goNextQuestion()">下一題 ➔</button>
-      </div>
-    </footer>
   </div>
 
-  <!-- ==================== WELCOME OVERLAY (Initial Audio Unlock) ==================== -->
+  <!-- ==================== WELCOME OVERLAY ==================== -->
   <div id="modal-welcome" class="modal-backdrop">
-    <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-md w-full p-6 text-center flex flex-col items-center gap-4 shadow-2xl anim-pop">
-      <div class="text-6xl">🐻🎉</div>
+    <div class="modal-card anim-pop" style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+      <div style="font-size:56px; line-height:1;">🐻🎉</div>
       <div>
-        <h1 class="text-3xl font-black text-[#111827]">小熊拼讀派對</h1>
-        <p class="text-sm font-bold text-slate-600 mt-1">Lesson 1–8｜Short <span class="font-phonics text-[#e11d48]">a</span> · <span class="font-phonics text-[#d97706]">e</span> · <span class="font-phonics text-[#2563eb]">i</span>（15 個單字）</p>
-        <p class="text-sm font-bold text-slate-700 mt-2">今天一起玩的玩家：Roy · Mark · Chloe · Ollie</p>
+        <h1 style="margin:0; font-size:26px; font-weight:900; color:#000;">小熊拼讀派對</h1>
+        <p style="margin:4px 0 0; font-size:13px; font-weight:700; color:#475569;">Phonics Kids 3（Lesson 1–20）｜含井字遊戲 &amp; 著色畫室</p>
+        <div id="welcome-summary" style="margin-top:8px; display:inline-block; padding:4px 12px; border-radius:999px; background:#fef3c7; border:2px solid #fbbf24; font-size:12px; font-weight:900; color:#000;">
+          📌 預設進度：2026/12/20 Lesson 8（15 字 / 9 字尾）
+        </div>
+        <p style="margin:6px 0 0; font-size:12px; font-weight:700; color:#64748b;">固定玩家：Roy · Mark · Chloe · Ollie</p>
       </div>
-      <button class="toy-btn w-full py-3.5 text-lg bg-amber-300 border-amber-500 text-[#111827]" onclick="dismissWelcome(true)">
-        🎶 點我開音樂玩遊戲！
+      <button class="toy-btn" style="width:100%; padding:13px; font-size:18px; background:#fcd34d; border-color:#d97706;" onclick="closeWelcome(true, false)">
+        🎶 開音樂直接玩！
       </button>
-      <button class="toy-btn w-full py-2.5 text-sm bg-slate-100 border-slate-300 text-slate-700" onclick="dismissWelcome(false)">
+      <button class="toy-btn" style="width:100%; padding:9px; font-size:14px; background:#e0f2fe; border-color:#38bdf8;" onclick="closeWelcome(true, true)">
+        📅 先選上課日期與單字
+      </button>
+      <button class="toy-btn" style="width:100%; padding:6px; font-size:12px; background:#f1f5f9; color:#475569;" onclick="closeWelcome(false, false)">
         靜音開始
       </button>
     </div>
   </div>
 
-  <!-- ==================== AWARD / VICTORY PODIUM MODAL ==================== -->
-  <div id="modal-award" class="modal-backdrop hidden">
-    <div class="bg-white border-4 border-yellow-400 rounded-3xl max-w-lg w-full p-6 text-center flex flex-col items-center gap-4 shadow-2xl anim-pop">
-      <div class="text-5xl">🏆🎉</div>
-      <h2 class="text-2xl sm:text-3xl font-black text-[#111827]">小熊頒獎台！大家都很棒！</h2>
-      <div id="podium-list" class="w-full grid grid-cols-2 gap-3"></div>
-      <div class="flex flex-wrap items-center justify-center gap-2 w-full mt-1">
-        <button class="toy-btn flex-1 py-2.5 text-sm sm:text-base bg-emerald-300 border-emerald-600" onclick="closeAwardModal(false)">再玩一次（保留分數）</button>
-        <button class="toy-btn flex-1 py-2.5 text-sm sm:text-base bg-amber-300 border-amber-500" onclick="closeAwardModal(true)">歸零重新開始</button>
+  <!-- ==================== PROGRESS / LESSON PICKER DRAWER ==================== -->
+  <div id="modal-progress" class="modal-backdrop hidden">
+    <div class="drawer-box anim-pop">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 16px; background:#fef3c7; border-bottom:2px solid #fbbf24;">
+        <div>
+          <h2 style="margin:0; font-size:18px; font-weight:900; color:#000;">📅 選擇上課日期、進度與已學單字</h2>
+          <div id="drawer-subtitle" style="font-size:12px; font-weight:800; color:#334155;">已選 3 個母音 / 9 個字尾 / 15 個單字</div>
+        </div>
+        <button id="btn-apply-progress" class="toy-btn" style="padding:8px 16px; font-size:14px; background:#6ee7b7; border-color:#059669;" onclick="applyAndCloseDrawer()">
+          ✅ 套用並開始遊戲
+        </button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <button class="toy-btn" style="padding:5px 10px; font-size:12px; background:#fde68a; border-color:#d97706;" onclick="presetCumulative()">📌 累積到這堂（含以前）</button>
+          <button class="toy-btn" style="padding:5px 10px; font-size:12px; background:#e0f2fe; border-color:#38bdf8;" onclick="presetLessonOnly()">🎯 只練這堂新學/複習</button>
+          <button class="toy-btn" style="padding:5px 10px; font-size:12px; background:#d1fae5; border-color:#10b981;" onclick="presetAllWords()">🌟 全選全部</button>
+          <button class="toy-btn" style="padding:5px 10px; font-size:12px; background:#f1f5f9;" onclick="presetResetL8()">↩ 回到 12/20 (L8)</button>
+          <label style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:12px; border:2px solid #cbd5e1; background:#fff; font-size:12px; font-weight:800; cursor:pointer;">
+            <input type="checkbox" id="chk-bonus" onchange="toggleBonusWords(this.checked)" />
+            含 L13/15 聽力補充 (cup, bus)
+          </label>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:8px;">
+          <div style="background:#fff; border:2px solid #fde68a; border-radius:16px; padding:8px;">
+            <div style="font-size:12px; font-weight:900; color:#b45309; margin-bottom:5px;">第一期（Term 1：10/18 – 1/17）</div>
+            <div id="timeline-t1" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+          </div>
+          <div style="background:#fff; border:2px solid #bae6fd; border-radius:16px; padding:8px;">
+            <div style="font-size:12px; font-weight:900; color:#0369a1; margin-bottom:5px;">第二期（Term 2：1/24 – 4/18）</div>
+            <div id="timeline-t2" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+          </div>
+        </div>
+
+        <div id="lesson-info-card" style="background:#fff; border:2px solid #fbbf24; border-radius:14px; padding:8px 12px; font-size:12px; font-weight:700; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;"></div>
+
+        <div style="background:#fff; border:2px solid #e2e8f0; border-radius:14px; padding:8px 10px;">
+          <div style="font-size:12px; font-weight:900; margin-bottom:6px;">1️⃣ 短母音發音（連動字尾與單字）</div>
+          <div id="drawer-vowels" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+
+        <div style="background:#fff; border:2px solid #e2e8f0; border-radius:14px; padding:8px 10px;">
+          <div style="font-size:12px; font-weight:900; margin-bottom:6px;">2️⃣ 字尾發音（-am / -ad / -at ...）</div>
+          <div id="drawer-families" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+        </div>
+
+        <div style="background:#fff; border:2px solid #e2e8f0; border-radius:14px; padding:8px 10px;">
+          <div style="font-size:12px; font-weight:900; margin-bottom:6px;">3️⃣ 個別單字（虛線淡色＝當日尚未教到）</div>
+          <div id="drawer-words" class="drawer-words-grid"></div>
+        </div>
+      </div>
+
+      <div id="drawer-warning" style="display:none; padding:6px; background:#ffe4e6; color:#be123c; font-size:12px; font-weight:900; text-align:center;">
+        ⚠️ 請至少保留 1 個單字才能開始遊戲！
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TIC-TAC-TOE MINI QUIZ MODAL ==================== -->
+  <div id="modal-ttt-quiz" class="modal-backdrop hidden">
+    <div class="modal-card anim-pop" id="ttt-quiz-body" style="display:flex; flex-direction:column; align-items:center; gap:10px;"></div>
+  </div>
+
+  <!-- ==================== PODIUM MODAL ==================== -->
+  <div id="modal-podium" class="modal-backdrop hidden">
+    <div class="modal-card anim-pop" style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+      <div style="font-size:48px;">🏆🎉</div>
+      <h2 style="margin:0; font-size:22px; font-weight:900; color:#000;">小熊頒獎台！大家超棒！</h2>
+      <div id="podium-grid" style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+      <div style="display:flex; gap:8px; width:100%;">
+        <button class="toy-btn" style="flex:1; padding:10px; font-size:14px; background:#6ee7b7; border-color:#059669;" onclick="closePodium(false)">繼續玩</button>
+        <button class="toy-btn" style="flex:1; padding:10px; font-size:14px; background:#fde047; border-color:#ca8a04;" onclick="closePodium(true)">星星歸零</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================
-    // 1. 4 FIXED PLAYERS (Roy, Mark, Chloe, Ollie) + SVG AVATARS
+    // 1. CURRICULUM DATA: EXACT 20 LESSONS & 31 LOWERCASE WORDS
     // =========================================================
-    const PLAYERS = [
-      { id: 'roy',   name: 'Roy',   color: '#0284c7', bg: '#e0f2fe', score: 0 },
-      { id: 'mark',  name: 'Mark',  color: '#059669', bg: '#d1fae5', score: 0 },
-      { id: 'chloe', name: 'Chloe', color: '#db2777', bg: '#fce7f3', score: 0 },
-      { id: 'ollie', name: 'Ollie', color: '#d97706', bg: '#fef3c7', score: 0 },
+    const LESSONS = [
+      { id: 1,  term: 1, date: '2026/10/18', shortDate: '10/18', title: 'Aa + am',                 families: ['am'], focusWords: ['ham','jam'], pairs: [['ham','jam']] },
+      { id: 2,  term: 1, date: '2026/11/1',  shortDate: '11/1',  title: 'ad + at',                 families: ['ad','at'], focusWords: ['dad','mad','cat','fat'], pairs: [['dad','mad'],['cat','fat']] },
+      { id: 3,  term: 1, date: '2026/11/8',  shortDate: '11/8',  title: 'Short a Review',          families: ['am','ad','at'], focusWords: ['ham','jam','dad','mad','cat','fat'], pairs: [['ham','jam'],['dad','mad'],['cat','fat']] },
+      { id: 4,  term: 1, date: '2026/11/15', shortDate: '11/15', title: 'Ee + en',                 families: ['en'], focusWords: ['hen','pen'], pairs: [['hen','pen']] },
+      { id: 5,  term: 1, date: '2026/11/22', shortDate: '11/22', title: 'ell + ed',                families: ['ell','ed'], focusWords: ['bell','well','bed','red'], pairs: [['bell','well'],['bed','red']] },
+      { id: 6,  term: 1, date: '2026/11/29', shortDate: '11/29', title: 'Short e Review',          families: ['en','ell','ed'], focusWords: ['hen','pen','bell','well','bed','red'], pairs: [['hen','pen'],['bell','well'],['bed','red']] },
+      { id: 7,  term: 1, date: '2026/12/6',  shortDate: '12/6',  title: 'Ii + ig',                 families: ['ig'], focusWords: ['pig','pen','hen'], pairs: [['pig','pen'],['hen','pig']] },
+      { id: 8,  term: 1, date: '2026/12/20', shortDate: '12/20', title: 'ill + id',                families: ['ill','id'], focusWords: ['mill','kid'], pairs: [['mill','kid']] },
+      { id: 9,  term: 1, date: '2027/1/10',  shortDate: '1/10',  title: 'Short i Review',          families: ['ig','ill','id'], focusWords: ['pig','mill','kid'], pairs: [['pig','kid'],['kid','mill'],['mill','pig']] },
+      { id: 10, term: 1, date: '2027/1/17',  shortDate: '1/17',  title: 'Oo + ox',                 families: ['ox'], focusWords: ['fox','box'], pairs: [['fox','box']] },
+      { id: 11, term: 2, date: '2027/1/24',  shortDate: '1/24',  title: 'ot + op',                 families: ['ot','op'], focusWords: ['hot','pot','mop','top'], pairs: [['hot','pot'],['mop','top']] },
+      { id: 12, term: 2, date: '2027/1/31',  shortDate: '1/31',  title: 'Short o Review',          families: ['ox','ot','op'], focusWords: ['fox','box','hot','pot','mop','top'], pairs: [['fox','box'],['hot','pot'],['top','mop']] },
+      { id: 13, term: 2, date: '2027/2/14',  shortDate: '2/14',  title: 'Uu + un',                 families: ['un'], focusWords: ['sun','run','fun','bun'], bonus: ['cup','bus'], pairs: [['sun','run'],['bun','sun'],['run','fun']] },
+      { id: 14, term: 2, date: '2027/2/21',  shortDate: '2/21',  title: 'ug + ut',                 families: ['ug','ut'], focusWords: ['bug','hug','cut','nut'], pairs: [['bug','hug'],['cut','nut']] },
+      { id: 15, term: 2, date: '2027/3/7',   shortDate: '3/7',   title: 'Short u Review',          families: ['un','ug','ut'], focusWords: ['sun','run','fun','bun','bug','hug','cut','nut'], bonus: ['cup','bus'], pairs: [['sun','bun'],['bug','hug'],['cut','nut']] },
+      { id: 16, term: 2, date: '2027/3/14',  shortDate: '3/14',  title: 'Short a/e Review',        families: ['am','ad','at','en','ell','ed'], focusWords: ['ham','jam','dad','mad','cat','fat','hen','pen','bell','well','bed','red'], pairs: [['ham','hen'],['cat','bed']] },
+      { id: 17, term: 2, date: '2027/3/21',  shortDate: '3/21',  title: 'Short i/o Review',        families: ['ig','ill','id','ox','ot','op'], focusWords: ['pig','mill','kid','fox','box','hot','pot','mop','top'], pairs: [['pig','pot'],['kid','fox']] },
+      { id: 18, term: 2, date: '2027/3/28',  shortDate: '3/28',  title: 'Short a e i o u Review',  families: ['am','ad','at','en','ell','ed','ig','ill','id','ox','ot','op','un','ug','ut'], focusWords: ['ham','pen','pig','fox','sun'], pairs: [['ham','pen'],['pig','fox'],['sun','pot']] },
+      { id: 19, term: 2, date: '2027/4/11',  shortDate: '4/11',  title: 'CVC Review',              families: ['am','ad','at','en','ell','ed','ig','ill','id','ox','ot','op','un','ug','ut'], focusWords: ['ham','cat','pig','sun','jam','cut','pen'], pairs: [['cat','cut'],['ham','jam']] },
+      { id: 20, term: 2, date: '2027/4/18',  shortDate: '4/18',  title: 'Final Review',            families: ['am','ad','at','en','ell','ed','ig','ill','id','ox','ot','op','un','ug','ut'], focusWords: ['ham','pen','fox','sun','jam','box','run','bed','pig'], pairs: [['ham','jam'],['fox','box'],['sun','run']] },
     ];
 
-    function getPlayerAvatarSVG(id) {
-      const map = {
-        roy: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <rect width="80" height="80" fill="#e0f2fe"/>
-          <line x1="40" y1="10" x2="40" y2="22" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="40" cy="10" r="5" fill="#fbbf24" stroke="#111827" stroke-width="2.5"/>
-          <rect x="14" y="34" width="8" height="16" rx="4" fill="#38bdf8" stroke="#111827" stroke-width="2.5"/>
-          <rect x="58" y="34" width="8" height="16" rx="4" fill="#38bdf8" stroke="#111827" stroke-width="2.5"/>
-          <rect x="18" y="22" width="44" height="40" rx="12" fill="#7dd3fc" stroke="#111827" stroke-width="3"/>
-          <rect x="26" y="32" width="28" height="14" rx="6" fill="#0f172a"/>
-          <circle cx="33" cy="39" r="3.5" fill="#38bdf8"/>
-          <circle cx="47" cy="39" r="3.5" fill="#38bdf8"/>
-          <path d="M32 53 Q40 58 48 53" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-        </svg>`,
-        mark: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <rect width="80" height="80" fill="#d1fae5"/>
-          <circle cx="40" cy="48" r="22" fill="#ffdfc4" stroke="#111827" stroke-width="3"/>
-          <path d="M18 36 C18 18 62 18 62 36 Z" fill="#10b981" stroke="#111827" stroke-width="3"/>
-          <path d="M14 36 L68 36 C68 41 60 42 52 40 L18 40 Z" fill="#059669" stroke="#111827" stroke-width="2.5"/>
-          <circle cx="32" cy="48" r="3" fill="#111827"/>
-          <circle cx="48" cy="48" r="3" fill="#111827"/>
-          <circle cx="26" cy="54" r="3.5" fill="#fb7185" opacity="0.6"/>
-          <circle cx="54" cy="54" r="3.5" fill="#fb7185" opacity="0.6"/>
-          <path d="M33 56 Q40 62 47 56" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
-        </svg>`,
-        chloe: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <rect width="80" height="80" fill="#fce7f3"/>
-          <path d="M16 44 C14 18 66 18 64 44 L68 68 C58 72 22 72 12 68 Z" fill="#7c2d12" stroke="#111827" stroke-width="2.5"/>
-          <circle cx="40" cy="46" r="21" fill="#ffdfc4" stroke="#111827" stroke-width="3"/>
-          <path d="M19 42 C24 28 38 26 50 30 C56 32 60 37 61 42 C54 36 44 35 34 36 C27 37 22 39 19 42 Z" fill="#7c2d12"/>
-          <circle cx="54" cy="24" r="5" fill="#ec4899" stroke="#111827" stroke-width="2"/>
-          <circle cx="32" cy="47" r="3" fill="#111827"/>
-          <circle cx="48" cy="47" r="3" fill="#111827"/>
-          <circle cx="26" cy="53" r="3.5" fill="#f472b6" opacity="0.7"/>
-          <circle cx="54" cy="53" r="3.5" fill="#f472b6" opacity="0.7"/>
-          <path d="M33 56 Q40 62 47 56" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
-        </svg>`,
-        ollie: `<svg viewBox="0 0 80 80" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <rect width="80" height="80" fill="#fef3c7"/>
-          <path d="M40 24 C34 12 48 8 46 20 C52 14 56 22 46 25" fill="none" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="18" cy="48" r="6" fill="#ffdfc4" stroke="#111827" stroke-width="2.5"/>
-          <circle cx="62" cy="48" r="6" fill="#ffdfc4" stroke="#111827" stroke-width="2.5"/>
-          <circle cx="40" cy="48" r="24" fill="#ffdfc4" stroke="#111827" stroke-width="3"/>
-          <circle cx="31" cy="46" r="3.5" fill="#111827"/>
-          <circle cx="49" cy="46" r="3.5" fill="#111827"/>
-          <circle cx="32.2" cy="44.8" r="1.2" fill="#fff"/>
-          <circle cx="50.2" cy="44.8" r="1.2" fill="#fff"/>
-          <circle cx="24" cy="54" r="4.5" fill="#fb7185" opacity="0.65"/>
-          <circle cx="56" cy="54" r="4.5" fill="#fb7185" opacity="0.65"/>
-          <path d="M35 56 Q40 61 45 56" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
-        </svg>`,
-      };
-      return map[id] || '';
-    }
+    const VOWELS = [
+      { v: 'a', color: '#e11d48', bg: '#ffe4e6', bd: '#fb7185' },
+      { v: 'e', color: '#059669', bg: '#d1fae5', bd: '#34d399' },
+      { v: 'i', color: '#2563eb', bg: '#dbeafe', bd: '#60a5fa' },
+      { v: 'o', color: '#ea580c', bg: '#ffedd5', bd: '#fb923c' },
+      { v: 'u', color: '#7c3aed', bg: '#ede9fe', bd: '#a78bfa' },
+    ];
+    const VMAP = Object.fromEntries(VOWELS.map(x => [x.v, x]));
 
-    // =========================================================
-    // 2. 15 TARGET WORDS (LESSON 1–8, ALL LOWERCASE)
-    // =========================================================
+    const FAMILIES = [
+      { id: 'am',  v: 'a', firstLesson: 1 },  { id: 'ad',  v: 'a', firstLesson: 2 },  { id: 'at',  v: 'a', firstLesson: 2 },
+      { id: 'en',  v: 'e', firstLesson: 4 },  { id: 'ell', v: 'e', firstLesson: 5 },  { id: 'ed',  v: 'e', firstLesson: 5 },
+      { id: 'ig',  v: 'i', firstLesson: 7 },  { id: 'ill', v: 'i', firstLesson: 8 },  { id: 'id',  v: 'i', firstLesson: 8 },
+      { id: 'ox',  v: 'o', firstLesson: 10 }, { id: 'ot',  v: 'o', firstLesson: 11 }, { id: 'op',  v: 'o', firstLesson: 11 },
+      { id: 'un',  v: 'u', firstLesson: 13 }, { id: 'ug',  v: 'u', firstLesson: 14 }, { id: 'ut',  v: 'u', firstLesson: 14 },
+      { id: 'up',  v: 'u', firstLesson: 13, bonus: true }, { id: 'us', v: 'u', firstLesson: 13, bonus: true },
+    ];
+
     const WORDS = [
-      { word: 'ham',  zh: '火腿',     onset: 'h', rime: 'am',  vowel: 'a' },
-      { word: 'jam',  zh: '果醬',     onset: 'j', rime: 'am',  vowel: 'a' },
-      { word: 'dad',  zh: '爸爸',     onset: 'd', rime: 'ad',  vowel: 'a' },
-      { word: 'cat',  zh: '貓咪',     onset: 'c', rime: 'at',  vowel: 'a' },
-      { word: 'mad',  zh: '生氣',     onset: 'm', rime: 'ad',  vowel: 'a' },
-      { word: 'fat',  zh: '胖胖的',   onset: 'f', rime: 'at',  vowel: 'a' },
-      { word: 'hen',  zh: '母雞',     onset: 'h', rime: 'en',  vowel: 'e' },
-      { word: 'pen',  zh: '原子筆',   onset: 'p', rime: 'en',  vowel: 'e' },
-      { word: 'bell', zh: '鈴鐺',     onset: 'b', rime: 'ell', vowel: 'e' },
-      { word: 'well', zh: '水井',     onset: 'w', rime: 'ell', vowel: 'e' },
-      { word: 'bed',  zh: '床',       onset: 'b', rime: 'ed',  vowel: 'e' },
-      { word: 'red',  zh: '紅色',     onset: 'r', rime: 'ed',  vowel: 'e' },
-      { word: 'pig',  zh: '小豬',     onset: 'p', rime: 'ig',  vowel: 'i' },
-      { word: 'mill', zh: '風車磨坊', onset: 'm', rime: 'ill', vowel: 'i' },
-      { word: 'kid',  zh: '小孩',     onset: 'k', rime: 'id',  vowel: 'i' },
+      { word: 'ham',  zh: '火腿',     onset: 'h', rime: 'am',  v: 'a', firstLesson: 1 },
+      { word: 'jam',  zh: '果醬',     onset: 'j', rime: 'am',  v: 'a', firstLesson: 1 },
+      { word: 'dad',  zh: '爸爸',     onset: 'd', rime: 'ad',  v: 'a', firstLesson: 2 },
+      { word: 'mad',  zh: '生氣',     onset: 'm', rime: 'ad',  v: 'a', firstLesson: 2 },
+      { word: 'cat',  zh: '貓咪',     onset: 'c', rime: 'at',  v: 'a', firstLesson: 2 },
+      { word: 'fat',  zh: '胖胖的',   onset: 'f', rime: 'at',  v: 'a', firstLesson: 2 },
+      { word: 'hen',  zh: '母雞',     onset: 'h', rime: 'en',  v: 'e', firstLesson: 4 },
+      { word: 'pen',  zh: '筆',       onset: 'p', rime: 'en',  v: 'e', firstLesson: 4 },
+      { word: 'bell', zh: '鈴鐺',     onset: 'b', rime: 'ell', v: 'e', firstLesson: 5 },
+      { word: 'well', zh: '水井',     onset: 'w', rime: 'ell', v: 'e', firstLesson: 5 },
+      { word: 'bed',  zh: '床',       onset: 'b', rime: 'ed',  v: 'e', firstLesson: 5 },
+      { word: 'red',  zh: '紅色',     onset: 'r', rime: 'ed',  v: 'e', firstLesson: 5 },
+      { word: 'pig',  zh: '小豬',     onset: 'p', rime: 'ig',  v: 'i', firstLesson: 7 },
+      { word: 'mill', zh: '風車磨坊', onset: 'm', rime: 'ill', v: 'i', firstLesson: 8 },
+      { word: 'kid',  zh: '小孩',     onset: 'k', rime: 'id',  v: 'i', firstLesson: 8 },
+      { word: 'fox',  zh: '狐狸',     onset: 'f', rime: 'ox',  v: 'o', firstLesson: 10 },
+      { word: 'box',  zh: '箱子',     onset: 'b', rime: 'ox',  v: 'o', firstLesson: 10 },
+      { word: 'hot',  zh: '燙/熱',    onset: 'h', rime: 'ot',  v: 'o', firstLesson: 11 },
+      { word: 'pot',  zh: '鍋子',     onset: 'p', rime: 'ot',  v: 'o', firstLesson: 11 },
+      { word: 'mop',  zh: '拖把',     onset: 'm', rime: 'op',  v: 'o', firstLesson: 11 },
+      { word: 'top',  zh: '陀螺',     onset: 't', rime: 'op',  v: 'o', firstLesson: 11 },
+      { word: 'sun',  zh: '太陽',     onset: 's', rime: 'un',  v: 'u', firstLesson: 13 },
+      { word: 'run',  zh: '跑步',     onset: 'r', rime: 'un',  v: 'u', firstLesson: 13 },
+      { word: 'fun',  zh: '開心好玩', onset: 'f', rime: 'un',  v: 'u', firstLesson: 13 },
+      { word: 'bun',  zh: '小餐包',   onset: 'b', rime: 'un',  v: 'u', firstLesson: 13 },
+      { word: 'bug',  zh: '小蟲子',   onset: 'b', rime: 'ug',  v: 'u', firstLesson: 14 },
+      { word: 'hug',  zh: '抱抱',     onset: 'h', rime: 'ug',  v: 'u', firstLesson: 14 },
+      { word: 'cut',  zh: '剪/切',    onset: 'c', rime: 'ut',  v: 'u', firstLesson: 14 },
+      { word: 'nut',  zh: '堅果',     onset: 'n', rime: 'ut',  v: 'u', firstLesson: 14 },
+      { word: 'cup',  zh: '杯子',     onset: 'c', rime: 'up',  v: 'u', firstLesson: 13, bonus: true },
+      { word: 'bus',  zh: '公車',     onset: 'b', rime: 'us',  v: 'u', firstLesson: 13, bonus: true },
     ];
+    const WMAP = Object.fromEntries(WORDS.map(w => [w.word, w]));
 
-    const ALL_RIMES = ['am', 'ad', 'at', 'en', 'ell', 'ed', 'ig', 'ill', 'id'];
-
-    const VOWEL_THEME = {
-      a: { main: '#e11d48', bg: '#ffe4e6', bd: '#fb7185' },
-      e: { main: '#d97706', bg: '#fef3c7', bd: '#fbbf24' },
-      i: { main: '#2563eb', bg: '#dbeafe', bd: '#60a5fa' },
+    // =========================================================
+    // 2. DUAL-MODE KAWAII INLINE SVG ART (ALL 31 WORDS, viewBox 200x200)
+    // =========================================================
+    const SVG_ART = {
+      ham: `
+        <ellipse class="colorable" data-fill="#f1f5f9" cx="100" cy="148" rx="78" ry="24"/>
+        <rect class="colorable" data-fill="#ffffff" x="24" y="84" width="38" height="22" rx="11"/>
+        <circle class="colorable" data-fill="#ffffff" cx="24" cy="84" r="12"/>
+        <circle class="colorable" data-fill="#ffffff" cx="24" cy="106" r="12"/>
+        <ellipse class="colorable" data-fill="#fb7185" cx="114" cy="94" rx="56" ry="44"/>
+        <ellipse class="colorable" data-fill="#fecdd3" cx="110" cy="92" rx="36" ry="26"/>
+        <circle class="colorable" data-fill="#ffffff" cx="114" cy="94" r="12"/>
+        <circle class="fixed-ink" cx="92" cy="78" r="4.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="136" cy="78" r="4.5" fill="#1f2937"/>
+        <path class="fixed-ink" d="M104 112 Q114 120 124 112" fill="none" stroke="#1f2937" stroke-width="4"/>`,
+      jam: `
+        <rect class="colorable" data-fill="#e11d48" x="48" y="68" width="104" height="104" rx="26"/>
+        <ellipse class="colorable" data-fill="#ffffff" cx="100" cy="122" rx="36" ry="24"/>
+        <path class="colorable" data-fill="#f43f5e" d="M100 105 C88 105 84 118 91 126 C96 132 104 132 109 126 C116 118 112 105 100 105 Z"/>
+        <path class="colorable" data-fill="#22c55e" d="M92 106 L100 98 L108 106 Z"/>
+        <path class="colorable" data-fill="#fb7185" d="M38 64 C38 36 62 30 100 30 C138 30 162 36 162 64 Z"/>
+        <path class="colorable" data-fill="#fda4af" d="M36 64 Q52 78 68 64 Q84 78 100 64 Q116 78 132 64 Q148 78 164 64 L164 56 L36 56 Z"/>`,
+      dad: `
+        <path class="colorable" data-fill="#3b82f6" d="M44 176 C44 138 68 132 100 132 C132 132 156 138 156 176 Z"/>
+        <circle class="colorable" data-fill="#ffdfc4" cx="44" cy="96" r="14"/>
+        <circle class="colorable" data-fill="#ffdfc4" cx="156" cy="96" r="14"/>
+        <circle class="colorable" data-fill="#ffdfc4" cx="100" cy="92" r="54"/>
+        <path class="colorable" data-fill="#5d4037" d="M44 86 C42 36 74 26 106 28 C136 30 158 48 156 86 C146 62 124 60 98 64 C74 68 58 66 44 86 Z"/>
+        <circle class="fixed-ink" cx="78" cy="94" r="6.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="122" cy="94" r="6.5" fill="#1f2937"/>
+        <circle class="colorable" data-fill="#fda4af" cx="62" cy="108" r="9"/>
+        <circle class="colorable" data-fill="#fda4af" cx="138" cy="108" r="9"/>
+        <path class="fixed-ink" d="M82 114 Q100 128 118 114" fill="none" stroke="#1f2937" stroke-width="5"/>`,
+      mad: `
+        <circle class="colorable" data-fill="#e2e8f0" cx="34" cy="46" r="16"/>
+        <circle class="colorable" data-fill="#f1f5f9" cx="18" cy="64" r="10"/>
+        <circle class="colorable" data-fill="#e2e8f0" cx="166" cy="46" r="16"/>
+        <circle class="colorable" data-fill="#f1f5f9" cx="182" cy="64" r="10"/>
+        <circle class="colorable" data-fill="#fb7185" cx="100" cy="108" r="64"/>
+        <path class="fixed-ink" d="M62 80 L88 94 M138 80 L112 94" stroke="#1f2937" stroke-width="7"/>
+        <circle class="fixed-ink" cx="76" cy="104" r="7" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="124" cy="104" r="7" fill="#1f2937"/>
+        <path class="fixed-ink" d="M74 140 Q100 122 126 140" fill="none" stroke="#1f2937" stroke-width="6"/>`,
+      cat: `
+        <path class="colorable" data-fill="#f59e0b" d="M142 150 C176 142 182 104 162 94 C150 88 144 102 156 108 C166 114 156 132 138 136 Z"/>
+        <ellipse class="colorable" data-fill="#fbbf24" cx="100" cy="146" rx="46" ry="30"/>
+        <polygon class="colorable" data-fill="#fbbf24" points="52,82 48,30 86,58"/>
+        <polygon class="colorable" data-fill="#fbbf24" points="148,82 152,30 114,58"/>
+        <polygon class="colorable" data-fill="#fda4af" points="58,72 56,42 78,60"/>
+        <polygon class="colorable" data-fill="#fda4af" points="142,72 144,42 122,60"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="100" cy="96" r="50"/>
+        <circle class="fixed-ink" cx="80" cy="92" r="6.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="120" cy="92" r="6.5" fill="#1f2937"/>
+        <polygon class="colorable" data-fill="#f43f5e" points="92,104 108,104 100,114"/>
+        <path class="fixed-ink" d="M84 118 Q92 126 100 118 Q108 126 116 118" fill="none" stroke="#1f2937" stroke-width="4"/>
+        <path class="fixed-ink" d="M36 96 L58 100 M36 110 L58 108 M142 100 L164 96 M142 108 L164 110" stroke="#1f2937" stroke-width="3.5"/>`,
+      fat: `
+        <ellipse class="colorable" data-fill="#fb923c" cx="100" cy="128" rx="76" ry="54"/>
+        <ellipse class="colorable" data-fill="#ffedd5" cx="100" cy="134" rx="50" ry="34"/>
+        <polygon class="colorable" data-fill="#fb923c" points="68,62 64,26 90,48"/>
+        <polygon class="colorable" data-fill="#fb923c" points="132,62 136,26 110,48"/>
+        <circle class="colorable" data-fill="#fb923c" cx="100" cy="68" r="36"/>
+        <circle class="fixed-ink" cx="86" cy="64" r="5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="114" cy="64" r="5" fill="#1f2937"/>
+        <polygon class="colorable" data-fill="#f43f5e" points="94,72 106,72 100,79"/>
+        <path class="fixed-ink" d="M88 84 Q100 90 112 84" fill="none" stroke="#1f2937" stroke-width="3.5"/>`,
+      hen: `
+        <path class="fixed-ink" d="M82 152 L82 174 M70 174 L92 174 M118 152 L118 174 M110 174 L132 174" stroke="#1f2937" stroke-width="6"/>
+        <path class="colorable" data-fill="#ef4444" d="M74 48 C70 26 88 22 96 36 C104 20 122 26 118 48 Z"/>
+        <ellipse class="colorable" data-fill="#ffffff" cx="100" cy="108" rx="60" ry="48"/>
+        <path class="colorable" data-fill="#fef3c7" d="M58 104 C58 80 90 80 92 108 C94 128 68 132 58 104 Z"/>
+        <polygon class="colorable" data-fill="#f59e0b" points="146,88 174,98 146,108"/>
+        <circle class="fixed-ink" cx="122" cy="88" r="6.5" fill="#1f2937"/>`,
+      pen: `
+        <g transform="rotate(-38 100 100)">
+          <rect class="colorable" data-fill="#3b82f6" x="76" y="28" width="48" height="114" rx="16"/>
+          <rect class="colorable" data-fill="#fbbf24" x="76" y="42" width="48" height="22"/>
+          <rect class="colorable" data-fill="#fbbf24" x="124" y="46" width="14" height="54" rx="7"/>
+          <polygon class="colorable" data-fill="#fef3c7" points="76,142 124,142 100,180"/>
+          <polygon class="fixed-ink" points="92,167 108,167 100,180" fill="#1f2937"/>
+        </g>`,
+      bell: `
+        <circle class="colorable" data-fill="#d97706" cx="100" cy="154" r="18"/>
+        <path class="colorable" data-fill="#fcd34d" d="M42 140 C42 70 68 48 100 48 C132 48 158 70 158 140 Z"/>
+        <rect class="colorable" data-fill="#fbbf24" x="32" y="132" width="136" height="22" rx="11"/>
+        <ellipse class="colorable" data-fill="#e11d48" cx="72" cy="40" rx="24" ry="13" transform="rotate(-18 72 40)"/>
+        <ellipse class="colorable" data-fill="#e11d48" cx="128" cy="40" rx="24" ry="13" transform="rotate(18 128 40)"/>
+        <circle class="colorable" data-fill="#fb7185" cx="100" cy="44" r="12"/>`,
+      well: `
+        <rect class="colorable" data-fill="#92400e" x="48" y="64" width="14" height="62"/>
+        <rect class="colorable" data-fill="#92400e" x="138" y="64" width="14" height="62"/>
+        <line class="fixed-ink" x1="100" y1="60" x2="100" y2="104" stroke="#1f2937" stroke-width="5"/>
+        <polygon class="colorable" data-fill="#38bdf8" points="82,100 118,100 112,126 88,126"/>
+        <polygon class="colorable" data-fill="#f59e0b" points="24,72 100,26 176,72"/>
+        <rect class="colorable" data-fill="#94a3b8" x="38" y="120" width="124" height="56" rx="10"/>
+        <line class="fixed-ink" x1="38" y1="148" x2="162" y2="148" stroke="#1f2937" stroke-width="4"/>`,
+      bed: `
+        <rect class="colorable" data-fill="#b45309" x="22" y="60" width="24" height="112" rx="10"/>
+        <rect class="colorable" data-fill="#b45309" x="154" y="88" width="24" height="84" rx="10"/>
+        <rect class="colorable" data-fill="#fef3c7" x="38" y="106" width="124" height="44" rx="10"/>
+        <rect class="colorable" data-fill="#e0f2fe" x="48" y="80" width="46" height="30" rx="12"/>
+        <rect class="colorable" data-fill="#38bdf8" x="82" y="96" width="80" height="50" rx="12"/>`,
+      red: `
+        <circle class="colorable" data-fill="#ef4444" cx="80" cy="100" r="56"/>
+        <ellipse class="colorable" data-fill="#fca5a5" cx="60" cy="76" rx="16" ry="9" transform="rotate(-30 60 76)"/>
+        <g transform="rotate(-18 148 112)">
+          <rect class="colorable" data-fill="#dc2626" x="130" y="60" width="38" height="96" rx="8"/>
+          <polygon class="colorable" data-fill="#ef4444" points="130,60 168,60 149,24"/>
+          <rect class="colorable" data-fill="#fee2e2" x="130" y="82" width="38" height="24"/>
+        </g>`,
+      pig: `
+        <path class="fixed-ink" d="M154 124 C178 116 178 96 164 102 C154 108 164 126 178 120" fill="none" stroke="#1f2937" stroke-width="5"/>
+        <rect class="colorable" data-fill="#f9a8d4" x="60" y="140" width="22" height="30" rx="9"/>
+        <rect class="colorable" data-fill="#f9a8d4" x="118" y="140" width="22" height="30" rx="9"/>
+        <ellipse class="colorable" data-fill="#f9a8d4" cx="46" cy="64" rx="24" ry="16" transform="rotate(-25 46 64)"/>
+        <ellipse class="colorable" data-fill="#f9a8d4" cx="154" cy="64" rx="24" ry="16" transform="rotate(25 154 64)"/>
+        <circle class="colorable" data-fill="#fbcfe8" cx="100" cy="100" r="60"/>
+        <circle class="fixed-ink" cx="74" cy="84" r="6.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="126" cy="84" r="6.5" fill="#1f2937"/>
+        <ellipse class="colorable" data-fill="#f472b6" cx="100" cy="114" rx="28" ry="18"/>
+        <circle class="fixed-ink" cx="90" cy="114" r="4.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="110" cy="114" r="4.5" fill="#1f2937"/>`,
+      mill: `
+        <polygon class="colorable" data-fill="#fef3c7" points="56,174 72,72 128,72 144,174"/>
+        <path class="colorable" data-fill="#b45309" d="M86 174 L86 140 C86 130 114 130 114 140 L114 174 Z"/>
+        <rect class="colorable" data-fill="#60a5fa" x="92" y="20" width="16" height="132" rx="8"/>
+        <rect class="colorable" data-fill="#93c5fd" x="34" y="78" width="132" height="16" rx="8"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="100" cy="86" r="14"/>`,
+      kid: `
+        <path class="colorable" data-fill="#22c55e" d="M48 176 C48 142 72 132 100 132 C128 132 152 142 152 176 Z"/>
+        <circle class="colorable" data-fill="#ffdfc4" cx="100" cy="88" r="50"/>
+        <path class="colorable" data-fill="#2563eb" d="M46 78 C50 32 82 26 106 26 C136 26 154 46 154 78 Z"/>
+        <rect class="colorable" data-fill="#1d4ed8" x="42" y="70" width="128" height="16" rx="8"/>
+        <circle class="fixed-ink" cx="80" cy="94" r="6.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="120" cy="94" r="6.5" fill="#1f2937"/>
+        <path class="fixed-ink" d="M82 112 Q100 128 118 112" fill="none" stroke="#1f2937" stroke-width="5"/>`,
+      fox: `
+        <path class="colorable" data-fill="#ea580c" d="M138 158 C180 150 186 102 158 88 C148 110 138 132 124 152 Z"/>
+        <polygon class="colorable" data-fill="#ea580c" points="46,76 40,22 84,56"/>
+        <polygon class="colorable" data-fill="#ea580c" points="154,76 160,22 116,56"/>
+        <ellipse class="colorable" data-fill="#f97316" cx="100" cy="108" rx="56" ry="44"/>
+        <path class="colorable" data-fill="#ffffff" d="M44 112 Q74 104 100 140 Q126 104 156 112 Q130 152 100 152 Q70 152 44 112 Z"/>
+        <circle class="fixed-ink" cx="76" cy="96" r="6.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="124" cy="96" r="6.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="100" cy="116" r="8" fill="#1f2937"/>`,
+      box: `
+        <polygon class="colorable" data-fill="#b45309" points="40,80 100,56 160,80 100,106"/>
+        <polygon class="colorable" data-fill="#d97706" points="40,80 40,150 100,176 100,106"/>
+        <polygon class="colorable" data-fill="#b45309" points="160,80 160,150 100,176 100,106"/>
+        <polygon class="colorable" data-fill="#fcd34d" points="40,80 14,56 70,32 100,56"/>
+        <polygon class="colorable" data-fill="#fbbf24" points="160,80 186,56 130,32 100,56"/>`,
+      hot: `
+        <path class="fixed-ink" d="M58 70 Q48 48 62 32 M88 64 Q78 42 92 26 M118 70 Q108 48 122 32" fill="none" stroke="#1f2937" stroke-width="5"/>
+        <path class="colorable" data-fill="#fde68a" d="M36 86 L142 86 C142 140 122 162 89 162 C56 162 36 140 36 86 Z"/>
+        <rect class="colorable" data-fill="#fee2e2" x="152" y="46" width="24" height="98" rx="12"/>
+        <circle class="colorable" data-fill="#ef4444" cx="164" cy="148" r="18"/>
+        <line class="fixed-ink" x1="164" y1="68" x2="164" y2="136" stroke="#1f2937" stroke-width="6"/>`,
+      pot: `
+        <rect class="colorable" data-fill="#fb923c" x="20" y="88" width="24" height="16" rx="8"/>
+        <rect class="colorable" data-fill="#fb923c" x="156" y="88" width="24" height="16" rx="8"/>
+        <rect class="colorable" data-fill="#fb923c" x="40" y="74" width="120" height="90" rx="30"/>
+        <ellipse class="colorable" data-fill="#fed7aa" cx="100" cy="74" rx="60" ry="15"/>
+        <circle class="fixed-ink" cx="76" cy="116" r="6" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="124" cy="116" r="6" fill="#1f2937"/>
+        <path class="fixed-ink" d="M86 132 Q100 142 114 132" fill="none" stroke="#1f2937" stroke-width="4.5"/>`,
+      mop: `
+        <rect class="colorable" data-fill="#b45309" x="92" y="18" width="16" height="96" rx="8"/>
+        <rect class="colorable" data-fill="#eab308" x="64" y="106" width="72" height="22" rx="11"/>
+        <polygon class="colorable" data-fill="#38bdf8" points="64,126 136,126 158,176 42,176"/>
+        <circle class="colorable" data-fill="#bae6fd" cx="42" cy="74" r="14"/>
+        <circle class="colorable" data-fill="#bae6fd" cx="158" cy="88" r="11"/>`,
+      top: `
+        <rect class="colorable" data-fill="#fbbf24" x="88" y="22" width="24" height="36" rx="10"/>
+        <polygon class="colorable" data-fill="#ef4444" points="32,86 168,86 100,174"/>
+        <rect class="colorable" data-fill="#3b82f6" x="42" y="70" width="116" height="24" rx="12"/>
+        <polygon class="colorable" data-fill="#fde047" points="58,118 142,118 130,136 70,136"/>`,
+      sun: `
+        <circle class="colorable" data-fill="#f59e0b" cx="100" cy="26" r="12"/>
+        <circle class="colorable" data-fill="#f59e0b" cx="100" cy="174" r="12"/>
+        <circle class="colorable" data-fill="#f59e0b" cx="26" cy="100" r="12"/>
+        <circle class="colorable" data-fill="#f59e0b" cx="174" cy="100" r="12"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="48" cy="48" r="11"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="152" cy="48" r="11"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="48" cy="152" r="11"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="152" cy="152" r="11"/>
+        <circle class="colorable" data-fill="#fde047" cx="100" cy="100" r="52"/>
+        <circle class="fixed-ink" cx="80" cy="94" r="6.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="120" cy="94" r="6.5" fill="#1f2937"/>
+        <path class="fixed-ink" d="M82 114 Q100 128 118 114" fill="none" stroke="#1f2937" stroke-width="5"/>`,
+      run: `
+        <path class="fixed-ink" d="M18 82 L48 82 M12 108 L44 108 M24 134 L54 134" stroke="#1f2937" stroke-width="5"/>
+        <circle class="colorable" data-fill="#ffdfc4" cx="116" cy="48" r="24"/>
+        <circle class="fixed-ink" cx="124" cy="46" r="4" fill="#1f2937"/>
+        <path class="colorable" data-fill="#7c3aed" d="M92 72 L126 76 L114 128 L80 120 Z"/>
+        <rect class="colorable" data-fill="#38bdf8" x="112" y="122" width="44" height="20" rx="10" transform="rotate(28 112 122)"/>
+        <rect class="colorable" data-fill="#38bdf8" x="56" y="124" width="44" height="20" rx="10" transform="rotate(-32 56 124)"/>`,
+      fun: `
+        <ellipse class="colorable" data-fill="#f43f5e" cx="58" cy="66" rx="30" ry="38"/>
+        <path class="fixed-ink" d="M58 104 Q66 134 52 162" fill="none" stroke="#1f2937" stroke-width="4"/>
+        <ellipse class="colorable" data-fill="#38bdf8" cx="140" cy="60" rx="30" ry="38"/>
+        <path class="fixed-ink" d="M140 98 Q132 130 146 162" fill="none" stroke="#1f2937" stroke-width="4"/>
+        <polygon class="colorable" data-fill="#fde047" points="100,88 110,112 136,114 116,130 122,156 100,142 78,156 84,130 64,114 90,112"/>`,
+      bun: `
+        <path class="colorable" data-fill="#f59e0b" d="M28 128 C28 52 172 52 172 128 C172 152 148 158 100 158 C52 158 28 152 28 128 Z"/>
+        <ellipse class="colorable" data-fill="#fef3c7" cx="72" cy="86" rx="7" ry="4"/>
+        <ellipse class="colorable" data-fill="#fef3c7" cx="104" cy="76" rx="7" ry="4"/>
+        <ellipse class="colorable" data-fill="#fef3c7" cx="132" cy="90" rx="7" ry="4"/>
+        <circle class="fixed-ink" cx="80" cy="118" r="5.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="120" cy="118" r="5.5" fill="#1f2937"/>
+        <path class="fixed-ink" d="M90 130 Q100 138 110 130" fill="none" stroke="#1f2937" stroke-width="4"/>`,
+      bug: `
+        <path class="fixed-ink" d="M80 40 L66 20 M120 40 L134 20 M42 90 L22 80 M40 120 L20 120 M158 90 L178 80 M160 120 L180 120" stroke="#1f2937" stroke-width="6"/>
+        <circle class="colorable" data-fill="#334155" cx="100" cy="58" r="26"/>
+        <ellipse class="colorable" data-fill="#ef4444" cx="100" cy="116" rx="54" ry="50"/>
+        <line class="fixed-ink" x1="100" y1="66" x2="100" y2="166" stroke="#1f2937" stroke-width="5"/>
+        <circle class="colorable" data-fill="#1f2937" cx="74" cy="100" r="10"/>
+        <circle class="colorable" data-fill="#1f2937" cx="78" cy="134" r="8"/>
+        <circle class="colorable" data-fill="#1f2937" cx="126" cy="100" r="10"/>
+        <circle class="colorable" data-fill="#1f2937" cx="122" cy="134" r="8"/>`,
+      hug: `
+        <path class="colorable" data-fill="#f43f5e" d="M100 60 C84 36 62 42 70 60 C76 74 100 84 100 84 C100 84 124 74 130 60 C138 42 116 36 100 60 Z"/>
+        <circle class="colorable" data-fill="#d97706" cx="40" cy="90" r="14"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="160" cy="90" r="14"/>
+        <circle class="colorable" data-fill="#d97706" cx="70" cy="122" r="40"/>
+        <circle class="colorable" data-fill="#fbbf24" cx="130" cy="122" r="40"/>
+        <circle class="fixed-ink" cx="62" cy="118" r="4.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="138" cy="118" r="4.5" fill="#1f2937"/>
+        <path class="fixed-ink" d="M82 136 Q100 150 118 136" fill="none" stroke="#1f2937" stroke-width="5"/>`,
+      cut: `
+        <line class="fixed-ink" x1="24" y1="100" x2="176" y2="100" stroke="#94a3b8" stroke-width="5" stroke-dasharray="12 10"/>
+        <circle class="colorable" data-fill="#a78bfa" cx="52" cy="64" r="24"/>
+        <circle class="colorable" data-fill="#ffffff" cx="52" cy="64" r="12"/>
+        <circle class="colorable" data-fill="#a78bfa" cx="52" cy="136" r="24"/>
+        <circle class="colorable" data-fill="#ffffff" cx="52" cy="136" r="12"/>
+        <polygon class="colorable" data-fill="#cbd5e1" points="72,72 168,112 72,96"/>
+        <polygon class="colorable" data-fill="#e2e8f0" points="72,128 168,88 72,104"/>
+        <circle class="fixed-ink" cx="92" cy="100" r="6" fill="#1f2937"/>`,
+      nut: `
+        <rect class="colorable" data-fill="#78350f" x="92" y="20" width="16" height="28" rx="8"/>
+        <path class="colorable" data-fill="#d97706" d="M50 86 C50 148 86 170 100 176 C114 170 150 148 150 86 Z"/>
+        <path class="colorable" data-fill="#78350f" d="M42 88 C42 40 158 40 158 88 Z"/>
+        <circle class="fixed-ink" cx="82" cy="118" r="5.5" fill="#1f2937"/>
+        <circle class="fixed-ink" cx="118" cy="118" r="5.5" fill="#1f2937"/>
+        <path class="fixed-ink" d="M90 132 Q100 140 110 132" fill="none" stroke="#1f2937" stroke-width="4.5"/>`,
+      cup: `
+        <path class="colorable" data-fill="#38bdf8" d="M138 78 C176 78 176 138 138 138 L138 122 C158 122 158 94 138 94 Z"/>
+        <rect class="colorable" data-fill="#fef3c7" x="38" y="56" width="102" height="104" rx="22"/>
+        <path class="colorable" data-fill="#fb7185" d="M90 98 C80 82 64 88 70 102 C75 112 90 122 90 122 C90 122 105 112 110 102 C116 88 100 82 90 98 Z"/>`,
+      bus: `
+        <rect class="colorable" data-fill="#facc15" x="20" y="56" width="160" height="92" rx="20"/>
+        <rect class="colorable" data-fill="#bae6fd" x="34" y="70" width="34" height="32" rx="7"/>
+        <rect class="colorable" data-fill="#bae6fd" x="78" y="70" width="34" height="32" rx="7"/>
+        <rect class="colorable" data-fill="#bae6fd" x="122" y="70" width="44" height="32" rx="7"/>
+        <circle class="colorable" data-fill="#334155" cx="56" cy="150" r="19"/>
+        <circle class="colorable" data-fill="#e2e8f0" cx="56" cy="150" r="9"/>
+        <circle class="colorable" data-fill="#334155" cx="144" cy="150" r="19"/>
+        <circle class="colorable" data-fill="#e2e8f0" cx="144" cy="150" r="9"/>`,
     };
 
-    // High-contrast, clean, distinct inline SVG for all 15 words
-    function getWordSVG(word) {
-      const svgs = {
-        ham: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <ellipse cx="60" cy="86" rx="46" ry="16" fill="#f1f5f9" stroke="#111827" stroke-width="4"/>
-          <rect x="18" y="48" width="22" height="14" rx="7" fill="#fff" stroke="#111827" stroke-width="4"/>
-          <circle cx="18" cy="48" r="7" fill="#fff" stroke="#111827" stroke-width="4"/>
-          <circle cx="18" cy="62" r="7" fill="#fff" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="68" cy="56" rx="34" ry="26" fill="#fb7185" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="66" cy="54" rx="22" ry="15" fill="#fecdd3"/>
-          <circle cx="68" cy="56" r="8" fill="#fff" stroke="#111827" stroke-width="3"/>
-          <circle cx="54" cy="46" r="2.5" fill="#111827"/>
-          <circle cx="82" cy="46" r="2.5" fill="#111827"/>
-          <path d="M62 67 Q68 72 74 67" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>`,
-        jam: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <rect x="28" y="40" width="64" height="64" rx="16" fill="#fff" stroke="#111827" stroke-width="4"/>
-          <rect x="33" y="48" width="54" height="51" rx="11" fill="#e11d48"/>
-          <ellipse cx="60" cy="72" rx="20" ry="14" fill="#fff" stroke="#111827" stroke-width="3"/>
-          <path d="M60 63 C54 63 51 70 55 75 C58 78 62 78 65 75 C69 70 66 63 60 63 Z" fill="#e11d48"/>
-          <path d="M56 64 L60 59 L64 64" fill="#22c55e" stroke="#111827" stroke-width="2"/>
-          <path d="M24 38 C24 22 36 18 60 18 C84 18 96 22 96 38 Z" fill="#fb7185" stroke="#111827" stroke-width="4"/>
-          <line x1="40" y1="20" x2="40" y2="38" stroke="#fff" stroke-width="3"/>
-          <line x1="60" y1="18" x2="60" y2="38" stroke="#fff" stroke-width="3"/>
-          <line x1="80" y1="20" x2="80" y2="38" stroke="#fff" stroke-width="3"/>
-          <path d="M22 38 Q31 46 40 38 Q49 46 60 38 Q71 46 80 38 Q89 46 98 38" fill="#fb7185" stroke="#111827" stroke-width="3"/>
-        </svg>`,
-        dad: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <path d="M28 106 C28 84 42 80 60 80 C78 80 92 84 92 106 Z" fill="#3b82f6" stroke="#111827" stroke-width="4"/>
-          <circle cx="28" cy="58" r="8" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
-          <circle cx="92" cy="58" r="8" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
-          <circle cx="60" cy="56" r="32" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
-          <path d="M26 52 C24 22 44 16 64 18 C82 20 96 30 94 52 C88 38 74 36 58 38 C44 40 34 40 26 52 Z" fill="#5d4037" stroke="#111827" stroke-width="4"/>
-          <circle cx="47" cy="56" r="4.5" fill="#111827"/>
-          <circle cx="73" cy="56" r="4.5" fill="#111827"/>
-          <circle cx="38" cy="65" r="5" fill="#fb7185" opacity="0.6"/>
-          <circle cx="82" cy="65" r="5" fill="#fb7185" opacity="0.6"/>
-          <path d="M48 68 Q60 78 72 68" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-        </svg>`,
-        cat: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <path d="M90 88 C108 82 110 60 98 54" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
-          <ellipse cx="60" cy="88" rx="28" ry="18" fill="#fbbf24" stroke="#111827" stroke-width="4"/>
-          <polygon points="32,48 30,20 52,36" fill="#fbbf24" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="88,48 90,20 68,36" fill="#fbbf24" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
-          <circle cx="60" cy="58" r="30" fill="#fbbf24" stroke="#111827" stroke-width="4"/>
-          <circle cx="48" cy="56" r="4.5" fill="#111827"/>
-          <circle cx="72" cy="56" r="4.5" fill="#111827"/>
-          <polygon points="56,63 64,63 60,68" fill="#f43f5e"/>
-          <path d="M52 70 Q56 75 60 70 Q64 75 68 70" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-          <path d="M22 58 L36 60 M22 66 L36 65 M84 60 L98 58 M84 65 L98 66" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>`,
-        mad: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <circle cx="22" cy="28" r="9" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
-          <circle cx="12" cy="38" r="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
-          <circle cx="98" cy="28" r="9" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
-          <circle cx="108" cy="38" r="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
-          <circle cx="60" cy="64" r="38" fill="#fb7185" stroke="#111827" stroke-width="4"/>
-          <path d="M36 48 L52 57" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-          <path d="M84 48 L68 57" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="45" cy="62" r="4.5" fill="#111827"/>
-          <circle cx="75" cy="62" r="4.5" fill="#111827"/>
-          <path d="M44 84 Q60 72 76 84" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
-        </svg>`,
-        fat: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <!-- Cute round-bellied smiling bear -->
-          <circle cx="38" cy="24" r="9" fill="#d97706" stroke="#111827" stroke-width="4"/>
-          <circle cx="82" cy="24" r="9" fill="#d97706" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="60" cy="76" rx="46" ry="34" fill="#d97706" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="60" cy="79" rx="30" ry="22" fill="#fef3c7"/>
-          <circle cx="60" cy="40" r="22" fill="#d97706" stroke="#111827" stroke-width="4"/>
-          <circle cx="52" cy="36" r="3.5" fill="#111827"/>
-          <circle cx="68" cy="36" r="3.5" fill="#111827"/>
-          <ellipse cx="60" cy="44" rx="7" ry="5" fill="#fef3c7"/>
-          <circle cx="60" cy="42" r="2.5" fill="#111827"/>
-          <path d="M55 47 Q60 51 65 47" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>`,
-        hen: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <path d="M48 92 L48 106 M42 106 L52 106 M72 92 L72 106 M68 106 L78 106" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M46 28 C44 16 54 14 58 22 C62 12 72 16 70 28 Z" fill="#ef4444" stroke="#111827" stroke-width="3.5"/>
-          <ellipse cx="60" cy="64" rx="36" ry="30" fill="#fff" stroke="#111827" stroke-width="4"/>
-          <path d="M36 62 C36 48 54 48 56 64 C58 76 42 78 36 62 Z" fill="#fef3c7" stroke="#111827" stroke-width="3.5"/>
-          <circle cx="74" cy="52" r="4.5" fill="#111827"/>
-          <polygon points="88,52 104,58 88,64" fill="#f59e0b" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
-        </svg>`,
-        pen: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <g transform="rotate(-38 60 60)">
-            <rect x="46" y="18" width="28" height="68" rx="10" fill="#2563eb" stroke="#111827" stroke-width="4"/>
-            <rect x="46" y="26" width="28" height="14" fill="#fbbf24" stroke="#111827" stroke-width="3.5"/>
-            <rect x="74" y="28" width="8" height="32" rx="4" fill="#fbbf24" stroke="#111827" stroke-width="3.5"/>
-            <polygon points="46,86 74,86 60,110" fill="#fef3c7" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="56,102 64,102 60,110" fill="#111827"/>
-          </g>
-        </svg>`,
-        bell: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <path d="M18 54 Q12 66 18 78 M102 54 Q108 66 102 78" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="60" cy="92" r="10" fill="#d97706" stroke="#111827" stroke-width="4"/>
-          <path d="M26 84 C26 42 40 28 60 28 C80 28 94 42 94 84 Z" fill="#fcd34d" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
-          <rect x="20" y="80" width="80" height="12" rx="6" fill="#fbbf24" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="44" cy="24" rx="14" ry="8" transform="rotate(-18 44 24)" fill="#e11d48" stroke="#111827" stroke-width="3.5"/>
-          <ellipse cx="76" cy="24" rx="14" ry="8" transform="rotate(18 76 24)" fill="#e11d48" stroke="#111827" stroke-width="3.5"/>
-          <circle cx="60" cy="26" r="7" fill="#fb7185" stroke="#111827" stroke-width="3.5"/>
-        </svg>`,
-        well: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <rect x="30" y="38" width="8" height="36" fill="#92400e" stroke="#111827" stroke-width="3.5"/>
-          <rect x="82" y="38" width="8" height="36" fill="#92400e" stroke="#111827" stroke-width="3.5"/>
-          <line x1="60" y1="36" x2="60" y2="62" stroke="#78350f" stroke-width="3.5"/>
-          <polygon points="50,60 70,60 66,76 54,76" fill="#38bdf8" stroke="#111827" stroke-width="3"/>
-          <polygon points="16,42 60,16 104,42" fill="#f59e0b" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
-          <rect x="24" y="72" width="72" height="34" rx="6" fill="#94a3b8" stroke="#111827" stroke-width="4"/>
-          <line x1="24" y1="88" x2="96" y2="88" stroke="#111827" stroke-width="3"/>
-          <line x1="48" y1="72" x2="48" y2="88" stroke="#111827" stroke-width="3"/>
-          <line x1="72" y1="72" x2="72" y2="88" stroke="#111827" stroke-width="3"/>
-        </svg>`,
-        bed: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <rect x="14" y="36" width="14" height="66" rx="6" fill="#b45309" stroke="#111827" stroke-width="4"/>
-          <rect x="92" y="54" width="14" height="48" rx="6" fill="#b45309" stroke="#111827" stroke-width="4"/>
-          <rect x="22" y="64" width="76" height="26" rx="6" fill="#fff" stroke="#111827" stroke-width="4"/>
-          <rect x="28" y="48" width="28" height="18" rx="8" fill="#e0f2fe" stroke="#111827" stroke-width="3.5"/>
-          <rect x="50" y="58" width="48" height="30" rx="8" fill="#3b82f6" stroke="#111827" stroke-width="4"/>
-        </svg>`,
-        red: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <path d="M56 98 C28 76 14 60 14 42 C14 26 26 16 40 16 C48 16 53 20 56 28 C59 20 65 16 73 16 C87 16 99 26 99 42 C99 60 85 76 56 98 Z" fill="#ef4444" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
-          <ellipse cx="36" cy="36" rx="8" ry="4" transform="rotate(-30 36 36)" fill="#fca5a5"/>
-          <rect x="86" y="70" width="22" height="36" rx="5" transform="rotate(-15 97 88)" fill="#ef4444" stroke="#111827" stroke-width="3"/>
-          <polygon points="90,72 104,70 95,56" fill="#dc2626" stroke="#111827" stroke-width="3"/>
-        </svg>`,
-        pig: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <path d="M92 74 C106 70 106 58 98 62 C92 65 98 76 106 72" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
-          <rect x="36" y="84" width="12" height="18" rx="5" fill="#f9a8d4" stroke="#111827" stroke-width="3.5"/>
-          <rect x="72" y="84" width="12" height="18" rx="5" fill="#f9a8d4" stroke="#111827" stroke-width="3.5"/>
-          <ellipse cx="28" cy="38" rx="14" ry="10" transform="rotate(-25 28 38)" fill="#f9a8d4" stroke="#111827" stroke-width="4"/>
-          <ellipse cx="92" cy="38" rx="14" ry="10" transform="rotate(25 92 38)" fill="#f9a8d4" stroke="#111827" stroke-width="4"/>
-          <circle cx="60" cy="60" r="36" fill="#fbcfe8" stroke="#111827" stroke-width="4"/>
-          <circle cx="45" cy="50" r="4.5" fill="#111827"/>
-          <circle cx="75" cy="50" r="4.5" fill="#111827"/>
-          <ellipse cx="60" cy="68" rx="16" ry="11" fill="#f472b6" stroke="#111827" stroke-width="3.5"/>
-          <circle cx="54" cy="68" r="3" fill="#111827"/>
-          <circle cx="66" cy="68" r="3" fill="#111827"/>
-        </svg>`,
-        mill: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <polygon points="34,104 44,44 76,44 86,104" fill="#fff" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M52 104 L52 84 C52 78 68 78 68 84 L68 104 Z" fill="#b45309" stroke="#111827" stroke-width="3.5"/>
-          <g class="mill-blades">
-            <rect x="55" y="10" width="10" height="80" rx="5" fill="#60a5fa" stroke="#111827" stroke-width="3.5"/>
-            <rect x="20" y="45" width="80" height="10" rx="5" fill="#93c5fd" stroke="#111827" stroke-width="3.5"/>
-            <circle cx="60" cy="50" r="8" fill="#fbbf24" stroke="#111827" stroke-width="3.5"/>
-          </g>
-        </svg>`,
-        kid: `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-          <path d="M30 106 C30 86 44 80 60 80 C76 80 90 86 90 106 Z" fill="#22c55e" stroke="#111827" stroke-width="4"/>
-          <path d="M84 88 L102 64" stroke="#ffdfc4" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="102" cy="62" r="7" fill="#ffdfc4" stroke="#111827" stroke-width="3.5"/>
-          <circle cx="60" cy="52" r="30" fill="#ffdfc4" stroke="#111827" stroke-width="4"/>
-          <path d="M28 46 C30 20 50 16 64 16 C82 16 92 28 92 46 Z" fill="#2563eb" stroke="#111827" stroke-width="4"/>
-          <rect x="26" y="42" width="76" height="9" rx="4.5" fill="#1d4ed8" stroke="#111827" stroke-width="3.5"/>
-          <circle cx="48" cy="56" r="4.5" fill="#111827"/>
-          <circle cx="72" cy="56" r="4.5" fill="#111827"/>
-          <path d="M50 67 Q60 76 70 67" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-        </svg>`,
-      };
-      return svgs[word] || '';
+    function renderWordSVG(word, coloringMode = false, savedFills = null) {
+      const raw = SVG_ART[word] || '';
+      const temp = document.createElement('div');
+      temp.innerHTML = `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${raw}</svg>`;
+      const svg = temp.firstChild;
+      const shapes = svg.querySelectorAll('.colorable');
+      shapes.forEach((el, idx) => {
+        el.setAttribute('data-idx', idx);
+        el.setAttribute('stroke', '#1f2937');
+        el.setAttribute('stroke-width', '4.5');
+        el.setAttribute('stroke-linejoin', 'round');
+        el.setAttribute('stroke-linecap', 'round');
+        if (savedFills && savedFills[idx]) {
+          el.setAttribute('fill', savedFills[idx]);
+        } else if (coloringMode) {
+          el.setAttribute('fill', '#ffffff');
+        } else {
+          el.setAttribute('fill', el.getAttribute('data-fill') || '#ffffff');
+        }
+      });
+      return temp.innerHTML;
     }
 
     // =========================================================
-    // 3. STATE
+    // 3. 4 FIXED PLAYERS (Roy, Mark, Chloe, Ollie)
     // =========================================================
+    const PLAYERS = [
+      { id: 'roy',   name: 'Roy',   mark: '⭕', color: '#3b82f6', bg: '#dbeafe', score: 0, absent: false },
+      { id: 'mark',  name: 'Mark',  mark: '❌', color: '#ef4444', bg: '#fee2e2', score: 0, absent: false },
+      { id: 'chloe', name: 'Chloe', mark: '⭐', color: '#ec4899', bg: '#fce7f3', score: 0, absent: false },
+      { id: 'ollie', name: 'Ollie', mark: '🍀', color: '#10b981', bg: '#d1fae5', score: 0, absent: false },
+    ];
+    const BEAR_AI = { id: 'bear', name: '小熊老師', mark: '❌', color: '#d97706', bg: '#fef3c7' };
+
+    function getAvatarSVG(id) {
+      const m = {
+        roy: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#dbeafe"/><circle cx="22" cy="24" r="10" fill="#3b82f6" stroke="#111827" stroke-width="3"/><circle cx="58" cy="24" r="10" fill="#3b82f6" stroke="#111827" stroke-width="3"/><circle cx="40" cy="44" r="24" fill="#93c5fd" stroke="#111827" stroke-width="3"/><circle cx="31" cy="42" r="3.5" fill="#111827"/><circle cx="49" cy="42" r="3.5" fill="#111827"/><path d="M33 52 Q40 58 47 52" fill="none" stroke="#111827" stroke-width="3"/></svg>`,
+        mark: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#fee2e2"/><circle cx="40" cy="46" r="23" fill="#ffdfc4" stroke="#111827" stroke-width="3"/><path d="M17 36 C17 18 63 18 63 36 Z" fill="#ef4444" stroke="#111827" stroke-width="3"/><circle cx="31" cy="46" r="3.2" fill="#111827"/><circle cx="49" cy="46" r="3.2" fill="#111827"/><path d="M33 55 Q40 61 47 55" fill="none" stroke="#111827" stroke-width="3"/></svg>`,
+        chloe: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#fce7f3"/><circle cx="20" cy="26" r="10" fill="#ec4899" stroke="#111827" stroke-width="3"/><circle cx="60" cy="26" r="10" fill="#ec4899" stroke="#111827" stroke-width="3"/><circle cx="40" cy="44" r="24" fill="#fbcfe8" stroke="#111827" stroke-width="3"/><circle cx="31" cy="42" r="3.2" fill="#111827"/><circle cx="49" cy="42" r="3.2" fill="#111827"/><path d="M33 52 Q40 58 47 52" fill="none" stroke="#111827" stroke-width="3"/></svg>`,
+        ollie: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#d1fae5"/><circle cx="22" cy="22" r="10" fill="#10b981" stroke="#111827" stroke-width="3"/><circle cx="58" cy="22" r="10" fill="#10b981" stroke="#111827" stroke-width="3"/><circle cx="40" cy="44" r="24" fill="#6ee7b7" stroke="#111827" stroke-width="3"/><circle cx="31" cy="42" r="3.2" fill="#111827"/><circle cx="49" cy="42" r="3.2" fill="#111827"/><path d="M34 52 Q40 57 46 52" fill="none" stroke="#111827" stroke-width="3"/></svg>`,
+      };
+      return m[id] || '';
+    }
+
+    // =========================================================
+    // 4. CRAYONS & STATE
+    // =========================================================
+    const CRAYONS = [
+      { id: 'red',    zh: '紅',   hex: '#ef4444' },
+      { id: 'orange', zh: '橘',   hex: '#f97316' },
+      { id: 'yellow', zh: '黃',   hex: '#facc15' },
+      { id: 'green',  zh: '綠',   hex: '#22c55e' },
+      { id: 'blue',   zh: '藍',   hex: '#3b82f6' },
+      { id: 'sky',    zh: '天藍', hex: '#38bdf8' },
+      { id: 'purple', zh: '紫',   hex: '#a855f7' },
+      { id: 'pink',   zh: '粉',   hex: '#f472b6' },
+      { id: 'brown',  zh: '棕',   hex: '#92400e' },
+      { id: 'peach',  zh: '膚',   hex: '#fdba74' },
+      { id: 'gray',   zh: '灰',   hex: '#94a3b8' },
+      { id: 'black',  zh: '黑',   hex: '#1f2937' },
+      { id: 'white',  zh: '白',   hex: '#ffffff' },
+    ];
+    const STAMPS = ['⭐', '❤️', '🌸', '✨', '🐾'];
+
+    const STORAGE_KEY = 'bear_phonics_pk3_v3';
+
     const state = {
-      scope: 'all',
-      showZh: true,
-      showWord: false,
+      selectedLessonId: 8,
+      selectedWords: new Set(),
+      includeBonus: false,
+      mode: 'flash',
       currentPlayer: 0,
-      mode: 'home', // 'home' | 'listen' | 'vowel' | 'ending' | 'basket' | 'cards'
       queue: [],
       qIndex: 0,
       target: null,
-      answered: false,
       locked: false,
-      slowBlend: false,
+      flashIdx: 0,
+      showFamilyWord: true,
+      memCards: [],
+      memFlipped: [],
+      memLock: false,
+      pkP1: 0, pkP2: 1, pkOptsL: [], pkOptsR: [], pkTarget: null, pkLocked: false,
+      ttt: {
+        vsAI: false,
+        playMode: 'read',
+        p1: 0,
+        p2: 1,
+        turn: 0,
+        cells: [],
+        showWord: false,
+        winLine: null,
+        winner: null,
+        listenCellIdx: -1,
+        scores: { 0: 0, 1: 0 },
+        activeCell: -1,
+      },
+      col: {
+        wordIdx: 0,
+        tool: 'bucket',
+        color: '#f472b6',
+        colorName: 'pink',
+        brushSize: 16,
+        stamp: '⭐',
+        speakColor: true,
+        missionColor: null,
+        doneWords: new Set(),
+        fillsByWord: {},
+        canvasByWord: {},
+        undoStack: [],
+        rainbowHue: 0,
+      }
     };
 
-    function getPool() {
-      return state.scope === 'all' ? [...WORDS] : WORDS.filter(w => w.vowel === state.scope);
+    function getCumulativeWords(lessonId, includeBonus) {
+      const s = new Set();
+      WORDS.forEach(w => {
+        if (w.bonus && !includeBonus) return;
+        if (w.firstLesson <= lessonId) s.add(w.word);
+      });
+      return s;
     }
 
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          selectedLessonId: state.selectedLessonId,
+          selectedWords: [...state.selectedWords],
+          includeBonus: state.includeBonus,
+          scores: PLAYERS.map(p => p.score),
+          absent: PLAYERS.map(p => p.absent),
+        }));
+      } catch (e) {}
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { state.selectedWords = getCumulativeWords(8, false); return; }
+        const d = JSON.parse(raw);
+        if (d.selectedLessonId) state.selectedLessonId = d.selectedLessonId;
+        if (typeof d.includeBonus === 'boolean') state.includeBonus = d.includeBonus;
+        if (Array.isArray(d.selectedWords) && d.selectedWords.length > 0) {
+          state.selectedWords = new Set(d.selectedWords.filter(w => WMAP[w]));
+        } else {
+          state.selectedWords = getCumulativeWords(state.selectedLessonId, state.includeBonus);
+        }
+        if (Array.isArray(d.scores)) PLAYERS.forEach((p, i) => { if (typeof d.scores[i] === 'number') p.score = d.scores[i]; });
+        if (Array.isArray(d.absent)) PLAYERS.forEach((p, i) => { if (typeof d.absent[i] === 'boolean') p.absent = d.absent[i]; });
+      } catch (e) {
+        state.selectedWords = getCumulativeWords(8, false);
+      }
+    }
+
+    function getActiveWords() { return WORDS.filter(w => state.selectedWords.has(w.word)); }
+    function getActiveFamilies() { return [...new Set(getActiveWords().map(w => w.rime))]; }
+    function getActiveVowels() { return [...new Set(getActiveWords().map(w => w.v))]; }
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -727,16 +1557,17 @@
     }
 
     // =========================================================
-    // 4. WEB AUDIO API BGM (WITH DUCKING) + SFX + SPEECH
+    // 5. WEB AUDIO API (3 TRACKS + VOICE DUCKING + RICH SFX)
     // =========================================================
-    let audioCtx = null;
-    let masterGain = null;
-    let bgmGain = null;
-    let bgmPlaying = false;
-    let bgmTimer = null;
-    let bgmStep = 0;
-    let sfxEnabled = true;
-    let vol = 0.55;
+    let audioCtx = null, masterGain = null, bgmGain = null;
+    let bgmPlaying = false, bgmTimer = null, bgmStep = 0, trackIdx = 0;
+    let sfxEnabled = true, masterVolume = 0.55;
+
+    const TRACKS = [
+      { name: '舞曲', tempo: 245, m: [523,659,784,659,587,659,523,0,523,659,784,880,784,659,523,0], b: [262,0,196,0,220,0,196,0,262,0,196,0,175,0,196,0], type: 'triangle' },
+      { name: '搖籃曲', tempo: 365, m: [392,494,587,494,523,440,392,0,392,523,659,587,523,494,440,0], b: [196,0,0,0,262,0,0,0,196,0,0,0,175,0,0,0], type: 'sine' },
+      { name: '派對鼓點', tempo: 225, m: [523,523,659,784,880,784,659,587,523,659,784,1046,880,784,659,0], b: [131,0,131,0,175,0,196,0,131,0,131,0,196,0,131,0], type: 'triangle' },
+    ];
 
     function ensureAudio() {
       if (!audioCtx) {
@@ -744,34 +1575,31 @@
         if (!AC) return null;
         audioCtx = new AC();
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = vol;
+        masterGain.gain.value = masterVolume;
         masterGain.connect(audioCtx.destination);
         bgmGain = audioCtx.createGain();
-        bgmGain.gain.value = 1;
+        bgmGain.gain.value = 1.0;
         bgmGain.connect(masterGain);
       }
       if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     }
-
     function setVolume(v) {
-      vol = parseFloat(v);
-      if (masterGain) masterGain.gain.value = vol;
+      masterVolume = parseFloat(v);
+      if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(masterVolume, audioCtx.currentTime, 0.04);
     }
-
     function duckBgm(duck) {
       if (!bgmGain || !audioCtx) return;
-      bgmGain.gain.setTargetAtTime(duck ? 0.25 : 1.0, audioCtx.currentTime, 0.08);
+      bgmGain.gain.setTargetAtTime(duck ? 0.18 : 1.0, audioCtx.currentTime, 0.07);
     }
-
-    function playTone(freq, dur = 0.18, type = 'triangle', gVal = 0.18, delay = 0, toBgm = false) {
+    function playTone(f, dur = 0.16, type = 'triangle', gVal = 0.16, delay = 0, toBgm = false) {
       const ctx = ensureAudio();
       if (!ctx || !masterGain) return;
       const t = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.setValueAtTime(f, t);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(gVal, t + 0.015);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -780,565 +1608,1024 @@
       osc.start(t);
       osc.stop(t + dur + 0.02);
     }
-
-    const MELODY = [523, 659, 784, 659, 587, 659, 523, 0, 523, 659, 784, 880, 784, 659, 523, 0];
-    const BASS   = [262, 0,   196, 0,   220, 0,   196, 0, 262, 0,   196, 0,   175, 0,   196, 0];
-
     function startBgm() {
       ensureAudio();
-      if (bgmPlaying) return;
+      if (bgmTimer) clearInterval(bgmTimer);
       bgmPlaying = true;
-      bgmStep = 0;
+      const tr = TRACKS[trackIdx];
       bgmTimer = setInterval(() => {
         if (!bgmPlaying) return;
-        const m = MELODY[bgmStep % MELODY.length];
-        const b = BASS[bgmStep % BASS.length];
-        if (m) playTone(m, 0.22, 'triangle', 0.085, 0, true);
-        if (b) playTone(b, 0.24, 'sine', 0.09, 0, true);
+        const m = tr.m[bgmStep % tr.m.length];
+        const b = tr.b[bgmStep % tr.b.length];
+        if (m) playTone(m, 0.22, tr.type, 0.08, 0, true);
+        if (b) playTone(b, 0.2, 'sine', 0.08, 0, true);
         bgmStep++;
-      }, 254);
-      updateAudioButtons();
+      }, tr.tempo);
+      updateAudioUI();
     }
-    function stopBgm() {
-      bgmPlaying = false;
-      clearInterval(bgmTimer);
-      bgmTimer = null;
-      updateAudioButtons();
-    }
+    function stopBgm() { bgmPlaying = false; clearInterval(bgmTimer); bgmTimer = null; updateAudioUI(); }
     function toggleBgm() { bgmPlaying ? stopBgm() : startBgm(); }
-    function toggleSfx() { sfxEnabled = !sfxEnabled; updateAudioButtons(); if (sfxEnabled) sfxPop(); }
-
-    function updateAudioButtons() {
+    function switchTrack() { trackIdx = (trackIdx + 1) % TRACKS.length; if (bgmPlaying) startBgm(); updateAudioUI(); }
+    function toggleSfx() { sfxEnabled = !sfxEnabled; updateAudioUI(); if (sfxEnabled) sfxPop(); }
+    function updateAudioUI() {
       document.getElementById('btn-bgm').textContent = bgmPlaying ? '🎵 開' : '🔇 關';
-      document.getElementById('btn-sfx').textContent = sfxEnabled ? '🔔 開' : '🔕 關';
+      document.getElementById('btn-track').textContent = TRACKS[trackIdx].name;
+      document.getElementById('btn-sfx').textContent = sfxEnabled ? '🔔 音效開' : '🔕 音效關';
     }
+    function sfxPop() { if (sfxEnabled) playTone(560, 0.06, 'sine', 0.14); }
+    function sfxPlop() { if (sfxEnabled) { playTone(320, 0.05, 'sine', 0.16); playTone(640, 0.08, 'sine', 0.14, 0.04); } }
+    function sfxStamp() { if (sfxEnabled) { playTone(880, 0.07, 'triangle', 0.15); playTone(1174, 0.12, 'triangle', 0.14, 0.05); } }
+    function sfxCorrect() { if (sfxEnabled) [523,659,784,1046].forEach((f,i)=>playTone(f,0.18,'triangle',0.18,i*0.06)); }
+    function sfxWrong() { if (sfxEnabled) { playTone(250,0.13,'sine',0.14); playTone(196,0.18,'sine',0.12,0.08); } }
+    function sfxFanfare() { if (sfxEnabled) [523,659,784,659,784,1046].forEach((f,i)=>playTone(f,0.22,'triangle',0.2,i*0.08)); }
 
-    function sfxPop() { if (sfxEnabled) { playTone(540, 0.07, 'sine', 0.16); } }
-    function sfxTurn() { if (sfxEnabled) { playTone(659, 0.1, 'triangle', 0.12); } }
-    function sfxCorrect() {
-      if (!sfxEnabled) return;
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.2, i * 0.07));
-    }
-    function sfxWrong() {
-      if (!sfxEnabled) return;
-      playTone(250, 0.16, 'sine', 0.14);
-      playTone(205, 0.2, 'sine', 0.12, 0.09);
-    }
-    function sfxFanfare() {
-      if (!sfxEnabled) return;
-      [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.26, 'triangle', 0.22, i * 0.1));
-    }
-
+    let duckTimer = null;
     function speakText(text, rate = 0.85, cb = null) {
       if (!('speechSynthesis' in window)) { if (cb) cb(); return; }
       try {
         window.speechSynthesis.cancel();
+        clearTimeout(duckTimer);
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'en-US';
         u.rate = rate;
-        u.pitch = 1.06;
+        u.pitch = 1.08;
         const voices = window.speechSynthesis.getVoices();
         const v = voices.find(x => x.lang === 'en-US') || voices.find(x => x.lang.startsWith('en'));
         if (v) u.voice = v;
         duckBgm(true);
-        u.onend = () => { duckBgm(false); if (cb) cb(); };
-        u.onerror = () => { duckBgm(false); if (cb) cb(); };
+        const done = () => { clearTimeout(duckTimer); duckBgm(false); if (cb) cb(); };
+        u.onend = done; u.onerror = done;
+        duckTimer = setTimeout(done, 2500);
         window.speechSynthesis.speak(u);
-      } catch (e) {
-        duckBgm(false);
-        if (cb) cb();
-      }
+      } catch (e) { duckBgm(false); if (cb) cb(); }
     }
-
     function speakWord(item, slow = false) {
       if (!item) return;
       if (!slow) speakText(item.word, 0.85);
-      else speakText(item.onset, 0.65, () => setTimeout(() => speakText(item.rime, 0.65, () => setTimeout(() => speakText(item.word, 0.72), 200)), 200));
+      else speakText(item.onset, 0.6, () => setTimeout(() => speakText(item.rime, 0.6, () => setTimeout(() => speakText(item.word, 0.72), 180)), 160));
     }
 
-    // =========================================================
-    // 5. CONFETTI
-    // =========================================================
+    // Confetti & Window Resize
     const cCanvas = document.getElementById('confetti-canvas');
     const cCtx = cCanvas.getContext('2d');
-    let confetti = [];
-    let raf = null;
+    let confetti = [], raf = null;
+    let paperResizeObserver = null;
 
-    function resizeC() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
+    function fitPaperCard() {
+      const slot = document.getElementById('paper-slot');
+      const card = document.getElementById('paper-card');
+      if (!slot || !card) return;
+      const sw = slot.clientWidth;
+      const sh = slot.clientHeight;
+      if (sw <= 0) return;
+      let size;
+      if (window.innerWidth <= 760) {
+        size = Math.max(200, Math.min(Math.floor(sw - 8), Math.floor(window.innerHeight * 0.56), 440));
+      } else {
+        if (sh <= 0) return;
+        size = Math.max(150, Math.min(Math.floor(Math.min(sw, sh) - 4), 480));
+      }
+      const next = size + 'px';
+      if (card.style.width !== next) card.style.width = next;
+      if (card.style.height !== next) card.style.height = next;
+    }
+
+    function resizeC() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+      if (state.mode === 'coloring') fitPaperCard();
+    }
     window.addEventListener('resize', resizeC);
     resizeC();
 
     function fireConfetti(n = 36) {
-      const cols = ['#e11d48', '#f59e0b', '#10b981', '#2563eb', '#ec4899', '#fbbf24'];
+      const cols = ['#e11d48','#059669','#2563eb','#ea580c','#7c3aed','#fbbf24'];
       for (let i = 0; i < n; i++) {
-        confetti.push({
-          x: window.innerWidth / 2,
-          y: window.innerHeight * 0.42,
-          vx: (Math.random() - 0.5) * 14,
-          vy: (Math.random() - 0.9) * 12,
-          s: 6 + Math.random() * 6,
-          c: cols[Math.floor(Math.random() * cols.length)],
-          l: 1,
-        });
+        confetti.push({ x: window.innerWidth/2, y: window.innerHeight*0.42, vx: (Math.random()-0.5)*15, vy: (Math.random()-0.9)*13, s: 6+Math.random()*6, c: cols[i%cols.length], l: 1 });
       }
       if (!raf) loopC();
     }
     function loopC() {
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-      confetti.forEach(p => {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.3; p.l -= 0.018;
-        cCtx.globalAlpha = Math.max(0, p.l);
-        cCtx.fillStyle = p.c;
-        cCtx.fillRect(p.x, p.y, p.s, p.s * 0.7);
-      });
+      cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+      confetti.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=0.3; p.l-=0.017; cCtx.globalAlpha=Math.max(0,p.l); cCtx.fillStyle=p.c; cCtx.fillRect(p.x,p.y,p.s,p.s*0.7); });
       cCtx.globalAlpha = 1;
       confetti = confetti.filter(p => p.l > 0);
       raf = confetti.length ? requestAnimationFrame(loopC) : null;
     }
 
     // =========================================================
-    // 6. PLAYER BAR & CONTROLS
+    // 6. PLAYERS BAR & PROGRESS DRAWER
     // =========================================================
     function renderPlayers() {
-      const grid = document.getElementById('players-grid');
-      grid.innerHTML = '';
-      PLAYERS.forEach((p, idx) => {
-        const isActive = idx === state.currentPlayer;
-        const card = document.createElement('button');
-        card.className = `player-card ${isActive ? 'active' : ''}`;
-        card.style.borderColor = isActive ? p.color : '#cbd5e1';
-        card.style.background = isActive ? p.bg : '#ffffff';
-        card.innerHTML = `
-          <div class="player-avatar" style="border-color:${p.color}">${getPlayerAvatarSVG(p.id)}</div>
-          <div class="player-info">
-            <div class="player-name">${p.name}</div>
-            <div class="player-meta"><span>⭐ ${p.score}</span></div>
-            <span class="player-turn-pill">▲ 輪到你</span>
+      const row = document.getElementById('players-row');
+      row.innerHTML = PLAYERS.map((p, idx) => {
+        const active = idx === state.currentPlayer && !p.absent;
+        return `
+          <div class="player-card ${active ? 'active' : ''} ${p.absent ? 'absent' : ''}"
+               style="border-color:${active ? p.color : '#cbd5e1'}; background:${active ? p.bg : '#fff'}">
+            <div class="player-avatar" style="border-color:${p.color}" onclick="selectPlayer(${idx})">${getAvatarSVG(p.id)}</div>
+            <div class="player-info" onclick="selectPlayer(${idx})">
+              <div class="player-name">${p.name} <span style="font-size:11px;">${p.mark}</span></div>
+              <div class="player-score-line">⭐ ${p.score} <span class="turn-badge">輪到</span></div>
+            </div>
+            <button class="absent-toggle" onclick="toggleAbsent(${idx})">${p.absent ? '請假' : '出席'}</button>
           </div>
         `;
-        card.onclick = () => {
-          state.currentPlayer = idx;
-          sfxTurn();
-          renderPlayers();
+      }).join('') + `<button class="toy-btn reset-scores-btn" onclick="resetScores()">重設分數</button>`;
+    }
+    function selectPlayer(idx) {
+      if (PLAYERS[idx].absent) return;
+      state.currentPlayer = idx; sfxPop(); renderPlayers();
+    }
+    function toggleAbsent(idx) {
+      sfxPop(); PLAYERS[idx].absent = !PLAYERS[idx].absent;
+      if (PLAYERS[state.currentPlayer].absent) advancePlayer();
+      saveState(); renderPlayers();
+    }
+    function advancePlayer() {
+      for (let i = 1; i <= PLAYERS.length; i++) {
+        const n = (state.currentPlayer + i) % PLAYERS.length;
+        if (!PLAYERS[n].absent) { state.currentPlayer = n; break; }
+      }
+      renderPlayers();
+    }
+    function resetScores() {
+      sfxPop(); PLAYERS.forEach(p => p.score = 0); state.currentPlayer = 0; saveState(); renderPlayers();
+    }
+    function getAttendingIndices() {
+      const a = []; PLAYERS.forEach((p,i) => { if (!p.absent) a.push(i); });
+      return a.length ? a : [0,1];
+    }
+
+    function updateProgressButton() {
+      const l = LESSONS.find(x => x.id === state.selectedLessonId) || LESSONS[7];
+      const wc = state.selectedWords.size;
+      const fc = getActiveFamilies().length;
+      document.getElementById('btn-open-progress').textContent = `📅 ${l.shortDate} Lesson ${l.id} · ${wc}字`;
+      document.getElementById('welcome-summary').textContent = `📌 預設進度：${l.date} Lesson ${l.id}（${wc} 字 / ${fc} 字尾）`;
+    }
+
+    function openProgressDrawer() {
+      sfxPop();
+      document.getElementById('chk-bonus').checked = state.includeBonus;
+      renderDrawer();
+      document.getElementById('modal-progress').classList.remove('hidden');
+    }
+    function applyAndCloseDrawer() {
+      if (state.selectedWords.size === 0) return;
+      sfxPop(); saveState(); updateProgressButton();
+      document.getElementById('modal-progress').classList.add('hidden');
+      startCurrentModeFresh();
+    }
+    function selectLesson(id) { sfxPop(); state.selectedLessonId = id; state.selectedWords = getCumulativeWords(id, state.includeBonus); renderDrawer(); }
+    function presetCumulative() { sfxPop(); state.selectedWords = getCumulativeWords(state.selectedLessonId, state.includeBonus); renderDrawer(); }
+    function presetLessonOnly() {
+      sfxPop(); const l = LESSONS.find(x => x.id === state.selectedLessonId); if (!l) return;
+      const s = new Set(); l.focusWords.forEach(w => { if (WMAP[w]) s.add(w); });
+      if (state.includeBonus && l.bonus) l.bonus.forEach(w => { if (WMAP[w]) s.add(w); });
+      state.selectedWords = s; renderDrawer();
+    }
+    function presetAllWords() {
+      sfxPop(); const s = new Set(); WORDS.forEach(w => { if (!w.bonus || state.includeBonus) s.add(w.word); });
+      state.selectedWords = s; renderDrawer();
+    }
+    function presetResetL8() { sfxPop(); state.selectedLessonId = 8; state.includeBonus = false; document.getElementById('chk-bonus').checked = false; state.selectedWords = getCumulativeWords(8, false); renderDrawer(); }
+    function toggleBonusWords(checked) {
+      sfxPop(); state.includeBonus = checked;
+      if (checked && state.selectedLessonId >= 13) { state.selectedWords.add('cup'); state.selectedWords.add('bus'); }
+      else if (!checked) { state.selectedWords.delete('cup'); state.selectedWords.delete('bus'); }
+      renderDrawer();
+    }
+    function toggleVowelGroup(v) {
+      sfxPop(); const g = WORDS.filter(w => w.v === v && (!w.bonus || state.includeBonus));
+      const allOn = g.every(w => state.selectedWords.has(w.word));
+      g.forEach(w => allOn ? state.selectedWords.delete(w.word) : state.selectedWords.add(w.word));
+      renderDrawer();
+    }
+    function toggleFamilyGroup(fid) {
+      sfxPop(); const g = WORDS.filter(w => w.rime === fid && (!w.bonus || state.includeBonus));
+      const allOn = g.every(w => state.selectedWords.has(w.word));
+      g.forEach(w => allOn ? state.selectedWords.delete(w.word) : state.selectedWords.add(w.word));
+      renderDrawer();
+    }
+    function toggleSingleWord(word) {
+      sfxPop(); state.selectedWords.has(word) ? state.selectedWords.delete(word) : state.selectedWords.add(word);
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      const l = LESSONS.find(x => x.id === state.selectedLessonId) || LESSONS[7];
+      const vc = getActiveVowels().length, fc = getActiveFamilies().length, wc = state.selectedWords.size;
+      document.getElementById('drawer-subtitle').textContent = `已選 ${vc} 個母音 / ${fc} 個字尾 / ${wc} 個單字`;
+      const tl = (term, id) => {
+        document.getElementById(id).innerHTML = LESSONS.filter(x => x.term === term).map(x =>
+          `<button class="toy-btn" style="padding:3px 7px; font-size:11px; background:${x.id===state.selectedLessonId?'#fcd34d':'#f8fafc'}; border-color:${x.id===state.selectedLessonId?'#d97706':'#cbd5e1'};" onclick="selectLesson(${x.id})">L${x.id} ${x.shortDate}</button>`
+        ).join('');
+      };
+      tl(1, 'timeline-t1'); tl(2, 'timeline-t2');
+      document.getElementById('lesson-info-card').innerHTML = `
+        <span><b>Lesson ${l.id}（${l.date}）</b> ${l.title}</span>
+        <span>聽力對比：${l.pairs.map(p => p.join(' / ')).join('、')}</span>
+      `;
+      document.getElementById('drawer-vowels').innerHTML = VOWELS.map(v => {
+        const g = WORDS.filter(w => w.v === v.v && (!w.bonus || state.includeBonus));
+        const cnt = g.filter(w => state.selectedWords.has(w.word)).length;
+        return `<button class="toy-btn" style="padding:4px 10px; font-size:12px; background:${cnt?v.bg:'#f8fafc'}; border-color:${cnt?v.bd:'#cbd5e1'}; color:${cnt?v.color:'#64748b'};" onclick="toggleVowelGroup('${v.v}')">Short ${v.v} (${cnt}/${g.length})</button>`;
+      }).join('');
+      document.getElementById('drawer-families').innerHTML = FAMILIES.filter(f => !f.bonus || state.includeBonus).map(f => {
+        const g = WORDS.filter(w => w.rime === f.id && (!w.bonus || state.includeBonus));
+        const cnt = g.filter(w => state.selectedWords.has(w.word)).length;
+        const vt = VMAP[f.v];
+        return `<button class="toy-btn" style="padding:3px 8px; font-size:11px; background:${cnt?vt.bg:'#f8fafc'}; border-color:${cnt?vt.bd:'#cbd5e1'}; color:${cnt?vt.color:'#64748b'};" onclick="toggleFamilyGroup('${f.id}')">-${f.id} (${cnt}/${g.length})</button>`;
+      }).join('');
+      document.getElementById('drawer-words').innerHTML = WORDS.filter(w => !w.bonus || state.includeBonus).map(w => {
+        const on = state.selectedWords.has(w.word), un = w.firstLesson > state.selectedLessonId, vt = VMAP[w.v];
+        return `<button class="toy-btn ${un?'unlearned-word':''}" style="flex-direction:column; padding:4px; background:${on?vt.bg:'#fff'}; border-color:${on?vt.bd:'#cbd5e1'};" onclick="toggleSingleWord('${w.word}')">
+          <div style="width:40px; height:36px;">${renderWordSVG(w.word, false)}</div>
+          <div class="font-phonics" style="font-size:13px; font-weight:700;">${w.word}</div>
+          <div style="font-size:10px; color:#475569;">${w.zh}</div>
+        </button>`;
+      }).join('');
+      const warn = document.getElementById('drawer-warning'), ab = document.getElementById('btn-apply-progress');
+      warn.style.display = wc === 0 ? 'block' : 'none'; ab.disabled = wc === 0;
+    }
+
+    // =========================================================
+    // 7. MODE SWITCHING & ROUTER
+    // =========================================================
+    function switchMode(mode) {
+      sfxPop();
+      if (paperResizeObserver && mode !== 'coloring') {
+        paperResizeObserver.disconnect();
+        paperResizeObserver = null;
+      }
+      state.mode = mode;
+      document.querySelectorAll('#mode-nav .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      startCurrentModeFresh();
+    }
+
+    function startCurrentModeFresh() {
+      const pool = getActiveWords();
+      if (pool.length === 0) { openProgressDrawer(); return; }
+      state.locked = false; state.qIndex = 0; state.queue = shuffle(pool); state.target = state.queue[0];
+      if (state.mode === 'memory') initMemory();
+      else if (state.mode === 'pk') initPK();
+      else if (state.mode === 'ttt') initTTT();
+      else if (state.mode === 'coloring') { if (state.col.wordIdx >= pool.length) state.col.wordIdx = 0; }
+      renderCurrentMode();
+      if (['listen','vowel','family'].includes(state.mode)) setTimeout(() => speakWord(state.target), 160);
+    }
+
+    function renderCurrentMode() {
+      if (state.mode === 'flash') renderFlash();
+      else if (state.mode === 'listen') renderListen();
+      else if (state.mode === 'vowel') renderVowel();
+      else if (state.mode === 'family') renderFamily();
+      else if (state.mode === 'memory') renderMemory();
+      else if (state.mode === 'pk') renderPK();
+      else if (state.mode === 'ttt') renderTTT();
+      else if (state.mode === 'coloring') renderColoring();
+    }
+
+    function nextQ() {
+      sfxPop(); advancePlayer(); state.qIndex = (state.qIndex + 1) % state.queue.length;
+      state.target = state.queue[state.qIndex]; state.locked = false;
+      renderCurrentMode();
+      setTimeout(() => speakWord(state.target), 160);
+    }
+
+    function formatColoredWord(w) {
+      const vt = VMAP[w.v];
+      return `<span style="color:#000">${w.onset}</span><span style="color:${vt.color}">${w.rime}</span>`;
+    }
+
+    // ---- MODE 1: FLASHCARDS ----
+    function renderFlash() {
+      const pool = getActiveWords(); if (state.flashIdx >= pool.length) state.flashIdx = 0;
+      const w = pool[state.flashIdx], vt = VMAP[w.v];
+      document.getElementById('game-stage').innerHTML = `
+        <div class="card-box anim-pop" style="border-color:${vt.bd}">
+          <div style="font-size:12px; font-weight:900; padding:2px 10px; border-radius:999px; background:${vt.bg}; color:${vt.color};">
+            ${state.flashIdx + 1} / ${pool.length} · ${w.onset} + ${w.rime} = ${w.word}
+          </div>
+          <div class="stage-svg-box" style="cursor:pointer;" onclick="speakWord(WMAP['${w.word}'], false)">${renderWordSVG(w.word, false)}</div>
+          <div class="font-phonics" style="font-size:clamp(36px, 7.5vh, 50px); font-weight:700; line-height:1; cursor:pointer;" onclick="speakWord(WMAP['${w.word}'], false)">${formatColoredWord(w)}</div>
+          <div style="font-size:17px; font-weight:900; color:#334155;">${w.zh}</div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+            <button class="toy-btn" style="padding:5px 12px; font-size:13px; background:#fde68a; border-color:#f59e0b;" onclick="speakWord(WMAP['${w.word}'], false)">🔊 念單字</button>
+            <button class="toy-btn" style="padding:5px 12px; font-size:13px; background:#bae6fd; border-color:#0284c7;" onclick="speakWord(WMAP['${w.word}'], true)">🐢 慢速念</button>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+          <button class="toy-btn" style="padding:7px 14px; font-size:13px;" onclick="state.flashIdx=(state.flashIdx-1+${pool.length})%${pool.length}; renderFlash()">⬅ 上一張</button>
+          <button class="toy-btn" style="padding:7px 14px; font-size:13px; background:#6ee7b7; border-color:#059669;" onclick="PLAYERS[state.currentPlayer].score++; saveState(); renderPlayers(); sfxCorrect(); fireConfetti(22); advancePlayer();">⭐ 會念了 +1</button>
+          <button class="toy-btn" style="padding:7px 14px; font-size:13px;" onclick="state.flashIdx=Math.floor(Math.random()*${pool.length}); renderFlash()">🎲 隨機</button>
+          <button class="toy-btn" style="padding:7px 14px; font-size:13px;" onclick="state.flashIdx=(state.flashIdx+1)%${pool.length}; renderFlash()">下一張 ➔</button>
+        </div>
+      `;
+    }
+
+    // ---- MODE 2: LISTEN & FIND ----
+    function renderListen() {
+      const t = state.target, pool = getActiveWords();
+      let dist = pool.filter(x => x.word !== t.word);
+      if (dist.length < 3) dist = WORDS.filter(x => x.word !== t.word);
+      const opts = shuffle([t, ...shuffle(dist).slice(0, Math.min(3, dist.length))]);
+      document.getElementById('game-stage').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <button class="toy-btn" style="padding:6px 14px; font-size:14px; background:#fcd34d; border-color:#d97706;" onclick="speakWord(state.target, false)">🔊 再聽一次</button>
+          <button class="toy-btn" style="padding:6px 12px; font-size:13px; background:#bae6fd; border-color:#0284c7;" onclick="speakWord(state.target, true)">🐢 慢速念</button>
+          <button class="toy-btn" style="padding:6px 12px; font-size:13px; background:#a7f3d0; border-color:#059669;" onclick="nextQ()">下一題 ➔</button>
+        </div>
+        <div id="fb-msg" style="font-size:15px; font-weight:900; color:#000;">聽聲音，幫 ${PLAYERS[state.currentPlayer].name} 找出正確圖片！</div>
+        <div class="listen-grid" id="l-opts"></div>
+      `;
+      const box = document.getElementById('l-opts');
+      opts.forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'toy-btn anim-pop';
+        b.style.cssText = 'flex-direction:column; padding:8px;';
+        b.innerHTML = `<div style="width:clamp(80px,17vh,112px); height:clamp(74px,15.5vh,102px);">${renderWordSVG(item.word, false)}</div><div style="font-size:12px; color:#475569;">${item.zh}</div>`;
+        b.onclick = () => {
+          if (state.locked) return;
+          if (item.word === t.word) {
+            state.locked = true; PLAYERS[state.currentPlayer].score++; saveState(); renderPlayers();
+            sfxCorrect(); fireConfetti(28); speakWord(t);
+            b.style.background = '#d1fae5'; b.style.borderColor = '#10b981';
+            document.getElementById('fb-msg').textContent = `答對了！是 ${t.word}（${t.zh}）⭐ +1`;
+          } else {
+            sfxWrong(); b.classList.remove('anim-wiggle'); void b.offsetWidth; b.classList.add('anim-wiggle');
+          }
         };
-        grid.appendChild(card);
+        box.appendChild(b);
       });
-      const cur = PLAYERS[state.currentPlayer];
-      document.getElementById('turn-callout').textContent = `🎯 現在輪到：${cur.name}！`;
-      document.getElementById('turn-callout').style.borderLeft = `6px solid ${cur.color}`;
     }
 
-    function prevPlayer() {
-      state.currentPlayer = (state.currentPlayer - 1 + PLAYERS.length) % PLAYERS.length;
-      sfxTurn();
-      renderPlayers();
+    // ---- MODE 3: MISSING VOWEL ----
+    function renderVowel() {
+      const t = state.target, rest = t.rime.slice(1);
+      document.getElementById('game-stage').innerHTML = `
+        <div style="display:flex; gap:8px;">
+          <button class="toy-btn" style="padding:5px 12px; font-size:13px; background:#fde68a; border-color:#f59e0b;" onclick="speakWord(state.target, false)">🔊 聽發音</button>
+          <button class="toy-btn" style="padding:5px 12px; font-size:13px; background:#a7f3d0; border-color:#059669;" onclick="nextQ()">下一題 ➔</button>
+        </div>
+        <div class="card-box">
+          <div class="stage-svg-box">${renderWordSVG(t.word, false)}</div>
+          <div style="font-size:14px; font-weight:800; color:#475569;">${t.zh}</div>
+          <div class="font-phonics" style="font-size:clamp(36px,7.2vh,48px); font-weight:700; display:flex; align-items:center; gap:8px; color:#000;">
+            <span>${t.onset}</span>
+            <span id="v-slot" style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:14px; border:4px dashed #f59e0b; background:#fffbeb; color:#d97706;">_</span>
+            <span>${rest}</span>
+          </div>
+        </div>
+        <div id="fb-msg" style="font-size:14px; font-weight:900;">點選中間缺少的短母音！</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+          ${VOWELS.map(v => `<button class="toy-btn font-phonics" style="width:54px; height:54px; font-size:30px; background:${v.bg}; border-color:${v.bd}; color:${v.color};" onclick="checkVowel('${v.v}', this)">${v.v}</button>`).join('')}
+        </div>
+      `;
     }
-    function nextPlayer() {
-      state.currentPlayer = (state.currentPlayer + 1) % PLAYERS.length;
-      sfxTurn();
-      renderPlayers();
+    function checkVowel(v, btn) {
+      if (state.locked) return;
+      const slot = document.getElementById('v-slot');
+      if (v === state.target.v) {
+        state.locked = true; const vt = VMAP[v];
+        slot.textContent = v; slot.style.borderStyle = 'solid'; slot.style.borderColor = vt.bd; slot.style.background = vt.bg; slot.style.color = vt.color;
+        PLAYERS[state.currentPlayer].score++; saveState(); renderPlayers();
+        sfxCorrect(); fireConfetti(28); speakWord(state.target);
+        document.getElementById('fb-msg').textContent = `太棒了！${state.target.word} ⭐ +1`;
+      } else { sfxWrong(); slot.classList.remove('anim-wiggle'); void slot.offsetWidth; slot.classList.add('anim-wiggle'); }
     }
 
-    function setFeedback(text, color = '#111827') {
-      const el = document.getElementById('footer-feedback');
-      el.textContent = text;
-      el.style.color = color;
+    // ---- MODE 4: WORD FAMILY MATCH ----
+    function renderFamily() {
+      const t = state.target, allF = getActiveFamilies();
+      let dist = allF.filter(f => f !== t.rime);
+      if (dist.length < 3) dist = FAMILIES.filter(f => !f.bonus && f.id !== t.rime).map(f => f.id);
+      const opts = shuffle([t.rime, ...shuffle(dist).slice(0, 3)]);
+      document.getElementById('game-stage').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="toy-btn" style="padding:5px 12px; font-size:13px; background:#fde68a; border-color:#f59e0b;" onclick="speakWord(state.target, true)">🐢 慢速拼讀</button>
+          <button class="toy-btn" style="padding:5px 12px; font-size:13px; background:#f1f5f9;" onclick="state.showFamilyWord=!state.showFamilyWord; renderFamily()">${state.showFamilyWord?'🙈 隱藏英文':'👁️ 顯示英文'}</button>
+          <button class="toy-btn" style="padding:5px 12px; font-size:13px; background:#a7f3d0; border-color:#059669;" onclick="nextQ()">下一題 ➔</button>
+        </div>
+        <div class="card-box" style="border-color:#7dd3fc;">
+          <div class="stage-svg-box">${renderWordSVG(t.word, false)}</div>
+          <div style="font-size:14px; font-weight:800; color:#475569;">${t.zh} ${state.showFamilyWord ? `· <span class="font-phonics" style="color:#000">${t.word}</span>` : ''}</div>
+          <div class="font-phonics" style="font-size:clamp(32px,6.5vh,42px); font-weight:700; color:#000;">${t.onset} + <span id="f-slot" style="padding:0 14px; border-radius:14px; border:4px dashed #38bdf8; background:#f0f9ff; color:#0284c7;">?</span></div>
+        </div>
+        <div id="fb-msg" style="font-size:14px; font-weight:900;">找正確的字尾積木！</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+          ${opts.map(f => `<button class="toy-btn font-phonics" style="padding:8px 18px; font-size:24px; border-color:#38bdf8;" onclick="checkFamily('${f}', this)">-${f}</button>`).join('')}
+        </div>
+      `;
+    }
+    function checkFamily(f, btn) {
+      if (state.locked) return;
+      const slot = document.getElementById('f-slot');
+      if (f === state.target.rime) {
+        state.locked = true; const vt = VMAP[state.target.v];
+        slot.textContent = f; slot.style.borderStyle = 'solid'; slot.style.borderColor = vt.bd; slot.style.background = vt.bg; slot.style.color = vt.color;
+        PLAYERS[state.currentPlayer].score++; saveState(); renderPlayers();
+        sfxCorrect(); fireConfetti(26); speakWord(state.target);
+        document.getElementById('fb-msg').textContent = `答對了！${state.target.word} ⭐ +1`;
+      } else { sfxWrong(); slot.classList.remove('anim-wiggle'); void slot.offsetWidth; slot.classList.add('anim-wiggle'); }
     }
 
-    function setProgress(text) {
-      document.getElementById('footer-progress').textContent = text;
-    }
-
-    // Top bar toggles
-    function setScope(s) {
-      sfxPop();
-      state.scope = s;
-      document.querySelectorAll('.scope-btn').forEach(btn => {
-        const active = btn.dataset.scope === s;
-        btn.className = 'scope-btn toy-btn px-2.5 py-1 text-xs sm:text-sm' +
-          (btn.dataset.scope !== 'all' ? ' font-phonics' : '') +
-          (active ? ' bg-amber-300 border-amber-500' : '');
+    // ---- MODE 5: MEMORY MATCH ----
+    function initMemory() {
+      const pool = shuffle(getActiveWords());
+      const pairs = Math.min(Math.max(pool.length, 2), pool.length >= 6 ? 6 : pool.length);
+      const deck = [];
+      pool.slice(0, pairs).forEach(w => {
+        deck.push({ key: w.word, kind: 'img', word: w, flipped: false, matched: false });
+        deck.push({ key: w.word, kind: 'txt', word: w, flipped: false, matched: false });
       });
-      if (state.mode === 'cards') renderCardsMode();
-      else if (state.mode !== 'home') startMode(state.mode);
+      state.memCards = shuffle(deck); state.memFlipped = []; state.memLock = false;
+    }
+    function renderMemory() {
+      const done = state.memCards.every(c => c.matched);
+      document.getElementById('game-stage').innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:15px; font-weight:900;">${done ? '🎉 全部配對成功！' : `輪到 ${PLAYERS[state.currentPlayer].name} 翻牌配對！`}</span>
+          <button class="toy-btn" style="padding:4px 10px; font-size:12px; background:#fde68a; border-color:#f59e0b;" onclick="initMemory(); renderMemory()">🔄 重洗牌</button>
+        </div>
+        <div class="memory-grid" id="mem-grid"></div>
+      `;
+      const g = document.getElementById('mem-grid');
+      state.memCards.forEach((c, i) => {
+        const el = document.createElement('button');
+        el.className = `mem-card ${c.matched ? 'matched' : (c.flipped ? '' : 'face-down')}`;
+        if (!c.flipped && !c.matched) el.innerHTML = `<span style="font-size:30px;">🐻</span>`;
+        else if (c.kind === 'img') el.innerHTML = `<div style="width:68px; height:60px;">${renderWordSVG(c.word.word, false)}</div>`;
+        else el.innerHTML = `<div class="font-phonics" style="font-size:24px; font-weight:700;">${formatColoredWord(c.word)}</div><div style="font-size:11px; font-weight:700; color:#475569;">${c.word.zh}</div>`;
+        el.onclick = () => {
+          if (state.memLock || c.flipped || c.matched) return;
+          sfxPop(); c.flipped = true; speakWord(c.word); state.memFlipped.push(i); renderMemory();
+          if (state.memFlipped.length === 2) {
+            state.memLock = true;
+            const [a,b] = state.memFlipped; const ca = state.memCards[a], cb = state.memCards[b];
+            if (ca.key === cb.key) {
+              ca.matched = cb.matched = true; PLAYERS[state.currentPlayer].score++; saveState(); renderPlayers();
+              sfxCorrect(); fireConfetti(24); state.memFlipped = []; state.memLock = false; renderMemory();
+            } else {
+              sfxWrong();
+              setTimeout(() => { ca.flipped = cb.flipped = false; state.memFlipped = []; state.memLock = false; advancePlayer(); renderMemory(); }, 820);
+            }
+          }
+        };
+        g.appendChild(el);
+      });
     }
 
-    function toggleZh() {
+    // ---- MODE 6: 2P LISTENING PK ----
+    function initPK() {
+      const att = getAttendingIndices();
+      if (!att.includes(state.pkP1)) state.pkP1 = att[0];
+      if (!att.includes(state.pkP2) || state.pkP2 === state.pkP1) state.pkP2 = att[1] !== undefined ? att[1] : att[0];
+      nextPKRound();
+    }
+    function nextPKRound() {
+      const pool = getActiveWords();
+      state.pkTarget = pool[Math.floor(Math.random() * pool.length)];
+      let dist = pool.filter(x => x.word !== state.pkTarget.word);
+      if (dist.length < 3) dist = WORDS.filter(x => x.word !== state.pkTarget.word);
+      const four = [state.pkTarget, ...shuffle(dist).slice(0, Math.min(3, dist.length))];
+      state.pkOptsL = shuffle(four); state.pkOptsR = shuffle(four); state.pkLocked = false;
+      setTimeout(() => speakWord(state.pkTarget), 160);
+    }
+    function renderPK() {
+      const p1 = PLAYERS[state.pkP1], p2 = PLAYERS[state.pkP2];
+      const sideHTML = (p, opts, side) => `
+        <div class="pk-side" style="border-color:${p.color}; background:${p.bg};">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-weight:900; color:#000; font-size:15px;">
+            <span>${p.name} ${p.mark}</span><span>⭐ ${p.score}</span>
+          </div>
+          <div class="pk-grid">
+            ${opts.map(item => `
+              <button class="toy-btn" style="flex-direction:column; padding:4px; min-height:0;" onclick="pkTap('${side}','${item.word}',this)">
+                <div style="width:clamp(54px,12vh,78px); height:clamp(50px,11vh,72px);">${renderWordSVG(item.word, false)}</div>
+                <span style="font-size:11px; color:#475569;">${item.zh}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+      document.getElementById('game-stage').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:0 0 auto;">
+          <button class="toy-btn" style="padding:4px 12px; font-size:13px; background:#fcd34d; border-color:#d97706;" onclick="speakWord(state.pkTarget)">🔊 聽題目</button>
+          <button class="toy-btn" style="padding:4px 10px; font-size:12px;" onclick="rotatePKPair()">🔄 換組</button>
+          <button class="toy-btn" style="padding:4px 12px; font-size:13px; background:#a7f3d0; border-color:#059669;" onclick="nextPKRound(); renderPK()">下一題 ➔</button>
+          <span id="pk-fb" style="font-size:14px; font-weight:900;">先拍到正確圖片者 +1⭐！</span>
+        </div>
+        <div class="pk-wrap">${sideHTML(p1, state.pkOptsL, 'L')}${sideHTML(p2, state.pkOptsR, 'R')}</div>
+      `;
+    }
+    function rotatePKPair() {
+      const att = getAttendingIndices();
+      if (att.length >= 2) {
+        const i1 = (att.indexOf(state.pkP1) + 1) % att.length;
+        state.pkP1 = att[i1]; state.pkP2 = att[(i1 + 1) % att.length];
+      }
+      sfxPop(); nextPKRound(); renderPK();
+    }
+    function pkTap(side, word, btn) {
+      if (state.pkLocked) return;
+      if (word === state.pkTarget.word) {
+        state.pkLocked = true;
+        const winIdx = side === 'L' ? state.pkP1 : state.pkP2;
+        PLAYERS[winIdx].score++; saveState(); renderPlayers();
+        sfxCorrect(); fireConfetti(32);
+        document.getElementById('pk-fb').textContent = `🎉 ${PLAYERS[winIdx].name} 搶答成功！（${word}）+1⭐`;
+        btn.style.background = '#d1fae5'; btn.style.borderColor = '#10b981';
+      } else { sfxWrong(); btn.classList.remove('anim-wiggle'); void btn.offsetWidth; btn.classList.add('anim-wiggle'); }
+    }
+
+    // =========================================================
+    // 8. GAME 7: PHONICS TIC-TAC-TOE (井字遊戲)
+    // =========================================================
+    const WIN_LINES = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+
+    function initTTT() {
+      const att = getAttendingIndices();
+      const t = state.ttt;
+      if (!att.includes(t.p1)) t.p1 = att[0];
+      if (!t.vsAI && (!att.includes(t.p2) || t.p2 === t.p1)) {
+        t.p2 = att[1] !== undefined ? att[1] : att[0];
+      }
+      resetTTTBoard();
+    }
+
+    function resetTTTBoard() {
+      const pool = getActiveWords();
+      const words9 = [];
+      while (words9.length < 9) words9.push(...shuffle(pool));
+      state.ttt.cells = words9.slice(0, 9).map(w => ({ word: w, owner: null }));
+      state.ttt.turn = 0;
+      state.ttt.winLine = null;
+      state.ttt.winner = null;
+      state.ttt.activeCell = -1;
+      pickTTTListenTarget();
+    }
+
+    function pickTTTListenTarget() {
+      const open = [];
+      state.ttt.cells.forEach((c, i) => { if (c.owner === null) open.push(i); });
+      state.ttt.listenCellIdx = open.length ? open[Math.floor(Math.random() * open.length)] : -1;
+    }
+
+    function getTTTObj(slot) {
+      if (slot === 0) return PLAYERS[state.ttt.p1];
+      return state.ttt.vsAI ? BEAR_AI : PLAYERS[state.ttt.p2];
+    }
+
+    function setTTTVsAI(vsAI) { sfxPop(); state.ttt.vsAI = vsAI; initTTT(); renderTTT(); }
+    function setTTTPlayMode(pm) {
+      sfxPop(); state.ttt.playMode = pm; resetTTTBoard(); renderTTT();
+      if (pm === 'listen' && state.ttt.listenCellIdx >= 0) {
+        setTimeout(() => speakWord(state.ttt.cells[state.ttt.listenCellIdx].word), 180);
+      }
+    }
+    function rotateTTTPair() {
+      sfxPop(); const att = getAttendingIndices();
+      if (att.length >= 2) {
+        const i = (att.indexOf(state.ttt.p1) + 1) % att.length;
+        state.ttt.p1 = att[i]; state.ttt.p2 = att[(i + 1) % att.length];
+      }
+      state.ttt.scores = { 0: 0, 1: 0 }; resetTTTBoard(); renderTTT();
+    }
+
+    function renderTTT() {
+      const t = state.ttt;
+      const p1 = getTTTObj(0), p2 = getTTTObj(1);
+      const cur = getTTTObj(t.turn);
+      const lineCoords = (line) => {
+        const c = idx => [ (idx % 3) * 100 + 50, Math.floor(idx / 3) * 100 + 50 ];
+        const [x1,y1] = c(line[0]), [x2,y2] = c(line[2]);
+        return `<line class="win-stroke" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t.winner===0?p1.color:p2.color}" stroke-width="18" stroke-linecap="round"/>`;
+      };
+
+      document.getElementById('game-stage').innerHTML = `
+        <div class="ttt-container">
+          <div class="ttt-topbar">
+            <button class="toy-btn" style="padding:3px 9px; font-size:12px; background:${!t.vsAI?'#fef08a':'#fff'}; border-color:${!t.vsAI?'#eab308':'#cbd5e1'};" onclick="setTTTVsAI(false)">雙人PK</button>
+            <button class="toy-btn" style="padding:3px 9px; font-size:12px; background:${t.vsAI?'#fef08a':'#fff'}; border-color:${t.vsAI?'#eab308':'#cbd5e1'};" onclick="setTTTVsAI(true)">挑戰小熊</button>
+            <span style="padding:2px 9px; border-radius:999px; background:${p1.bg}; border:2px solid ${p1.color}; font-size:12px; font-weight:900; color:#000;">${p1.name} ⭕ ${t.scores[0]}</span>
+            <span style="font-weight:900;">:</span>
+            <span style="padding:2px 9px; border-radius:999px; background:${p2.bg}; border:2px solid ${p2.color}; font-size:12px; font-weight:900; color:#000;">${t.scores[1]} ❌ ${p2.name}</span>
+            <button class="toy-btn" style="padding:3px 8px; font-size:11px;" onclick="rotateTTTPair()">🔄 換組</button>
+          </div>
+
+          <div class="ttt-topbar">
+            <button class="toy-btn" style="padding:3px 8px; font-size:11px; background:${t.playMode==='read'?'#bae6fd':'#fff'};" onclick="setTTTPlayMode('read')">看圖念字</button>
+            <button class="toy-btn" style="padding:3px 8px; font-size:11px; background:${t.playMode==='vowel'?'#bae6fd':'#fff'};" onclick="setTTTPlayMode('vowel')">缺母音搶格</button>
+            <button class="toy-btn" style="padding:3px 8px; font-size:11px; background:${t.playMode==='listen'?'#bae6fd':'#fff'};" onclick="setTTTPlayMode('listen')">聽音搶格</button>
+            ${t.playMode==='read' ? `<button class="toy-btn" style="padding:3px 8px; font-size:11px;" onclick="state.ttt.showWord=!state.ttt.showWord; renderTTT()">${t.showWord?'🙈 隱藏字':'👁️ 顯示字'}</button>` : ''}
+            ${t.playMode==='listen' && t.winner===null ? `<button class="toy-btn" style="padding:3px 10px; font-size:12px; background:#fcd34d; border-color:#d97706;" onclick="speakWord(state.ttt.cells[state.ttt.listenCellIdx]?.word)">🔊 聽題目</button>` : ''}
+            <span id="ttt-status" style="padding:2px 10px; border-radius:999px; font-size:12px; font-weight:900; background:${t.winner!==null?'#d1fae5':cur.bg}; border:2.5px solid ${t.winner!==null?'#10b981':cur.color}; color:#000;">
+              ${t.winner==='draw' ? '🤝 平手！各 +1⭐' : (t.winner!==null ? `🎉 ${getTTTObj(t.winner).name} 連線勝利！+3⭐` : `輪到 ${cur.name} (${t.turn===0?'⭕':'❌'})`)}
+            </span>
+            ${t.winner !== null ? `<button class="toy-btn anim-pop" style="padding:3px 12px; font-size:12px; background:#fcd34d; border-color:#d97706;" onclick="resetTTTBoard(); renderTTT()">🔄 再玩一局！</button>` : ''}
+          </div>
+
+          <div class="ttt-board-wrap">
+            <div class="ttt-grid">
+              ${t.cells.map((c, i) => {
+                const w = c.word;
+                const label = t.playMode==='vowel'
+                  ? `<div class="font-phonics" style="font-size:clamp(12px,2vh,17px); font-weight:700; color:#000;">${w.onset}<span style="color:#d97706">_</span>${w.rime.slice(1)}</div>`
+                  : (t.playMode==='read' && t.showWord ? `<div class="font-phonics" style="font-size:clamp(12px,2vh,17px); font-weight:700; color:#000;">${w.word}</div>` : '');
+                const ownerObj = c.owner !== null ? getTTTObj(c.owner) : null;
+                return `
+                  <div class="ttt-cell ${c.owner!==null?'claimed':''}" onclick="tapTTTCell(${i})" style="border-color:${ownerObj?ownerObj.color:'#cbd5e1'}">
+                    <div class="ttt-cell-svg">${renderWordSVG(w.word, false)}</div>
+                    ${label}
+                    ${c.owner!==null ? `<div class="ttt-mark-overlay" style="color:${ownerObj.color}">${c.owner===0?'⭕':'❌'}</div>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+            ${t.winLine ? `<svg class="ttt-win-line-svg" viewBox="0 0 300 300">${lineCoords(t.winLine)}</svg>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function tapTTTCell(i) {
+      const t = state.ttt;
+      if (t.winner !== null || t.cells[i].owner !== null) return;
+      if (t.vsAI && t.turn === 1) return;
+      const cell = t.cells[i];
+
+      if (t.playMode === 'listen') {
+        if (i === t.listenCellIdx) { claimTTTCell(i); }
+        else { sfxWrong(); speakWord(t.cells[t.listenCellIdx].word); }
+        return;
+      }
+
+      t.activeCell = i;
+      const body = document.getElementById('ttt-quiz-body');
+      speakWord(cell.word);
+      if (t.playMode === 'read') {
+        body.innerHTML = `
+          <div style="font-size:14px; font-weight:900; color:#475569;">${getTTTObj(t.turn).name}，請大聲念出這個單字！</div>
+          <div style="width:150px; height:140px;">${renderWordSVG(cell.word.word, false)}</div>
+          <div class="font-phonics" style="font-size:48px; font-weight:700; line-height:1;">${formatColoredWord(cell.word)}</div>
+          <div style="font-size:18px; font-weight:900;">${cell.word.zh}</div>
+          <button class="toy-btn" style="padding:6px 14px; font-size:14px; background:#fde68a; border-color:#f59e0b;" onclick="speakWord(WMAP['${cell.word.word}'])">🔊 再聽一次</button>
+          <div style="display:flex; gap:10px; width:100%;">
+            <button class="toy-btn" style="flex:1; padding:10px; font-size:15px; background:#6ee7b7; border-color:#059669;" onclick="closeTTTModal(); claimTTTCell(${i})">✅ 念對放符號！</button>
+            <button class="toy-btn" style="flex:1; padding:10px; font-size:15px; background:#fee2e2; border-color:#ef4444;" onclick="closeTTTModal(); passTTTTurn()">❌ 換對方</button>
+          </div>
+        `;
+      } else {
+        const w = cell.word;
+        body.innerHTML = `
+          <div style="font-size:14px; font-weight:900; color:#475569;">${getTTTObj(t.turn).name}，選出中間缺少的短母音！</div>
+          <div style="width:130px; height:120px;">${renderWordSVG(w.word, false)}</div>
+          <div class="font-phonics" style="font-size:46px; font-weight:700; color:#000;">${w.onset} [ _ ] ${w.rime.slice(1)}</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            ${VOWELS.map(v => `<button class="toy-btn font-phonics" style="width:52px; height:52px; font-size:30px; background:${v.bg}; border-color:${v.bd}; color:${v.color};" onclick="tttVowelPick('${v.v}', ${i})">${v.v}</button>`).join('')}
+          </div>
+        `;
+      }
+      document.getElementById('modal-ttt-quiz').classList.remove('hidden');
+    }
+    function closeTTTModal() { document.getElementById('modal-ttt-quiz').classList.add('hidden'); }
+    function tttVowelPick(v, i) {
+      closeTTTModal();
+      if (v === state.ttt.cells[i].word.v) { speakWord(state.ttt.cells[i].word); claimTTTCell(i); }
+      else { sfxWrong(); passTTTTurn(); }
+    }
+    function claimTTTCell(i) {
+      const t = state.ttt;
+      t.cells[i].owner = t.turn;
+      sfxPlop();
+      const win = WIN_LINES.find(([a,b,c]) => t.cells[a].owner !== null && t.cells[a].owner === t.cells[b].owner && t.cells[a].owner === t.cells[c].owner);
+      if (win) {
+        t.winLine = win; t.winner = t.turn; t.scores[t.turn]++;
+        if (t.turn === 0) PLAYERS[t.p1].score += 3;
+        else if (!t.vsAI) PLAYERS[t.p2].score += 3;
+        saveState(); renderPlayers(); sfxFanfare(); fireConfetti(48); renderTTT(); return;
+      }
+      if (t.cells.every(c => c.owner !== null)) {
+        t.winner = 'draw'; PLAYERS[t.p1].score += 1; if (!t.vsAI) PLAYERS[t.p2].score += 1;
+        saveState(); renderPlayers(); sfxCorrect(); renderTTT(); return;
+      }
+      passTTTTurn();
+    }
+    function passTTTTurn() {
+      const t = state.ttt;
+      t.turn = t.turn === 0 ? 1 : 0;
+      if (t.playMode === 'listen') {
+        pickTTTListenTarget();
+        if (t.listenCellIdx >= 0) setTimeout(() => speakWord(t.cells[t.listenCellIdx].word), 260);
+      }
+      renderTTT();
+      if (t.vsAI && t.turn === 1 && t.winner === null) {
+        setTimeout(aiTTTMove, 650);
+      }
+    }
+    function aiTTTMove() {
+      const t = state.ttt;
+      const open = []; t.cells.forEach((c, i) => { if (c.owner === null) open.push(i); });
+      if (!open.length) return;
+      const pick = (Math.random() < 0.45 && t.cells[4].owner === null) ? 4 : open[Math.floor(Math.random() * open.length)];
+      claimTTTCell(pick);
+    }
+
+    // =========================================================
+    // 9. GAME 8: PHONICS COLORING STUDIO (著色遊戲)
+    // =========================================================
+    function getColWord() {
+      const pool = getActiveWords();
+      if (state.col.wordIdx >= pool.length) state.col.wordIdx = 0;
+      return pool[state.col.wordIdx];
+    }
+
+    function renderColoring() {
+      const pool = getActiveWords();
+      const w = getColWord();
+      const col = state.col;
+      const savedFills = col.fillsByWord[w.word] || {};
+
+      document.getElementById('game-stage').innerHTML = `
+        <div class="color-studio">
+          <!-- Left Word Strip (Fixed nav + 2-column independent scroll) -->
+          <div class="color-word-strip">
+            <div class="color-strip-nav">
+              <button class="toy-btn" style="flex:1; padding:2px; font-size:11px; border-radius:9px;" onclick="stepColorWord(-1)">◀</button>
+              <button class="toy-btn" style="flex:1; padding:2px; font-size:11px; border-radius:9px;" onclick="randomColorWord()">🎲</button>
+              <button class="toy-btn" style="flex:1; padding:2px; font-size:11px; border-radius:9px;" onclick="stepColorWord(1)">▶</button>
+            </div>
+            <div class="color-thumb-list">
+              ${pool.map((item, idx) => `
+                <button class="color-thumb ${idx===col.wordIdx?'active':''} ${col.doneWords.has(item.word)?'done':''}" onclick="selectColorWord(${idx})">
+                  <div style="width:44px; height:38px;">${renderWordSVG(item.word, true)}</div>
+                  <span class="font-phonics" style="font-size:12px; font-weight:700; color:#000; line-height:1.1;">${item.word}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Center Paper Canvas (Auto-fits remaining height without scroll) -->
+          <div class="color-canvas-area">
+            ${col.missionColor ? `
+              <div style="flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:2px 10px; border-radius:999px; background:#fef3c7; border:2px solid #f59e0b; font-size:12px; font-weight:900;">
+                <span>🎲 任務：用「${col.missionColor.id} ${col.missionColor.zh}」塗色！</span>
+                <button class="toy-btn" style="padding:1px 6px; font-size:11px;" onclick="speakText('${col.missionColor.id} ${w.word}', 0.85)">🔊</button>
+              </div>
+            ` : ''}
+
+            <div class="paper-slot" id="paper-slot">
+              <div class="paper-card" id="paper-card">
+                <div class="paper-svg-layer" id="paper-svg-layer">${renderWordSVG(w.word, true, savedFills)}</div>
+                <canvas class="paper-canvas-layer" id="draw-canvas" width="600" height="600" style="pointer-events:${col.tool==='bucket'?'none':'auto'};"></canvas>
+                ${col.doneWords.has(w.word) ? `<div class="paper-seal">🐻 完成！</div>` : ''}
+              </div>
+            </div>
+
+            <div class="paper-bottom-bar">
+              <span class="font-phonics" style="font-size:24px; font-weight:700; color:#000;">${formatColoredWord(w)}</span>
+              <span style="font-size:14px; font-weight:900; color:#475569;">${w.zh}</span>
+              <button class="toy-btn" style="padding:3px 10px; font-size:12px; background:#fde68a; border-color:#f59e0b; border-radius:10px;" onclick="speakWord(WMAP['${w.word}'])">🔊 念單字</button>
+              <button class="toy-btn" style="padding:3px 10px; font-size:12px; background:#e0f2fe; border-color:#38bdf8; border-radius:10px;" onclick="giveColorMission()">🎲 聽色任務</button>
+            </div>
+          </div>
+
+          <!-- Right Tools & Spacious 5-Column Crayons -->
+          <div class="color-tools-panel">
+            <div class="tool-btn-grid">
+              <button class="toy-btn" style="padding:4px 2px; font-size:11.5px; border-radius:10px; background:${col.tool==='bucket'?'#fef08a':'#fff'};" onclick="setColTool('bucket')">🪣 填色</button>
+              <button class="toy-btn" style="padding:4px 2px; font-size:11.5px; border-radius:10px; background:${col.tool==='brush'?'#fef08a':'#fff'};" onclick="setColTool('brush')">🖍️ 畫筆</button>
+              <button class="toy-btn" style="padding:4px 2px; font-size:11.5px; border-radius:10px; background:${col.tool==='rainbow'?'#fef08a':'#fff'};" onclick="setColTool('rainbow')">🌈 彩虹</button>
+              <button class="toy-btn" style="padding:4px 2px; font-size:11.5px; border-radius:10px; background:${col.tool==='stamp'?'#fef08a':'#fff'};" onclick="setColTool('stamp')">⭐ 印章</button>
+              <button class="toy-btn" style="grid-column:span 2; padding:4px 2px; font-size:11.5px; border-radius:10px; background:${col.tool==='eraser'?'#fee2e2':'#fff'};" onclick="setColTool('eraser')">🧽 橡皮擦（擦筆跡）</button>
+            </div>
+
+            ${(col.tool==='brush'||col.tool==='rainbow'||col.tool==='eraser') ? `
+              <div style="display:flex; gap:4px; justify-content:center; flex:0 0 auto;">
+                ${[8,16,28].map((sz,i)=>`<button class="toy-btn" style="flex:1; padding:2px; font-size:11px; border-radius:9px; background:${col.brushSize===sz?'#bae6fd':'#fff'};" onclick="state.col.brushSize=${sz}; renderColoring()">${['細','中','粗'][i]}</button>`).join('')}
+              </div>` : ''}
+
+            ${col.tool==='stamp' ? `
+              <div style="display:flex; gap:3px; justify-content:center; flex:0 0 auto;">
+                ${STAMPS.map(s=>`<button class="toy-btn" style="flex:1; padding:2px; font-size:15px; border-radius:9px; background:${col.stamp===s?'#fef08a':'#fff'};" onclick="state.col.stamp='${s}'; renderColoring()">${s}</button>`).join('')}
+              </div>` : ''}
+
+            <div class="swatch-grid">
+              ${CRAYONS.map(c => `
+                <button class="crayon-btn ${col.color===c.hex?'active':''}" onclick="pickCrayon('${c.hex}','${c.id}')">
+                  <span class="crayon-dot" style="background:${c.hex}"></span>
+                  <span>${c.zh}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="col-actions-grid">
+              <button class="toy-btn" style="padding:4px; font-size:11.5px; border-radius:10px;" onclick="colUndo()">↩ 上一步</button>
+              <button class="toy-btn" style="padding:4px; font-size:11.5px; border-radius:10px; background:#fee2e2; border-color:#f87171;" onclick="colClear()">🗑️ 清空</button>
+              <button class="toy-btn" style="grid-column:span 2; padding:5px; font-size:13px; border-radius:11px; background:#6ee7b7; border-color:#059669;" onclick="colFinish()">🎉 畫好了！+1⭐</button>
+              <button class="toy-btn" style="padding:4px; font-size:11.5px; border-radius:10px; background:#e0f2fe; border-color:#38bdf8;" onclick="colDownload()">💾 下載圖畫</button>
+              <button class="toy-btn" style="padding:4px; font-size:11.5px; border-radius:10px; background:#f1f5f9;" onclick="colPrint()">🖨️ 列印底圖</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindColoringEvents(w.word);
+      fitPaperCard();
+      if (paperResizeObserver) paperResizeObserver.disconnect();
+      if ('ResizeObserver' in window) {
+        const slot = document.getElementById('paper-slot');
+        if (slot) {
+          paperResizeObserver = new ResizeObserver(() => fitPaperCard());
+          paperResizeObserver.observe(slot);
+        }
+      }
+    }
+
+    function bindColoringEvents(word) {
+      // SVG Bucket Fill
+      const svgLayer = document.getElementById('paper-svg-layer');
+      svgLayer.querySelectorAll('.colorable').forEach(el => {
+        el.addEventListener('click', () => {
+          if (state.col.tool !== 'bucket') return;
+          const idx = el.getAttribute('data-idx');
+          if (!state.col.fillsByWord[word]) state.col.fillsByWord[word] = {};
+          const prev = state.col.fillsByWord[word][idx] || '#ffffff';
+          state.col.undoStack.push({ type: 'svg', word, idx, prev });
+          const next = state.col.color;
+          state.col.fillsByWord[word][idx] = next;
+          el.setAttribute('fill', next);
+          sfxPlop();
+        });
+      });
+
+      // Canvas restore + pointer drawing
+      const cv = document.getElementById('draw-canvas');
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const saved = state.col.canvasByWord[word];
+      if (saved) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = saved;
+      }
+
+      let drawing = false, lastX = 0, lastY = 0;
+      const pos = e => {
+        const r = cv.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+      };
+
+      cv.onpointerdown = e => {
+        if (state.col.tool === 'bucket') return;
+        e.preventDefault();
+        cv.setPointerCapture(e.pointerId);
+        state.col.undoStack.push({ type: 'canvas', word, prev: cv.toDataURL() });
+        const p = pos(e);
+        if (state.col.tool === 'stamp') {
+          ctx.font = '56px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(state.col.stamp, p.x, p.y);
+          state.col.canvasByWord[word] = cv.toDataURL();
+          sfxStamp();
+          return;
+        }
+        drawing = true; lastX = p.x; lastY = p.y;
+      };
+      cv.onpointermove = e => {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = pos(e);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.lineWidth = state.col.brushSize;
+        if (state.col.tool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          if (state.col.tool === 'rainbow') {
+            state.col.rainbowHue = (state.col.rainbowHue + 6) % 360;
+            ctx.strokeStyle = `hsl(${state.col.rainbowHue}, 95%, 55%)`;
+          } else ctx.strokeStyle = state.col.color;
+        }
+        ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
+        lastX = p.x; lastY = p.y;
+      };
+      const endDraw = () => {
+        if (!drawing) return;
+        drawing = false; ctx.globalCompositeOperation = 'source-over';
+        state.col.canvasByWord[word] = cv.toDataURL();
+      };
+      cv.onpointerup = endDraw;
+      cv.onpointercancel = endDraw;
+    }
+
+    function setColTool(tool) { sfxPop(); state.col.tool = tool; renderColoring(); }
+    function pickCrayon(hex, id) {
+      sfxPop(); state.col.color = hex; state.col.colorName = id;
+      if (state.col.speakColor) speakText(id, 0.85);
+      renderColoring();
+    }
+    function selectColorWord(idx) {
+      sfxPop(); state.col.wordIdx = idx; state.col.undoStack = []; state.col.missionColor = null;
+      renderColoring(); speakWord(getColWord());
+    }
+    function stepColorWord(d) {
+      const len = getActiveWords().length;
+      selectColorWord((state.col.wordIdx + d + len) % len);
+    }
+    function randomColorWord() { selectColorWord(Math.floor(Math.random() * getActiveWords().length)); }
+    function giveColorMission() {
+      const c = CRAYONS[Math.floor(Math.random() * 10)];
+      state.col.missionColor = c;
+      speakText(`${c.id} ${getColWord().word}`, 0.85);
+      renderColoring();
+    }
+    function colUndo() {
+      const step = state.col.undoStack.pop();
+      if (!step) return;
       sfxPop();
-      state.showZh = !state.showZh;
-      const b = document.getElementById('btn-zh');
-      b.textContent = `中文提示 ${state.showZh ? '開' : '關'}`;
-      b.className = `toy-btn px-2.5 py-1 text-xs sm:text-sm ${state.showZh ? 'bg-emerald-100 border-emerald-400' : ''}`;
-      if (state.mode !== 'home') renderCurrentStage();
+      if (step.type === 'svg') {
+        if (!state.col.fillsByWord[step.word]) state.col.fillsByWord[step.word] = {};
+        state.col.fillsByWord[step.word][step.idx] = step.prev;
+      } else if (step.type === 'canvas') {
+        state.col.canvasByWord[step.word] = step.prev;
+      }
+      renderColoring();
+    }
+    function colClear() {
+      sfxPop(); const w = getColWord().word;
+      state.col.fillsByWord[w] = {}; delete state.col.canvasByWord[w]; state.col.undoStack = [];
+      renderColoring();
+    }
+    function colFinish() {
+      const w = getColWord().word;
+      state.col.doneWords.add(w);
+      PLAYERS[state.currentPlayer].score++; saveState(); renderPlayers();
+      sfxFanfare(); fireConfetti(42); advancePlayer(); renderColoring();
+    }
+    function colDownload() {
+      const w = getColWord();
+      const svgEl = document.querySelector('#paper-svg-layer svg');
+      if (!svgEl) return;
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const off = document.createElement('canvas'); off.width = 600; off.height = 680;
+      const ctx = off.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 600, 680);
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, 600, 600);
+        const drawCv = document.getElementById('draw-canvas');
+        if (drawCv) ctx.drawImage(drawCv, 0, 0, 600, 600);
+        ctx.fillStyle = '#000000'; ctx.font = 'bold 54px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(w.word, 300, 650);
+        const a = document.createElement('a');
+        a.download = `coloring_${w.word}.png`; a.href = off.toDataURL('image/png'); a.click();
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+    }
+    function colPrint() {
+      const w = getColWord();
+      document.getElementById('print-svg-box').innerHTML = renderWordSVG(w.word, true);
+      document.getElementById('print-word-text').textContent = w.word;
+      document.getElementById('print-rime-text').textContent = `(-${w.rime}) · ${w.zh}`;
+      window.print();
     }
 
-    function toggleShowWord() {
-      sfxPop();
-      state.showWord = !state.showWord;
-      const b = document.getElementById('btn-show-word');
-      b.textContent = `單字顯示 ${state.showWord ? '開' : '關'}`;
-      b.className = `toy-btn px-2.5 py-1 text-xs sm:text-sm ${state.showWord ? 'bg-sky-100 border-sky-400' : ''}`;
-      if (state.mode === 'listen') renderListenMode();
-    }
-
-    function dismissWelcome(withMusic) {
+    // =========================================================
+    // 10. WELCOME & PODIUM
+    // =========================================================
+    function closeWelcome(withMusic, openDrawer) {
       ensureAudio();
       document.getElementById('modal-welcome').classList.add('hidden');
       if (withMusic) startBgm();
-      sfxPop();
+      if (openDrawer) openProgressDrawer();
     }
-
-    function openAwardModal() {
-      sfxFanfare();
-      fireConfetti(60);
-      const sorted = [...PLAYERS].sort((a, b) => b.score - a.score);
-      const list = document.getElementById('podium-list');
-      const medals = ['🥇', '🥈', '🥉', '🎀'];
-      list.innerHTML = sorted.map((p, i) => `
-        <div class="rounded-2xl border-4 p-3 flex items-center gap-3" style="border-color:${p.color}; background:${p.bg}">
-          <div class="w-12 h-12 rounded-full overflow-hidden border-2 shrink-0" style="border-color:${p.color}">${getPlayerAvatarSVG(p.id)}</div>
-          <div class="text-left">
-            <div class="text-lg font-black text-[#111827]">${medals[i]} ${p.name}</div>
-            <div class="text-base font-bold text-[#111827]">⭐ ${p.score} 顆星星</div>
-          </div>
+    function openPodium() {
+      sfxFanfare(); fireConfetti(50);
+      const sorted = [...PLAYERS].sort((a,b) => b.score - a.score);
+      const medals = ['🥇','🥈','🥉','🎀'];
+      document.getElementById('podium-grid').innerHTML = sorted.map((p,i) => `
+        <div style="border-radius:18px; border:3px solid ${p.color}; background:${p.bg}; padding:10px; display:flex; align-items:center; gap:8px;">
+          <div style="width:42px; height:42px; border-radius:999px; overflow:hidden; border:2px solid ${p.color};">${getAvatarSVG(p.id)}</div>
+          <div style="text-align:left;"><div style="font-size:16px; font-weight:900; color:#000;">${medals[i]} ${p.name}</div><div style="font-size:13px; font-weight:800;">⭐ ${p.score}</div></div>
         </div>
       `).join('');
-      document.getElementById('modal-award').classList.remove('hidden');
+      document.getElementById('modal-podium').classList.remove('hidden');
+    }
+    function closePodium(reset) {
+      sfxPop(); if (reset) resetScores();
+      document.getElementById('modal-podium').classList.add('hidden');
     }
 
-    function closeAwardModal(resetScores) {
-      sfxPop();
-      if (resetScores) {
-        PLAYERS.forEach(p => p.score = 0);
-        state.currentPlayer = 0;
-        renderPlayers();
-      }
-      document.getElementById('modal-award').classList.add('hidden');
-      goHome();
-    }
-
-    // =========================================================
-    // 7. NAVIGATION & GAME MODES
-    // =========================================================
-    function goHome() {
-      sfxPop();
-      state.mode = 'home';
-      document.getElementById('btn-skip').classList.add('hidden');
-      document.getElementById('btn-next-q').classList.add('hidden');
-      setProgress('歡迎來到拼讀派對！');
-      setFeedback('點一張遊戲卡片開始玩吧～');
-      renderHome();
-    }
-
-    function startMode(mode) {
-      sfxPop();
-      state.mode = mode;
-      state.queue = shuffle(getPool());
-      state.qIndex = 0;
-      state.answered = false;
-      state.locked = false;
-
-      if (mode === 'cards') {
-        document.getElementById('btn-skip').classList.add('hidden');
-        document.getElementById('btn-next-q').classList.add('hidden');
-        renderCardsMode();
-        return;
-      }
-
-      document.getElementById('btn-skip').classList.remove('hidden');
-      document.getElementById('btn-next-q').classList.remove('hidden');
-      loadQuestion();
-    }
-
-    function loadQuestion() {
-      if (state.qIndex >= state.queue.length) {
-        openAwardModal();
-        return;
-      }
-      state.target = state.queue[state.qIndex];
-      state.answered = false;
-      state.locked = false;
-      setProgress(`第 ${state.qIndex + 1} / ${state.queue.length} 題`);
-      setFeedback(`輪到 ${PLAYERS[state.currentPlayer].name} 作答喔！`);
-      renderCurrentStage();
-      setTimeout(() => speakWord(state.target), 180);
-    }
-
-    function renderCurrentStage() {
-      if (state.mode === 'listen') renderListenMode();
-      else if (state.mode === 'vowel') renderVowelMode();
-      else if (state.mode === 'ending') renderEndingMode();
-      else if (state.mode === 'basket') renderBasketMode();
-      else if (state.mode === 'cards') renderCardsMode();
-    }
-
-    function skipQuestion() {
-      sfxPop();
-      state.qIndex++;
-      nextPlayer();
-      loadQuestion();
-    }
-
-    function goNextQuestion() {
-      sfxPop();
-      state.qIndex++;
-      nextPlayer();
-      loadQuestion();
-    }
-
-    function handleCorrect(btnEl) {
-      state.answered = true;
-      state.locked = true;
-      PLAYERS[state.currentPlayer].score += 1;
-      renderPlayers();
-      sfxCorrect();
-      fireConfetti(38);
-      speakWord(state.target);
-      if (btnEl) btnEl.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-50');
-      setFeedback(`太棒了 ${PLAYERS[state.currentPlayer].name}！答對「${state.target.word}」⭐ +1`, '#059669');
-    }
-
-    function handleWrong(el) {
-      sfxWrong();
-      if (el) {
-        el.classList.remove('anim-wiggle');
-        void el.offsetWidth;
-        el.classList.add('anim-wiggle');
-      }
-      setFeedback('再試一次喔！你快找到囉～', '#d97706');
-    }
-
-    // ---------- HOME SCREEN ----------
-    function renderHome() {
-      const stage = document.getElementById('row-stage');
-      stage.innerHTML = `
-        <div class="text-center">
-          <h2 class="text-xl sm:text-2xl font-black text-[#111827]">選擇今天要玩的拼讀遊戲</h2>
-          <p class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">目前範圍：${state.scope === 'all' ? '全部 15 個單字' : 'Short ' + state.scope}</p>
-        </div>
-        <div class="home-grid">
-          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#ffe4e6] border-[#fb7185]" onclick="startMode('listen')">
-            <span class="text-4xl">🎵</span>
-            <span class="text-lg font-black text-[#111827]">聽音選圖</span>
-            <span class="text-xs font-bold text-slate-700">聽發音選圖片</span>
-          </button>
-          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#fef3c7] border-[#fbbf24]" onclick="startMode('vowel')">
-            <span class="text-4xl">🔤</span>
-            <span class="text-lg font-black text-[#111827]">補上母音</span>
-            <span class="text-xs font-bold text-slate-700">填入 a / e / i</span>
-          </button>
-          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#dbeafe] border-[#60a5fa]" onclick="startMode('ending')">
-            <span class="text-4xl">🧩</span>
-            <span class="text-lg font-black text-[#111827]">字尾拼拼樂</span>
-            <span class="text-xs font-bold text-slate-700">找出正確字尾</span>
-          </button>
-          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#d1fae5] border-[#34d399]" onclick="startMode('basket')">
-            <span class="text-4xl">🧺</span>
-            <span class="text-lg font-black text-[#111827]">母音分類籃</span>
-            <span class="text-xs font-bold text-slate-700">丟進 a / e / i 籃子</span>
-          </button>
-          <button class="toy-btn p-4 flex flex-col items-center gap-2 bg-[#f3e8ff] border-[#c084fc]" onclick="startMode('cards')">
-            <span class="text-4xl">✨</span>
-            <span class="text-lg font-black text-[#111827]">單字閃卡派對</span>
-            <span class="text-xs font-bold text-slate-700">點一下大聲朗讀</span>
-          </button>
-        </div>
-      `;
-    }
-
-    // ---------- MODE 1: LISTEN & PICK ----------
-    function renderListenMode() {
-      const t = state.target;
-      if (!t) return;
-      if (!window._listenOpts || window._listenTarget !== t.word) {
-        window._listenTarget = t.word;
-        const others = shuffle(WORDS.filter(w => w.word !== t.word)).slice(0, 2);
-        window._listenOpts = shuffle([t, ...others]);
-      }
-      const stage = document.getElementById('row-stage');
-      stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button class="toy-btn px-5 py-2.5 text-base sm:text-lg bg-amber-300 border-amber-500" onclick="speakWord(state.target, false)">🔊 再聽一次</button>
-          <button class="toy-btn px-4 py-2.5 text-base bg-sky-200 border-sky-400" onclick="speakWord(state.target, true)">🐢 慢慢拼讀</button>
-        </div>
-        ${state.showZh ? `<div class="text-base font-black text-slate-700">提示：${t.zh}</div>` : ''}
-        <div class="choice-grid" id="listen-grid"></div>
-      `;
-      const grid = document.getElementById('listen-grid');
-      window._listenOpts.forEach(item => {
-        const th = VOWEL_THEME[item.vowel];
-        const card = document.createElement('button');
-        card.className = 'toy-btn p-3 flex flex-col items-center justify-center gap-2 anim-pop';
-        card.style.borderColor = th.bd;
-        card.innerHTML = `
-          <div class="stage-svg-box" style="width:clamp(80px,18vw,140px); height:clamp(74px,16vh,130px);">${getWordSVG(item.word)}</div>
-          <div class="font-phonics text-2xl sm:text-3xl font-bold" style="color:${state.showWord || state.answered ? th.main : 'transparent'}">${item.word}</div>
-        `;
-        card.onclick = () => {
-          if (state.locked) return;
-          if (item.word === t.word) {
-            handleCorrect(card);
-            card.querySelector('.font-phonics').style.color = th.main;
-          } else handleWrong(card);
-        };
-        grid.appendChild(card);
-      });
-    }
-
-    // ---------- MODE 2: FILL A / E / I ----------
-    function renderVowelMode() {
-      const t = state.target;
-      if (!t) return;
-      const rest = t.rime.slice(1);
-      const stage = document.getElementById('row-stage');
-      stage.innerHTML = `
-        <div class="bg-white border-4 border-amber-200 rounded-3xl px-6 py-4 flex flex-col items-center gap-2 shadow-sm w-[min(100%,520px)]">
-          <div class="stage-svg-box">${getWordSVG(t.word)}</div>
-          ${state.showZh ? `<div class="text-base font-black text-slate-700">${t.zh}</div>` : ''}
-          <div class="font-phonics flex items-center justify-center gap-2 text-5xl sm:text-6xl font-bold text-[#111827]">
-            <span>${t.onset}</span>
-            <span id="vowel-slot" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border-4 border-dashed border-amber-400 bg-amber-50 text-amber-600">${state.answered ? t.vowel : ''}</span>
-            <span>${rest}</span>
-          </div>
-          <div class="flex gap-2 mt-1">
-            <button class="toy-btn px-3 py-1 text-sm bg-amber-200 border-amber-400" onclick="speakWord(state.target, false)">🔊 再聽一次</button>
-            <button class="toy-btn px-3 py-1 text-sm bg-sky-200 border-sky-400" onclick="speakWord(state.target, true)">🐢 慢慢拼讀</button>
-          </div>
-        </div>
-        <div class="choice-grid" style="width:min(100%, 480px);">
-          ${['a','e','i'].map(v => {
-            const th = VOWEL_THEME[v];
-            return `<button class="toy-btn font-phonics text-4xl sm:text-5xl font-bold py-3" style="background:${th.bg}; border-color:${th.bd}; color:${th.main};" onclick="checkVowelChoice('${v}', this)">${v}</button>`;
-          }).join('')}
-        </div>
-      `;
-    }
-    function checkVowelChoice(v, btn) {
-      if (state.locked) return;
-      const slot = document.getElementById('vowel-slot');
-      if (v === state.target.vowel) {
-        const th = VOWEL_THEME[v];
-        slot.textContent = v;
-        slot.style.borderStyle = 'solid';
-        slot.style.borderColor = th.bd;
-        slot.style.background = th.bg;
-        slot.style.color = th.main;
-        handleCorrect(btn);
-      } else {
-        handleWrong(slot);
-      }
-    }
-
-    // ---------- MODE 3: FIND THE ENDING ----------
-    function renderEndingMode() {
-      const t = state.target;
-      if (!t) return;
-      if (!window._endOpts || window._endTarget !== t.word) {
-        window._endTarget = t.word;
-        const others = shuffle(ALL_RIMES.filter(r => r !== t.rime)).slice(0, 2);
-        window._endOpts = shuffle([t.rime, ...others]);
-      }
-      const stage = document.getElementById('row-stage');
-      stage.innerHTML = `
-        <div class="bg-white border-4 border-sky-200 rounded-3xl px-6 py-4 flex flex-col items-center gap-2 shadow-sm w-[min(100%,520px)]">
-          <div class="stage-svg-box">${getWordSVG(t.word)}</div>
-          ${state.showZh ? `<div class="text-base font-black text-slate-700">${t.zh}</div>` : ''}
-          <div class="font-phonics flex items-center justify-center gap-2 text-5xl sm:text-6xl font-bold text-[#111827]">
-            <span>${t.onset}</span>
-            <span id="ending-slot" class="inline-flex items-center justify-center min-w-[96px] h-16 px-3 rounded-2xl border-4 border-dashed border-sky-400 bg-sky-50 text-sky-600">${state.answered ? t.rime : '?'}</span>
-          </div>
-          <button class="toy-btn px-4 py-1 text-sm bg-amber-200 border-amber-400" onclick="speakWord(state.target, true)">🐢 慢慢拼讀</button>
-        </div>
-        <div class="choice-grid" style="width:min(100%, 560px);">
-          ${window._endOpts.map(r => `
-            <button class="toy-btn font-phonics text-3xl sm:text-4xl font-bold py-3 bg-white border-sky-400 text-[#111827]" onclick="checkEndingChoice('${r}', this)">${r}</button>
-          `).join('')}
-        </div>
-      `;
-    }
-    function checkEndingChoice(r, btn) {
-      if (state.locked) return;
-      const slot = document.getElementById('ending-slot');
-      if (r === state.target.rime) {
-        const th = VOWEL_THEME[state.target.vowel];
-        slot.textContent = r;
-        slot.style.borderStyle = 'solid';
-        slot.style.borderColor = th.bd;
-        slot.style.background = th.bg;
-        slot.style.color = th.main;
-        handleCorrect(btn);
-      } else {
-        handleWrong(slot);
-      }
-    }
-
-    // ---------- MODE 4: VOWEL BASKET ----------
-    function renderBasketMode() {
-      const t = state.target;
-      if (!t) return;
-      const stage = document.getElementById('row-stage');
-      stage.innerHTML = `
-        <div class="bg-white border-4 border-emerald-200 rounded-3xl px-6 py-4 flex flex-col items-center gap-2 shadow-sm w-[min(100%,520px)]">
-          <div class="stage-svg-box">${getWordSVG(t.word)}</div>
-          <div class="font-phonics text-4xl sm:text-5xl font-bold text-[#111827]">${t.word}</div>
-          ${state.showZh ? `<div class="text-base font-black text-slate-700">${t.zh}</div>` : ''}
-          <button class="toy-btn px-4 py-1 text-sm bg-amber-200 border-amber-400" onclick="speakWord(state.target, false)">🔊 再聽一次</button>
-        </div>
-        <div class="choice-grid" style="width:min(100%, 660px);">
-          ${['a','e','i'].map(v => {
-            const th = VOWEL_THEME[v];
-            return `
-              <button class="toy-btn py-3 px-2 flex flex-col items-center gap-1" style="background:${th.bg}; border-color:${th.bd}; color:${th.main};" onclick="checkBasket('${v}', this)">
-                <span class="text-2xl">🧺</span>
-                <span class="font-phonics text-4xl font-bold leading-none">${v}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-    function checkBasket(v, btn) {
-      if (state.locked) return;
-      if (v === state.target.vowel) handleCorrect(btn);
-      else handleWrong(btn);
-    }
-
-    // ---------- MODE 5: WORD CARDS PARTY ----------
-    function renderCardsMode() {
-      const list = getPool();
-      setProgress(`閃卡派對｜共 ${list.length} 張`);
-      setFeedback('點卡片會大聲朗讀喔！');
-      const stage = document.getElementById('row-stage');
-      stage.innerHTML = `<div class="wall-grid" id="cards-wall"></div>`;
-      const wall = document.getElementById('cards-wall');
-      list.forEach(item => {
-        const th = VOWEL_THEME[item.vowel];
-        const card = document.createElement('button');
-        card.className = 'toy-btn p-2.5 flex flex-col items-center gap-1.5 anim-pop';
-        card.style.borderColor = th.bd;
-        card.style.background = th.bg;
-        card.innerHTML = `
-          <div style="width:74px; height:68px;">${getWordSVG(item.word)}</div>
-          <div class="font-phonics text-2xl font-bold leading-none">
-            <span class="text-[#111827]">${item.onset}</span><span style="color:${th.main}">${item.rime}</span>
-          </div>
-          ${state.showZh ? `<div class="text-xs font-black text-slate-700">${item.zh}</div>` : ''}
-        `;
-        card.onclick = () => {
-          sfxPop();
-          speakWord(item, false);
-          card.classList.remove('anim-pop');
-          void card.offsetWidth;
-          card.classList.add('anim-pop');
-          setFeedback(`正在朗讀：${item.onset} + ${item.rime} = ${item.word}（${item.zh}）`);
-        };
-        wall.appendChild(card);
-      });
-    }
-
-    // Init
+    // INIT
+    loadState();
+    updateProgressButton();
     renderPlayers();
-    renderHome();
+    startCurrentModeFresh();
   </script>
 </body>
 </html>
